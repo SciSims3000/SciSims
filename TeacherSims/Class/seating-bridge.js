@@ -11,6 +11,17 @@ for(const tab of workspace.tabs){
  tab.planning.together=[];tab.planning.apart=[];
  tab.qci={...tab.qci,scores:Object.fromEntries(shared.students.filter(s=>s[classHost.options().field]!==null).map(s=>[s.name,s[classHost.options().field]]))};
 }
+// Abbreviate labels only; full names remain the identity used by seats and rules.
+function seatDisplayName(name){
+ const parts=String(name||'').trim().split(/\s+/u);
+ return activeTab().display?.shortNames&&parts.length>1?parts[0]+' '+Array.from(parts[parts.length-1])[0]+'.':name;
+}
+const fullNameCreateSeat=createSeat;
+createSeat=function(index,name,extra=''){
+ const seat=fullNameCreateSeat(index,name,extra),label=seat.querySelector('.student-name');
+ if(label&&name)label.textContent=seatDisplayName(name);
+ return seat;
+};
 // The central manager owns names, attendance, rules and scores. Keep room tools.
 const manager=document.createElement('div');manager.className='class-managed';manager.textContent='Class list, attendance, scores and relationship rules are managed in Class.';
 refs.namesInput.closest('aside').prepend(manager);
@@ -113,9 +124,12 @@ const dims=tab=>({w:Math.max(300,Math.min(5000,Number(tab.designWidth)||980)),h:
 function isDesign(){return activeTab().planning.enabled&&activeTab().mode==='custom'&&!document.body.classList.contains('student-focus')&&!document.body.classList.contains('class-project')&&!document.body.classList.contains('split-focus');}
 function footprint(table){const angle=normaliseTableRotation(table.rotation),vertical=angle%180===90,diagonal=angle%90!==0;const width=table.capacity>=8?table.capacity===10?700:560:440;return diagonal?[Math.ceil(width*.8+250),Math.ceil(width*.8+250)]:vertical?[350,width]:[width,350];}
 function checkCrowding(){const tab=activeTab(),{w,h}=dims(tab);let count=0;tab.tables.forEach((t,i)=>{const [tw,th]=footprint(t);for(const u of tab.tables.slice(i+1)){const [uw,uh]=footprint(u);if(Math.abs(t.x-u.x)*w/100<(tw+uw)/2&&Math.abs(t.y-u.y)*h/100<(th+uh)/2)count++;}});designerBar.querySelector('.designer-warning').textContent=count?count+' overlapping table footprint(s) — move tables or arrange automatically.':'';}
-function applyDesigner(){const tab=activeTab(),design=isDesign(),custom=tab.mode==='custom',d=dims(tab);document.body.classList.toggle('class-room-design',design);document.body.classList.toggle('class-design-wide',panelHidden&&!document.body.classList.contains('student-focus')&&!document.body.classList.contains('class-project'));designerBar.hidden=!custom||document.body.classList.contains('student-focus')||document.body.classList.contains('class-project');allocationBar.hidden=document.body.classList.contains('student-focus')||document.body.classList.contains('class-project');control('shrink').hidden=!design;control('mode').textContent=design?'Seating allocation':'Room designer';control('panel').textContent=panelHidden?'Show settings':'Hide settings';control('panel').hidden=true;settingsToggle.hidden=document.body.classList.contains('student-focus')||document.body.classList.contains('class-project')||document.body.classList.contains('split-focus');settingsToggle.textContent=panelHidden?'▶ Expand settings':'◀ Collapse settings';settingsToggle.setAttribute('aria-expanded',String(!panelHidden));for(const k of ['width','height','gap'])control(k).parentElement.hidden=!design;control('width').value=d.w;control('height').value=d.h;control('gap').value=d.gap;
+function applyDesigner(){syncNameDisplayButton();const tab=activeTab(),design=isDesign(),custom=tab.mode==='custom',d=dims(tab);document.body.classList.toggle('class-room-design',design);document.body.classList.toggle('class-design-wide',panelHidden&&!document.body.classList.contains('student-focus')&&!document.body.classList.contains('class-project'));designerBar.hidden=!custom||document.body.classList.contains('student-focus')||document.body.classList.contains('class-project');allocationBar.hidden=document.body.classList.contains('student-focus')||document.body.classList.contains('class-project');control('shrink').hidden=!design;control('mode').textContent=design?'Seating allocation':'Room designer';control('panel').textContent=panelHidden?'Show settings':'Hide settings';control('panel').hidden=true;settingsToggle.hidden=document.body.classList.contains('student-focus')||document.body.classList.contains('class-project')||document.body.classList.contains('split-focus');settingsToggle.textContent=panelHidden?'▶ Expand settings':'◀ Collapse settings';settingsToggle.setAttribute('aria-expanded',String(!panelHidden));for(const k of ['width','height','gap'])control(k).parentElement.hidden=!design;control('width').value=d.w;control('height').value=d.h;control('gap').value=d.gap;
  if(!custom)return;if(!projected()){Object.assign(canvas.style,{position:'',left:'',top:'',transform:'',transformOrigin:''});Object.assign(scroll.style,{position:'',height:'',maxHeight:'',overflow:'',display:'',justifyContent:''});scroll.scrollLeft=0;scroll.scrollTop=0;}Object.assign(canvas.style,{width:d.w+'px',height:d.h+'px',minWidth:d.w+'px',minHeight:d.h+'px'});if(!document.body.classList.contains('student-focus')&&!document.body.classList.contains('split-focus')){const z=fit?Math.max(.08,Math.min(1,(scroll.clientWidth-8)/d.w,Math.max(280,innerHeight*.62)/d.h)):zoom;canvas.style.zoom=String(z);designerBar.querySelector('output').textContent=Math.round(z*100)+'%';}checkCrowding();}
 const viewBar=document.createElement('div');viewBar.className='class-view-bar';viewBar.innerHTML='<button type="button" class="button small" data-view="panel">Hide left column</button><button type="button" class="button small" data-view="minus" aria-label="Zoom out">−</button><output aria-live="polite">100%</output><button type="button" class="button small" data-view="plus" aria-label="Zoom in">+</button><button type="button" class="button small" data-view="fit">Fit room</button><button type="button" class="button small" data-view="reset">100%</button>';refs.planContent.prepend(viewBar);
+const nameDisplayButton=document.createElement('button');nameDisplayButton.type='button';nameDisplayButton.className='button small';nameDisplayButton.dataset.nameDisplay='';nameDisplayButton.title='Display first name and surname initial without changing saved names';viewBar.prepend(nameDisplayButton);
+function syncNameDisplayButton(){const short=Boolean(activeTab().display?.shortNames);nameDisplayButton.textContent=short?'Show full names':'First name + initial';nameDisplayButton.setAttribute('aria-pressed',String(short));}
+nameDisplayButton.onclick=()=>{beginMutation();const tab=activeTab();tab.display={...tab.display,shortNames:!tab.display?.shortNames};renderAll();saveDraft();requestAnimationFrame(applyFitToScreen);};
 const view=k=>viewBar.querySelector('[data-view="'+k+'"]');
 const settingsToggle=document.createElement('button');settingsToggle.type='button';settingsToggle.className='button primary class-settings-toggle';settingsToggle.textContent='◀ Collapse settings';settingsToggle.setAttribute('aria-expanded','true');document.querySelector('.workspace').before(settingsToggle);
 settingsToggle.onclick=()=>{panelHidden=!panelHidden;applyDesigner();requestAnimationFrame(applyFitToScreen);};
@@ -185,6 +199,7 @@ collapsibles.forEach(panel=>{
  panel.addEventListener('toggle',()=>requestAnimationFrame(clampFloatingPanels));
 });
 window.addEventListener('resize',()=>requestAnimationFrame(applyFitToScreen));
+const nameStyle=document.createElement('style');nameStyle.textContent='.seat .student-name{min-width:0;max-width:100%;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow-wrap:anywhere}.class-view-bar [data-name-display][aria-pressed="true"]{border:2px solid var(--plan-accent);font-weight:800}';document.head.append(nameStyle);
 const floatStyle=document.createElement('style');floatStyle.textContent=`
 body:is(.student-focus,.class-project,.split-focus){overflow:hidden}
 body:is(.student-focus,.class-project,.split-focus) .app-shell{width:100%;max-width:none;padding:6px}
@@ -218,4 +233,5 @@ let lastDisplayMode=projected();new MutationObserver(()=>{const mode=projected()
 
 syncControlsFromTab();renderAll();saveDraft();
 window.SciSimsClassModule={generate:()=>randomiseSeating(),getWorkspace:()=>workspaceForStorage()};
+
 
