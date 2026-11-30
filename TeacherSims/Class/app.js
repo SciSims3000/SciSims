@@ -20,7 +20,7 @@ function renameInRooms(c,oldName,newName){for(const room of c.modules.seating?.w
 function invalidateLayouts(c){if(c.modules.seating?.workspace)for(const room of c.modules.seating.workspace.tabs||[]){room.seats=room.seats.map(()=>null);room.locks=room.locks.map(()=>false);}if(c.modules.grouping)delete c.modules.grouping.groups;}
 function openTab(next){if(project&&next==='manager')return;tab=next;$('manager').hidden=tab!=='manager';$('modulePanel').hidden=tab==='manager';document.querySelectorAll('[data-tab]').forEach(b=>{if(b.dataset.tab===tab)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current');});if(tab==='manager'){render();$('moduleFrame').removeAttribute('src');return;}
  $('groupModeLabel').hidden=tab!=='grouping';$('ediLabel').hidden=tab!=='participation';$('moduleHelp').textContent=tab==='seating'?'Room layouts, locks, zones, tasks, timers and picker from Seating Plan Maker. Mandatory rules also protect manual edits.':tab==='grouping'?'Random or score-based grouping with shared rules, optional roles, locks and timer.':'Shared question and student selection animations, question banks, protected thinking time and fair participation cycles.';
- $('moduleFrame').style.visibility='hidden';$('moduleFrame').src=`modules/${tab}.html?v=1.2.1`;}
+ $('moduleFrame').style.visibility='hidden';$('moduleFrame').src=`modules/${tab}.html?v=1.2.2`;}
 function exportJSON(value,name){const url=URL.createObjectURL(new Blob([JSON.stringify(value,null,2)+'\n'],{type:'application/json'})),a=document.createElement('a');a.href=url;a.download=(name||'class').replace(/[^a-z0-9_-]/gi,'-')+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);}
 window.SciSimsClassHost={
  read:()=>C.clone(current()),options:()=>({field:$('scoreField').value,differentiation:$('groupMode').value,edi:$('edi').checked}),warn:notify,
@@ -49,10 +49,13 @@ $('scoreField').onchange=()=>openTab(tab);$('groupMode').onchange=()=>notify('Gr
 $('theme').onclick=()=>{document.body.classList.toggle('dark');$('theme').textContent=document.body.classList.contains('dark')?'Light theme':'Dark theme';try{localStorage.setItem('scisims-class-theme',document.body.classList.contains('dark')?'dark':'light');}catch{};applyFrameDisplay();};
 try{if(localStorage.getItem('scisims-class-theme')==='dark')$('theme').click();}catch{}
 $('fullscreen').onclick=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen();}catch{notify('Full screen is unavailable in this browser.');}};
-function applyFrameDisplay(){const body=$('moduleFrame').contentDocument?.body;if(!body)return;body.classList.toggle('class-project',project);body.classList.toggle('student-focus',project&&tab==='seating');body.classList.toggle('groups-focus',project&&tab==='grouping');body.classList.toggle('dark',document.body.classList.contains('dark'));$('moduleFrame').contentWindow.scrollTo(0,0);$('moduleFrame').style.visibility='visible';}
+function applyFrameDisplay(){const body=$('moduleFrame').contentDocument?.body;if(!body)return;body.classList.toggle('class-project',project);body.classList.toggle('student-focus',project&&tab==='seating');body.classList.toggle('groups-focus',project&&tab==='grouping');body.classList.toggle('dark',document.body.classList.contains('dark'));$('moduleFrame').contentWindow.scrollTo(0,0);$('moduleFrame').style.visibility='visible';sizeProjectedFrame();requestAnimationFrame(sizeProjectedFrame);}
+function sizeProjectedFrame(){const frame=$('moduleFrame');frame.style.height=project?Math.max(180,innerHeight-frame.getBoundingClientRect().top-8)+'px':'';if(project)frame.contentWindow?.dispatchEvent(new Event('resize'));}
+window.addEventListener('resize',sizeProjectedFrame);
 $('moduleFrame').onload=applyFrameDisplay;
 $('project').onclick=()=>{project=!project;document.body.classList.toggle('project',project);$('project').textContent=project?'Exit student display':'Student display';if(project&&tab==='manager')openTab('seating');applyFrameDisplay();};
 window.addEventListener('storage',e=>{if(e.key===KEY){blocked=true;notify('Another Class tab changed the saved data. Reload before editing; this tab will not overwrite the newer copy.');}});
 render();
 })();
+
 
