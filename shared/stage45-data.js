@@ -4839,6 +4839,27 @@ window.SCISIMS_STAGE45 = {
   ],
   "sharedTools": [
 {
+  "title": "SciJigsaw",
+  "path": "Games/SciJigsaw/",
+  "description": "Assemble interlocking science jigsaws or reveal a mystery in stages, record predictions and revise explanations using visual evidence. Includes teacher image uploads.",
+  "tags": [
+    "Years 7\u201312",
+    "Jigsaw",
+    "Scientific reasoning",
+    "Mystery",
+    "Teacher images"
+  ],
+  "type": "Game",
+  "id": "games-scijigsaw",
+  "workingScientifically": [
+    "Observing",
+    "Questioning and predicting",
+    "Communicating"
+  ],
+  "depthStudy": false,
+  "mappings": []
+},
+{
   "title": "Science Codebreaker",
   "path": "TeacherSims/ScienceCodebreaker/",
   "description": "Crack hidden science-symbol codes using evidence, hints and classroom challenge codes.",
@@ -5342,4 +5363,5 @@ window.SCISIMS_STAGE45 = {
     "Communicating"
   ]
 };
+
 
