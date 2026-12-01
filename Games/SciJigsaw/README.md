@@ -1,21 +1,33 @@
-# SciJigsaw v1.1.0
+# SciJigsaw v1.2.0
 
-Buildless, browser-local science jigsaw activity. Open `index.html` through GitHub Pages. Uses the shared SciSims navigation and no external artwork or runtime dependencies.
+Buildless, browser-local science jigsaw. Open `index.html` through GitHub Pages. Uses shared SciSims navigation; artwork is original SVG and no external runtime is required.
 
-## Release
+## v1.2.0 improvements
 
-- Classic and Mystery modes, three original science schematics (Solar System, animal cell and water cycle), local teacher image uploads.
-- 6, 12, 24 or 48 matching interlocking pieces with free pointer dragging, touch pointer capture/cancellation, tolerance-based snapping and keyboard movement.
-- Mystery conceals the topic and reference, releases an initial 10% then approximately 20% of pieces per step, and supports predictions, discussion prompts and downloadable notes.
-- Hints, undo, explicit assisted solution reveal, move count, completion timer, reference image, theme preference, fullscreen and view enlargement.
-- Embedded teacher guide at `#guide`. No uploaded images or notebook text leave the browser; notes clear on a new puzzle or reload.
+- Compact, paged piece tray keeps available pieces closer to the assembly board. Pieces moved onto the board remain visible across tray pages.
+- Piece labels are hidden by default. Optional shuffled letter codes and the keyboard list do not encode the completed grid order.
+- Tap-to-place alternative: select a piece, then tap its intended centre on the board. Pointer dragging, keyboard movement and snapping remain available.
+- Edge panning while dragging in a scrolled or enlarged workspace.
+- Drafts and recorded predictions automatically saved in the latest 10 browser-local notebooks. Saved notebooks remain available after refresh or puzzle changes and can be downloaded together. If saving fails, replacing notes requires confirmation.
+- Six built-in science schematics: Solar System, animal cell, water cycle, leaf stomata, diffraction pattern and river delta. Mystery reveals begin around a useful visual feature, and successive built-in mysteries avoid immediately repeating a topic.
+- Correct aspect ratio for the custom-image reference overlay; updated embedded teacher guide.
 
-## Verification and provenance
+## Existing features
 
-26 local integration assertions passed for difficulty counts, complementary edges, bounds, mystery concealment/release, notebook recording, hint/undo, touch-pointer snap/cancel and solution/undo. Drawing was stubbed in these checks, so they do not establish native device input or rendering correctness.
+Classic and Mystery modes; local teacher image uploads; 6, 12, 24 and 48 interlocking pieces; hints and undo; explicit solution reveal; moves and completion timer; light/dark theme; fullscreen with fallback; reference image; downloadable prediction notes.
 
-Browser checks covered rendered interlocking pieces, classic hint/undo/reference/theme controls, keyboard movement, mystery reveal progression prediction recording, complete-image discussion, teacher-guide navigation and a 390px mobile layout. Fullscreen correctly showed its fallback in the embedded browser, which does not allow fullscreen. Native mouse/touch drag verification was limited by the computer-control connection. Physical touchscreen testing remains outstanding.
+Uploaded images are not stored or transmitted. Notebooks are stored only in this browser, without uploaded images. The activity still requires visual interpretation or a partner description; keyboard movement is not a complete nonvisual alternative.
 
-The original `/mnt/data/SciJigsaw.html` attachment from the earlier ChatGPT conversation was unavailable. This implementation reconstructs its documented v1.0.0 feature set; exact source-level preservation could not be verified.
+## Validation
 
-Indexes: main catalogue, Stage 4 and Stage 5 shared tools, Stage 6 game links, Teacher Tools. This is a general reasoning activity, with no invented syllabus-module mappings.
+Run `node Games/SciJigsaw/tests/test-scijigsaw.cjs` from the repository root.
+
+34 local assertions cover piece counts/bounds/complementary edges, mystery release and concealment, note persistence, refusal of an unsafe reset when storage is blocked, tray reachability, pointer snap/cancel, tap snapping, hint/undo and solution/undo. These checks use a stub drawing surface, not physical device input.
+
+Browser checks verified tray controls, optional labels, notebook retention across a new puzzle and refresh, the three new topics, narrow-screen layout and native pointer tap selection/placement. No browser console errors were reported. Physical touchscreen dragging and edge-panning remain device-verification limits. Fullscreen is blocked in the embedded browser; fallback messaging was checked in v1.1.0.
+
+## Provenance and navigation
+
+The original `/mnt/data/SciJigsaw.html` attachment was unavailable. v1.1.0 reconstructed its documented feature set; exact original-source preservation could not be verified.
+
+Linked from the main catalogue, Stage 4/5 shared tools, Stage 6 games and Teacher Tools. This is a general reasoning activity; no unsupported syllabus-module mappings are claimed.
