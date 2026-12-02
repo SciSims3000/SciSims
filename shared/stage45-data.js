@@ -4841,9 +4841,9 @@ window.SCISIMS_STAGE45 = {
 {
   "title": "SciJigsaw",
   "path": "Games/SciJigsaw/",
-  "description": "Assemble interlocking science jigsaws or reveal a mystery in stages, record predictions and revise explanations using visual evidence. Includes teacher image uploads.",
+  "description": "Choose from 36 science illustrations across six collections, assemble interlocking jigsaws or reveal a mystery in stages. Includes a searchable gallery, prediction notebooks and teacher image uploads.",
   "tags": [
-    "Years 7\u201312",
+    "Years 7–12",
     "Jigsaw",
     "Scientific reasoning",
     "Mystery",
