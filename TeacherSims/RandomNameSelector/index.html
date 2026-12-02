@@ -30,7 +30,7 @@ select{width:100%;font:inherit;padding:10px;border:1px solid #8886;border-radius
 .stage:fullscreen .history,.stage.selection-expanded .history{margin-top:8px;max-height:52px;overflow:auto}
 .stage:fullscreen .status,.stage.selection-expanded .status{margin-top:4px;min-height:18px}
 @media(max-height:550px){.stage:fullscreen,.stage.selection-expanded{justify-content:flex-start}.stage:fullscreen .scene-caption,.stage.selection-expanded .scene-caption{display:none}}
-.menu-controls{display:flex;gap:8px;margin-bottom:18px;flex-wrap:wrap}.menu-controls button{flex:1;white-space:nowrap;font-size:14px}body.selection-open #scisimsSiteNav{display:none!important}</style></head><body><div id="scisimsSiteNav" class="scisims-simulation-nav"></div><header><div><h1>Random Name Selector <small>v1.4.1</small></h1><small>Your names. Your look. Everyone gets a turn.</small></div><nav><button id="focus">Hide settings</button><button id="theme">Theme</button><button id="full">Full-screen</button></nav></header><main><aside><div class="menu-controls" role="group" aria-label="Settings menus"><button id="openMenus" type="button">Open all</button><button id="closeMenus" type="button">Collapse all</button></div>
+.menu-controls{display:flex;gap:8px;margin-bottom:18px;flex-wrap:wrap}.menu-controls button{flex:1;white-space:nowrap;font-size:14px}body.selection-open #scisimsSiteNav{display:none!important}</style></head><body><div id="scisimsSiteNav" class="scisims-simulation-nav"></div><header><div><h1>Random Name Selector <small>v1.4.2</small></h1><small>Your names. Your look. Everyone gets a turn.</small></div><nav><button id="focus">Hide settings</button><button id="theme">Theme</button><button id="full">Full-screen</button></nav></header><main><aside><div class="menu-controls" role="group" aria-label="Settings menus"><button id="openMenus" type="button">Open all</button><button id="closeMenus" type="button">Collapse all</button></div>
 <details open><summary>Names &amp; draws</summary><label for="title">Display title</label><input id="title" type="text" maxlength="100"><label for="names">Names — one per line</label><textarea id="names" placeholder="Paste your names here…"></textarea><p class="hint">Exact duplicates count once. Use initials to distinguish students with the same name.</p><button id="apply">Apply names</button><label for="txt">Import names from TXT</label><input id="txt" type="file" accept=".txt"><label><input id="noRepeat" type="checkbox"> No repeats until everyone is picked</label><label><input id="animate" type="checkbox"> Animate the draw</label><div class="row"><button id="reset">Reset round</button><button id="undo">Undo last pick</button></div></details>
 <details open><summary>Animated scenes</summary><label for="scene">Built-in scene</label><select id="scene"><option value="none">None — use my background</option><option value="lab">Science lab · bubbling beakers</option><option value="cauldron">Bubbling cauldron</option><option value="reading">Beanbag reading · turning pages</option><option value="jenga">Students playing Jenga</option><option value="soccer">Two kids passing a soccer ball</option></select><label for="sceneSpeed">Animation speed <span id="speedLabel"></span></label><input id="sceneSpeed" type="range" min="0.5" max="2" step="0.25"><label><input id="scenePaused" type="checkbox"> Pause scene animation</label><p class="hint">Built-in animations work offline and save with your setup. Your background image and logo can still be used. Names spin out of the central beaker or cauldron during animated draws. Device reduced-motion settings are respected.</p></details><details open><summary>Images &amp; colours</summary><div class="colours"><div><label for="accent">Button</label><input id="accent" type="color"></div><div><label for="bg">Page</label><input id="bg" type="color"></div><div><label for="card">Panels</label><input id="card" type="color"></div><div><label for="ink">Text</label><input id="ink" type="color"></div></div><label for="backgroundFile">Background image</label><input id="backgroundFile" type="file" accept="image/png,image/jpeg,image/webp,image/gif"><label for="opacity">Image strength</label><input id="opacity" type="range" min="0" max="100"><button id="removeBackground">Remove background</button><label for="logoFile">Logo / mascot image</label><input id="logoFile" type="file" accept="image/png,image/jpeg,image/webp,image/gif"><div class="row"><button id="removeLogo">Remove logo</button></div><p class="hint">Large images are resized. Large animated GIFs become still images.</p></details>
 <details><summary>Save &amp; help</summary><div class="row"><button id="export">Export setup</button><button id="download">Download customised HTML</button></div><label for="import">Import setup (JSON)</label><input id="import" type="file" accept=".json"><p class="hint">Export saves your applied names, design and draw history. Customised HTML saves your applied names and design in a new standalone file, starting a fresh round.</p><p class="hint">Changes save in this browser when available. Export a backup to keep your setup. Images and names stay on your device. No internet needed.</p><p class="hint">Hide settings for presenting. Space draws a name when you are not editing a field. Reset round makes everyone eligible again.</p></details></aside>
@@ -51,11 +51,16 @@ async function revealFromVessel(winner){
  const result=$('result');result.textContent=winner;
  if(!result.animate)return;
  const scene=$('sceneArt').querySelector('svg');if(!scene)return;
- const box=scene.getBoundingClientRect(),target=result.getBoundingClientRect();
- const scale=Math.min(box.width/760,box.height/250);
- const originX=box.left+(box.width-760*scale)/2+380*scale;
- const originY=box.top+(box.height-250*scale)/2+(s.scene==='lab'?72:128)*scale;
- const dx=originX-(target.left+target.width/2),dy=originY-(target.top+target.height/2);
+ // Let text wrapping and responsive SVG sizing settle before measuring.
+ result.style.visibility='hidden';
+ await new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve)));
+ // SVG's screen matrix includes its actual viewBox, letterboxing, zoom and CSS sizing.
+ const matrix=scene.getScreenCTM();
+ if(!matrix){result.style.visibility='';return}
+ const point=scene.createSVGPoint();
+ point.x=s.scene==='lab'?378:380;point.y=s.scene==='lab'?72:128;
+ const source=point.matrixTransform(matrix),target=result.getBoundingClientRect();
+ const dx=source.x-(target.left+target.width/2),dy=source.y-(target.top+target.height/2);
  result.classList.add('revealing');
  const flight=result.animate([
  {transform:`translate(${dx}px,${dy}px) scale(.06) rotate(-540deg)`,opacity:0,offset:0},
@@ -64,7 +69,8 @@ async function revealFromVessel(winner){
  {transform:'translate(0,-12px) scale(1.08) rotate(8deg)',opacity:1,offset:.86},
  {transform:'translate(0,0) scale(1) rotate(0deg)',opacity:1,offset:1}
  ],{duration:1350,easing:'ease-in-out',fill:'both'});
- try{await flight.finished}catch{}finally{flight.cancel();result.classList.remove('revealing')}
+ result.style.visibility='';
+ try{await flight.finished}catch{}finally{flight.cancel();result.style.visibility='';result.classList.remove('revealing')}
 }
 async function pick(){
  if(busy)return;const p=pool();if(!p.length)return;const winner=p[randomIndex(p.length)];
