@@ -1,4 +1,4 @@
-/* SciSims shared site navigation | Version 1.2.0 */
+/* SciSims shared site navigation | Version 1.3.0 */
 :root{
   --scisims-nav-bg:#0b2f6f;
   --scisims-nav-bg-hover:#164a9b;
@@ -33,6 +33,7 @@ body.has-scisims-simulation-nav{
 }
 
 .scisims-site-nav{
+  display:block;
   width:100%;
   border:1px solid var(--scisims-nav-border);
   border-radius:16px;
@@ -43,6 +44,8 @@ body.has-scisims-simulation-nav{
 }
 
 .scisims-nav-inner{
+  box-sizing:border-box;
+  width:100%;
   min-height:58px;
   display:flex;
   align-items:center;
@@ -193,3 +196,4 @@ html.scisims-fullscreen #scisimsSiteNav{display:none!important;}
 html.scisims-fullscreen body.has-scisims-simulation-nav{padding-top:0!important;}
 html:fullscreen .search-toolbar,
 html.scisims-fullscreen .search-toolbar{top:0!important;}
+

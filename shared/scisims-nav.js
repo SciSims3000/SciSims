@@ -1,4 +1,4 @@
-/* SciSims shared site navigation | Version 1.2.0 */
+/* SciSims shared site navigation | Version 1.3.0 */
 (() => {
   'use strict';
 
@@ -17,7 +17,8 @@
     {label:'Stage 5', file:'Stage5index.html'},
     {label:'Stage 6', file:'Stage6index.html'},
     {label:'Teacher Tools', file:'TeacherToolsindex.html'},
-    {label:'Class', file:'TeacherSims/Class/'} ,
+    {label:'Class', file:'TeacherSims/Class/'},
+    {label:'MG3K', file:'../MG3K/'},
     {label:'More', file:'Moreindex.html'}
   ];
 
@@ -31,13 +32,19 @@
 
   const homeHref = new URL('index.html', siteRoot).href;
   const links = items.map(item => {
-    const active = item.file.toLowerCase() === activeFile;
+    const target = new URL(item.file, siteRoot);
+    const canonical = path => path.toLowerCase().replace(/index[.]html$/, '').replace(/[/]$/, '');
+    const current = canonical(currentPath);
+    const destination = canonical(target.pathname);
+    const active = current === destination ||
+      (item.file.endsWith('/') && current.startsWith(destination + '/')) ||
+      (currentFile === 'hscindex.html' && item.file.toLowerCase() === activeFile);
     return `<a class="scisims-nav-link" href="${new URL(item.file, siteRoot).href}"${active ? ' aria-current="page"' : ''}>${item.label}</a>`;
   }).join('');
 
   nav.innerHTML = `
     <div class="scisims-nav-inner">
-      <a class="scisims-nav-brand" href="${homeHref}"${activeFile === 'index.html' ? ' aria-current="page"' : ''}>
+      <a class="scisims-nav-brand" href="${homeHref}"${new URL(window.location.href).pathname.replace(/index\.html$/, '').replace(/\/$/, '') === siteRoot.pathname.replace(/\/$/, '') ? ' aria-current="page"' : ''}>
         <svg class="scisims-nav-mark" viewBox="0 0 40 40" aria-hidden="true" focusable="false">
           <circle cx="20" cy="20" r="3.4"></circle>
           <ellipse cx="20" cy="20" rx="16" ry="6.5"></ellipse>
@@ -101,3 +108,4 @@
     if (!nav.contains(event.target)) setOpen(false);
   });
 })();
+
