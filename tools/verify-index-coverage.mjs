@@ -24,6 +24,11 @@ function walk(directory) {
   for (const entry of fs.readdirSync(directory, { withFileTypes: true })) {
     if (entry.name.startsWith('.')) continue;
     const file = path.join(directory, entry.name);
+    // In-app Class iframe modules and teacher-guide documents are companion
+    // resources, not standalone catalogue activity entries.
+    if (file === 'TeacherSims/guides' || file === 'TeacherSims/Class/modules' ||
+        entry.name === 'teacher-guide.html' ||
+        (directory === 'MathsSims/HowManyFolds' && ['guide.html', 'student.html'].includes(entry.name))) continue;
     if (entry.isDirectory()) walk(file);
     else if (entry.name.endsWith('.html') && directory !== '.' && !alternates.has(file) && !(directory === 'Animation-Lab' && entry.name !== 'index.html')) entries.push(normalise(file));
   }
