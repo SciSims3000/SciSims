@@ -1,0 +1,17 @@
+/* First launches keyed by catalogue path. Add new launches here, not edits.
+   Use UTC ISO timestamps and the commit that first introduced the launch page.
+   The home catalogue supplies display names and takes the 10 newest.
+   See docs/recent-simulation-additions.md for the evidence and inclusion rule. */
+window.SCISIMS_RECENT_ADDITIONS = Object.freeze({
+  'MathsSims/HowManyFolds/': { addedAt:'2026-12-05T09:53:41Z', firstCommit:'350040b' },
+  'Math/AlgebraBuilder/': { addedAt:'2026-12-02T21:36:34Z', firstCommit:'552fbf2' },
+  'TeacherSims/RandomNameSelector/': { addedAt:'2026-12-01T23:36:11Z', firstCommit:'2565e3e' },
+  'Games/SciJigsaw/': { addedAt:'2026-12-01T06:06:08Z', firstCommit:'990143b' },
+  'BioSims/MicroscopeMeasurement/': { addedAt:'2026-11-28T05:34:11Z', firstCommit:'fbc7959' },
+  'ChemSims/SeparationChallenge/': { addedAt:'2026-11-28T05:34:11Z', firstCommit:'fbc7959' },
+  'PhySims/HeatTransferHouse/': { addedAt:'2026-11-28T05:34:11Z', firstCommit:'fbc7959' },
+  'WorkingScientifically/SamplingBias/': { addedAt:'2026-11-28T05:34:11Z', firstCommit:'fbc7959' },
+  'TeacherSims/Class/': { addedAt:'2026-11-25T19:56:09Z', firstCommit:'84ff5e4' },
+  'EarthSims/RevisionEngine/': { addedAt:'2026-11-24T08:57:07Z', firstCommit:'7f59192' },
+  'BioSims/RevisionEngine/': { addedAt:'2026-11-24T08:45:11Z', firstCommit:'3be0115' },
+});

@@ -820,6 +820,7 @@
 
   <p class="footer-note"><strong>Catalogue audit:</strong> every repository folder containing a teacher tool, simulation or game <code>index.html</code> is represented in this catalogue. <strong>Adding a new item:</strong> add one new object to the <code>SIMS</code> list in the script, including its section, subgroup, title, description, path and tags. Optional <code>type</code>, <code>version</code>, <code>added</code> and <code>updated</code> fields provide teacher-facing release information. The page will automatically place it in the correct section and make it searchable.</p>
 
+<script src="shared/scisims-recent-additions.js"></script>
 <script>
   'use strict';
 
@@ -5031,29 +5032,21 @@
     }
   });
 
-  const RECENT_SIM_PAGES = [
-    ["MathsSims/HowManyFolds/", "05/12/2026"],
-    ["TeacherSims/RandomNameSelector/", "02/12/2026"],
-    ["BioSims/MicroscopeMeasurement/", "28/11/2026"],
-    ["ChemSims/SeparationChallenge/", "28/11/2026"],
-    ["PhySims/HeatTransferHouse/", "28/11/2026"],
-    ["WorkingScientifically/SamplingBias/", "28/11/2026"],
-    ["BioSims/RevisionEngine/", "24/11/2026"],
-    ["EarthSims/RevisionEngine/", "24/11/2026"],
-    ["TeacherSims/FoodWebBuilder/", "23/11/2026"],
-    ["TeacherSims/ParticleDetective/", "23/11/2026"],
-    ["TeacherSims/ScienceSequence/", "22/11/2026"],
-  ];
-
   function renderRecentSimPages(){
     const grid=document.getElementById('recentSimsGrid');
-    RECENT_SIM_PAGES.forEach(([path,date])=>{
-      const sim=SIMS.find(item=>item.path===path);
-      if(!sim)return;
-      const card=createCard(sim);
-      card.appendChild(createTextElement('p','recent-created','Created '+date));
-      grid.appendChild(card);
+    const dateFormat=new Intl.DateTimeFormat('en-AU',{
+      timeZone:'Australia/Sydney',day:'2-digit',month:'2-digit',year:'numeric'
     });
+    const additions=Object.entries(window.SCISIMS_RECENT_ADDITIONS || {})
+      .filter(([path])=>SIMS.some(sim=>sim.path===path))
+      .sort(([a,left],[b,right])=>right.addedAt.localeCompare(left.addedAt) || a.localeCompare(b))
+      .slice(0,10);
+    for(const [path,{addedAt}] of additions){
+      const sim=SIMS.find(item=>item.path===path);
+      const card=createCard(sim);
+      card.appendChild(createTextElement('p','recent-created','Created '+dateFormat.format(new Date(addedAt))));
+      grid.appendChild(card);
+    }
   }
 
   renderRecentSimPages();

@@ -102,7 +102,10 @@
     if (event.target.closest('.scisims-nav-link, .scisims-nav-brand')) setOpen(false);
   });
   document.addEventListener('keydown', event => {
-    if (event.key === 'Escape') setOpen(false);
+    if (event.key !== 'Escape' || !nav.classList.contains('is-open')) return;
+    const returnFocus = nav.contains(document.activeElement);
+    setOpen(false);
+    if (returnFocus) toggle.focus();
   });
   document.addEventListener('click', event => {
     if (!nav.contains(event.target)) setOpen(false);
