@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#123a38">
+  <title>Science Games | SciSims</title>
+  <link rel="icon" href="../favicon.png" type="image/png">
+  <link rel="stylesheet" href="../shared/scisims-nav.css">
+  <link rel="stylesheet" href="hub.css?v=1">
+  <script defer src="../shared/scisims-nav.js"></script>
+  <script type="module" src="hub.mjs?v=1"></script>
+</head>
+<body>
+  <div id="scisimsSiteNav"></div>
+  <header class="games-hero">
+    <div class="wrap">
+      <p class="eyebrow">SCISIMS / CLASSROOM PLAY</p>
+      <h1>Science Games</h1>
+      <p>Crack a code, solve a science mystery or put your class’s knowledge to the test.</p>
+      <a href="#catalogue">Browse the games ↓</a>
+    </div>
+  </header>
+  <main class="wrap">
+    <section class="picker" aria-labelledby="picker-heading">
+      <div>
+        <p class="eyebrow">RANDOM GAME PICKER</p>
+        <h2 id="picker-heading">Let the wheel decide.</h2>
+        <p>Every game in your current selection gets an equal chance.</p>
+        <div class="actions">
+          <button id="spin" type="button" disabled>Spin the wheel</button>
+          <a id="spin-play" class="button" hidden></a>
+        </div>
+        <p id="result" class="result" role="status" aria-atomic="true"></p>
+      </div>
+      <div class="wheel" aria-hidden="true"><span class="pointer"></span><div id="disc"></div><span class="hub-dot">SCI</span></div>
+    </section>
+    <section id="catalogue" aria-labelledby="catalogue-heading">
+      <h2 id="catalogue-heading">Find a game</h2>
+      <div class="filters">
+        <label for="search">Search games <input id="search" type="search" placeholder="Try Chemistry, puzzles or Jeopardy"></label>
+        <label for="group">Collection <select id="group"><option value="">All collections</option></select></label>
+      </div>
+      <p id="count" role="status"></p>
+      <div id="games" class="cards"></div>
+      <noscript><p>The games hub needs JavaScript. <a href="../index.html#stage6games">Find original games in the SciSims catalogue.</a></p></noscript>
+    </section>
+    <p class="back"><a href="../index.html">← Back to SciSims simulations</a> · <a href="https://scisims3000.github.io/MG3K/">MG3K maths games →</a></p>
+  </main>
+  <dialog id="player" aria-labelledby="playing">
+    <div class="player-shell">
+      <div class="player-tools">
+        <h2 id="playing"></h2>
+        <button id="fullscreen" type="button" aria-pressed="false">⛶ Game fullscreen</button>
+        <a id="original" target="_blank" rel="noopener">Open original ↗</a>
+        <button id="close" type="button">Back to games</button>
+      </div>
+      <iframe id="game" title="Science game" allow="fullscreen"></iframe>
+    </div>
+  </dialog>
+</body>
+</html>
