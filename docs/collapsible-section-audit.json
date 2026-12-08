@@ -1712,67 +1712,149 @@
     },
     {
       "path": "PhySims/CRO/index.html",
-      "status": "not inspected"
+      "status": "no static evidence",
+      "details": 0,
+      "summaries": [],
+      "custom": [],
+      "note": "",
+      "sha": "e8c29a4520b17ec81f1166e3c167f5c27f781034"
     },
     {
       "path": "PhySims/LongWave/index.html",
-      "status": "not inspected"
+      "status": "no static evidence",
+      "details": 0,
+      "summaries": [],
+      "custom": [],
+      "note": "",
+      "sha": "f3a70422da8d71f7d0cc816ea662c8096fddd29b"
     },
     {
       "path": "PhySims/SoundGen/index.html",
-      "status": "not inspected"
+      "status": "no static evidence",
+      "details": 0,
+      "summaries": [],
+      "custom": [],
+      "note": "",
+      "sha": "ed21a00876fb392fc0f6f6db144814e9f7305199"
     },
     {
       "path": "PhySims/TransWave/index.html",
-      "status": "not inspected"
+      "status": "no static evidence",
+      "details": 0,
+      "summaries": [],
+      "custom": [],
+      "note": "",
+      "sha": "e4e0487bf4674b2e9fe9ffbff54c9e8cddcea7a2"
     },
     {
       "path": "BioSims/Zombie/index.html",
-      "status": "not inspected"
+      "status": "no static evidence",
+      "details": 0,
+      "summaries": [],
+      "custom": [],
+      "note": "",
+      "sha": "f6a4ec0f845665eb61909113ec7ae463cdde6338"
     },
     {
       "path": "Math/AlgebraBuilder/index.html",
-      "status": "not inspected"
+      "status": "guide-only evidence",
+      "details": 1,
+      "summaries": [
+        "Teacher guide"
+      ],
+      "custom": [],
+      "note": "",
+      "sha": "329929c864599b8c50f4705968830ee1fadced74"
     },
     {
       "path": "Math/Galton/index.html",
-      "status": "not inspected"
+      "status": "no static evidence",
+      "details": 0,
+      "summaries": [],
+      "custom": [],
+      "note": "",
+      "sha": "e295f76b4322f160a220772a5f8498e2bd3532b9"
     },
     {
       "path": "Math/Lottery/index.html",
-      "status": "not inspected"
+      "status": "no static evidence",
+      "details": 0,
+      "summaries": [],
+      "custom": [],
+      "note": "",
+      "sha": "6ea0b05ac8c6c4dc7a0f77cb5105b85ff44b2221"
     },
     {
       "path": "BioSims/Eye/index.html",
-      "status": "not inspected"
+      "status": "no static evidence",
+      "details": 0,
+      "summaries": [],
+      "custom": [],
+      "note": "",
+      "sha": "e2d5cf3b45d5195a9897d71768bc0b3728477ed2"
     },
     {
       "path": "BioSims/Ear/index.html",
-      "status": "not inspected"
+      "status": "no static evidence",
+      "details": 0,
+      "summaries": [],
+      "custom": [],
+      "note": "",
+      "sha": "80e9fcef341aaeb8f299f4c3202418b3b63951c8"
     },
     {
       "path": "PhySims/DrumSizes/index.html",
-      "status": "not inspected"
+      "status": "no static evidence",
+      "details": 0,
+      "summaries": [],
+      "custom": [],
+      "note": "",
+      "sha": "51a7d833b0a05b1247c81159fcbdc75bf7cc23d3"
     },
     {
       "path": "PhySims/GuitarString/index.html",
-      "status": "not inspected"
+      "status": "no static evidence",
+      "details": 0,
+      "summaries": [],
+      "custom": [],
+      "note": "",
+      "sha": "fd7b27ea8c5f2e89bfc840b9550ffbfa482c9b37"
     },
     {
       "path": "ChemSims/MolMod/index.html",
-      "status": "not inspected"
+      "status": "no static evidence",
+      "details": 0,
+      "summaries": [],
+      "custom": [],
+      "note": "",
+      "sha": "ca15c0e587cf346f937b17df182d499d240a8e01"
     },
     {
       "path": "Games/HSCConnections/Biology/index.html",
-      "status": "not inspected"
+      "status": "external/complex UI",
+      "details": 0,
+      "summaries": [],
+      "custom": [],
+      "note": "Additional scripts: ../../../shared/stage6-year11-games.js",
+      "sha": "808c153b4959bf804a52d711c1e4476a90e44b83"
     },
     {
       "path": "Games/HSCWordMatch/Biology/index.html",
-      "status": "not inspected"
+      "status": "external/complex UI",
+      "details": 0,
+      "summaries": [],
+      "custom": [],
+      "note": "Additional scripts: ../../../shared/stage6-year11-games.js",
+      "sha": "d81eb117592643a3a1e6bda8fb09271ea65e649a"
     },
     {
       "path": "Games/Stage6ChainReaction/Biology/index.html",
-      "status": "not inspected"
+      "status": "external/complex UI",
+      "details": 0,
+      "summaries": [],
+      "custom": [],
+      "note": "Additional scripts: ../../../shared/stage6-year11-games.js",
+      "sha": "1cea8fa0d2ae8e621d2ff2bfaba9bd58c9e209c6"
     },
     {
       "path": "Games/HSCConnections/Chemistry/index.html",
@@ -1912,10 +1994,10 @@
   ],
   "counts": {
     "native evidence": 44,
-    "external/complex UI": 20,
-    "no static evidence": 107,
-    "guide-only evidence": 1,
+    "external/complex UI": 23,
+    "no static evidence": 119,
+    "guide-only evidence": 2,
     "custom evidence": 1,
-    "not inspected": 44
+    "not inspected": 28
   }
 }
