@@ -1566,67 +1566,149 @@
     },
     {
       "path": "Games/RevisionHub/index.html",
-      "status": "not inspected"
+      "status": "external/complex UI",
+      "details": 0,
+      "summaries": [],
+      "custom": [],
+      "note": "Additional scripts: ../../shared/revision-bank-loader.js, app.js",
+      "sha": "f09145223cdeed8ad9c8be87fb93807cbc395afc"
     },
     {
       "path": "Games/SciX15Marker/index.html",
-      "status": "not inspected"
+      "status": "no static evidence",
+      "details": 0,
+      "summaries": [],
+      "custom": [],
+      "note": "",
+      "sha": "7ca6719d2bc18ce192bb73463c50b716485139f3"
     },
     {
       "path": "BrainBreak/ParticlePanic/index.html",
-      "status": "not inspected"
+      "status": "no static evidence",
+      "details": 0,
+      "summaries": [],
+      "custom": [],
+      "note": "",
+      "sha": "782edbabce56fbdc87ba719ed50a117e289d656e"
     },
     {
       "path": "BrainBreak/Pong/index.html",
-      "status": "not inspected"
+      "status": "no static evidence",
+      "details": 0,
+      "summaries": [],
+      "custom": [],
+      "note": "",
+      "sha": "bed53b55c5556882a99d7e546129a151291f8140"
     },
     {
       "path": "BrainBreak/Stroop/index.html",
-      "status": "not inspected"
+      "status": "no static evidence",
+      "details": 0,
+      "summaries": [],
+      "custom": [],
+      "note": "",
+      "sha": "b18af30db8f2e91e4e2822017a25d6589d17831f"
     },
     {
       "path": "BrainBreak/Target/index.html",
-      "status": "not inspected"
+      "status": "no static evidence",
+      "details": 0,
+      "summaries": [],
+      "custom": [],
+      "note": "",
+      "sha": "4ad2ab292b26c7360a4d5abb352e30386a496dad"
     },
     {
       "path": "BrainBreak/Snake/index.html",
-      "status": "not inspected"
+      "status": "no static evidence",
+      "details": 0,
+      "summaries": [],
+      "custom": [],
+      "note": "",
+      "sha": "c582e2af2c047552c06b9d232d97757802661990"
     },
     {
       "path": "InterestingSims/LemStand/index.html",
-      "status": "not inspected"
+      "status": "native evidence",
+      "details": 1,
+      "summaries": [
+        "Teacher notes"
+      ],
+      "custom": [],
+      "note": "",
+      "sha": "7ed9be935d0f49396c1408b4983b2f32d3c3f3ad"
     },
     {
       "path": "InterestingSims/DualOsc/index.html",
-      "status": "not inspected"
+      "status": "no static evidence",
+      "details": 0,
+      "summaries": [],
+      "custom": [],
+      "note": "",
+      "sha": "2c557c3a423b7edc390d87a2004af54299d52d69"
     },
     {
       "path": "InterestingSims/TwoToneOsc/index.html",
-      "status": "not inspected"
+      "status": "no static evidence",
+      "details": 0,
+      "summaries": [],
+      "custom": [],
+      "note": "",
+      "sha": "c1f229f1f414b134a6f3bb915bfb297f11360284"
     },
     {
       "path": "InterestingSims/KOAS/index.html",
-      "status": "not inspected"
+      "status": "no static evidence",
+      "details": 0,
+      "summaries": [],
+      "custom": [],
+      "note": "",
+      "sha": "71768af0264b00c9dc64bb6e1610c33c1a38c591"
     },
     {
       "path": "InterestingSims/Fractal/index.html",
-      "status": "not inspected"
+      "status": "no static evidence",
+      "details": 0,
+      "summaries": [],
+      "custom": [],
+      "note": "",
+      "sha": "30070132964656a122c3752a8d38df21afa033bc"
     },
     {
       "path": "PhySims/Cars/index.html",
-      "status": "not inspected"
+      "status": "no static evidence",
+      "details": 0,
+      "summaries": [],
+      "custom": [],
+      "note": "",
+      "sha": "8ef8b20e607699c39e00c3c45756409030b567fb"
     },
     {
       "path": "PhySims/TickerTimer/index.html",
-      "status": "not inspected"
+      "status": "no static evidence",
+      "details": 0,
+      "summaries": [],
+      "custom": [],
+      "note": "",
+      "sha": "837fcb9b79cea6ea782dec45005e26cdbc99655b"
     },
     {
       "path": "PhySims/StaticWire/index.html",
-      "status": "not inspected"
+      "status": "no static evidence",
+      "details": 0,
+      "summaries": [],
+      "custom": [],
+      "note": "",
+      "sha": "3c098b6cfac50b26e5c65ad6e327e4a4088c3f8a"
     },
     {
       "path": "PhySims/TwoWire/index.html",
-      "status": "not inspected"
+      "status": "no static evidence",
+      "details": 0,
+      "summaries": [],
+      "custom": [],
+      "note": "",
+      "sha": "c75d84dca7f7c82703a073888214d9e6f1603784"
     },
     {
       "path": "PhySims/CRO/index.html",
@@ -1829,11 +1911,11 @@
     "BioSims/PredPrey/index.html"
   ],
   "counts": {
-    "native evidence": 43,
-    "external/complex UI": 19,
-    "no static evidence": 93,
+    "native evidence": 44,
+    "external/complex UI": 20,
+    "no static evidence": 107,
     "guide-only evidence": 1,
     "custom evidence": 1,
-    "not inspected": 60
+    "not inspected": 44
   }
 }
