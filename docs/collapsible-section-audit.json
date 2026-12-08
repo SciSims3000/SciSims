@@ -1402,7 +1402,12 @@
     },
     {
       "path": "PhySims/RelTrain/index.html",
-      "status": "not inspected"
+      "status": "no static evidence",
+      "details": 0,
+      "summaries": [],
+      "custom": [],
+      "note": "",
+      "sha": "b9fddb44dcd818e887de575b6c4704cb5c7a1197"
     },
     {
       "path": "PhySims/Optics/index.html",
@@ -1415,51 +1420,113 @@
     },
     {
       "path": "PhySims/Microscope/index.html",
-      "status": "not inspected"
+      "status": "no static evidence",
+      "details": 0,
+      "summaries": [],
+      "custom": [],
+      "note": "",
+      "sha": "8a3bc101f2fefe05522e82c24c2eafb74687250a"
     },
     {
       "path": "PhySims/PhotoElectric/index.html",
-      "status": "not inspected"
+      "status": "no static evidence",
+      "details": 0,
+      "summaries": [],
+      "custom": [],
+      "note": "",
+      "sha": "c6028827a3256e60e49e40ad1e9d60376f782e0e"
     },
     {
       "path": "PhySims/LightLaws/index.html",
-      "status": "not inspected"
+      "status": "no static evidence",
+      "details": 0,
+      "summaries": [],
+      "custom": [],
+      "note": "",
+      "sha": "63f0b1e632d3266c6913c9090e6a3f706b32c8c4"
     },
     {
       "path": "PhySims/SpecRel/index.html",
-      "status": "not inspected"
+      "status": "no static evidence",
+      "details": 0,
+      "summaries": [],
+      "custom": [],
+      "note": "",
+      "sha": "db7ff7348888f9e5f7f48247b7ee4e6a72332cf9"
     },
     {
       "path": "PhySims/Spectrometer/index.html",
-      "status": "not inspected"
+      "status": "no static evidence",
+      "details": 0,
+      "summaries": [],
+      "custom": [],
+      "note": "",
+      "sha": "a9efaf4ff4a23ded1dcf9047e4dee937d368b086"
     },
     {
       "path": "PhySims/Telescope/index.html",
-      "status": "not inspected"
+      "status": "no static evidence",
+      "details": 0,
+      "summaries": [],
+      "custom": [],
+      "note": "",
+      "sha": "a8340871d1478d873f37319dd1bd44d03c1522ed"
     },
     {
       "path": "PhySims/NuclearReactor/index.html",
-      "status": "not inspected"
+      "status": "no static evidence",
+      "details": 0,
+      "summaries": [],
+      "custom": [],
+      "note": "",
+      "sha": "23ea0b56d935380131a3d62efff9f26334b53172"
     },
     {
       "path": "BrainBreak/GravitySlingshot/index.html",
-      "status": "not inspected"
+      "status": "no static evidence",
+      "details": 0,
+      "summaries": [],
+      "custom": [],
+      "note": "",
+      "sha": "e6ae94783bf0480fbaadaedef6f2285aa0cdf1da"
     },
     {
       "path": "BrainBreak/ImmuneDefender/index.html",
-      "status": "not inspected"
+      "status": "no static evidence",
+      "details": 0,
+      "summaries": [],
+      "custom": [],
+      "note": "",
+      "sha": "3f58a51038869191e8be749f433af96ad57d3a2f"
     },
     {
       "path": "Games/ScienceWordMatch/index.html",
-      "status": "not inspected"
+      "status": "external/complex UI",
+      "details": 0,
+      "summaries": [],
+      "custom": [],
+      "note": "Additional scripts: ../../shared/standalone-revision-banks.js",
+      "sha": "1f3ac0c0e76fd2de031f9576bf8b8dc9acb668ed"
     },
     {
       "path": "Games/MysteryScienceWord/index.html",
-      "status": "not inspected"
+      "status": "native evidence",
+      "details": 1,
+      "summaries": [
+        "Bulk custom word import"
+      ],
+      "custom": [],
+      "note": "Additional scripts: ../../shared/standalone-revision-banks.js",
+      "sha": "4d8b5bcfc8d4d84a4d9f22f5f9be570dc4cfde49"
     },
     {
       "path": "Games/OddOneOut/index.html",
-      "status": "not inspected"
+      "status": "external/complex UI",
+      "details": 0,
+      "summaries": [],
+      "custom": [],
+      "note": "Additional scripts: ../../shared/standalone-revision-banks.js",
+      "sha": "3ca655854e8e8de8d4ccc7572c11ae95d8ad3b46"
     },
     {
       "path": "Games/ScienceConnections/index.html",
@@ -1472,15 +1539,30 @@
     },
     {
       "path": "Games/ChainReactions/index.html",
-      "status": "not inspected"
+      "status": "external/complex UI",
+      "details": 0,
+      "summaries": [],
+      "custom": [],
+      "note": "Additional scripts: ../../shared/standalone-revision-banks.js",
+      "sha": "e13fa0f921f8d1644f44f1527a66726c27bf60e5"
     },
     {
       "path": "Games/Jeopardy/index.html",
-      "status": "not inspected"
+      "status": "no static evidence",
+      "details": 0,
+      "summaries": [],
+      "custom": [],
+      "note": "",
+      "sha": "64c8f0d3ee8c451ce6347032bb568fc77295b283"
     },
     {
       "path": "Games/Jeopardy/Junior/index.html",
-      "status": "not inspected"
+      "status": "external/complex UI",
+      "details": 0,
+      "summaries": [],
+      "custom": [],
+      "note": "Additional scripts: ../../../shared/jeopardy-course-switcher.js, jeopardy-banks.js?v=90d9e16",
+      "sha": "45e07da51eb1815d687ce4184d58d74d018ea275"
     },
     {
       "path": "Games/RevisionHub/index.html",
@@ -1747,11 +1829,11 @@
     "BioSims/PredPrey/index.html"
   ],
   "counts": {
-    "native evidence": 42,
-    "external/complex UI": 15,
-    "no static evidence": 82,
+    "native evidence": 43,
+    "external/complex UI": 19,
+    "no static evidence": 93,
     "guide-only evidence": 1,
     "custom evidence": 1,
-    "not inspected": 76
+    "not inspected": 60
   }
 }
