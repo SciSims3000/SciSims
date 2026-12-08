@@ -1,6 +1,6 @@
 {
   "date": "2026-12-09",
-  "scope": "Main catalogue local HTML targets. Source indicators only, not browser compliance.",
+  "scope": "All 217 distinct local main-catalogue HTML targets, 09/12/2026. Static markup/source indicator audit completed; external script/iframe implementations, keyboard behaviour, reflow, data retention and actual browser operation require further review. Guide-only includes version/about disclosure. No static evidence is a review flag, not proof of non-compliance. Existing native disclosures are not proof of full standard compliance.",
   "inventory": [
     {
       "path": "MathsSims/HowManyFolds/index.html",
@@ -19,7 +19,8 @@
         "collapse"
       ],
       "note": "",
-      "sha": "cb69d139bbac548a88a64f3889ebdeaacc3827f9"
+      "sha": "cb69d139bbac548a88a64f3889ebdeaacc3827f9",
+      "priority": "verify existing controls"
     },
     {
       "path": "TeacherSims/RandomNameSelector/index.html",
@@ -33,7 +34,8 @@
       ],
       "custom": [],
       "note": "",
-      "sha": "b6b117dd0b5e7c7cca88ef9b4712dfc094494379"
+      "sha": "b6b117dd0b5e7c7cca88ef9b4712dfc094494379",
+      "priority": "verify existing controls"
     },
     {
       "path": "Games/SciJigsaw/index.html",
@@ -46,7 +48,8 @@
       ],
       "custom": [],
       "note": "Additional scripts: image-library.js",
-      "sha": "ab89a63fc97dc78ea5d2f84a86fc4d0e7f620647"
+      "sha": "ab89a63fc97dc78ea5d2f84a86fc4d0e7f620647",
+      "priority": "verify existing controls"
     },
     {
       "path": "BioSims/MicroscopeMeasurement/index.html",
@@ -59,7 +62,8 @@
       ],
       "custom": [],
       "note": "Additional script(s): ../../shared/inquiry-labs/models.js, ../../shared/inquiry-labs/common.js?v=1.0.3, app.js?v=1.0.3",
-      "sha": "763ba365aa5fe29ee67f73a95b8a6c6b1d6fab01"
+      "sha": "763ba365aa5fe29ee67f73a95b8a6c6b1d6fab01",
+      "priority": "verify existing controls"
     },
     {
       "path": "ChemSims/SeparationChallenge/index.html",
@@ -72,7 +76,8 @@
       ],
       "custom": [],
       "note": "Additional script(s): ../../shared/inquiry-labs/models.js, ../../shared/inquiry-labs/common.js?v=1.0.3, app.js?v=1.0.3",
-      "sha": "ce18196583d644b5d90030cc98b66dcdf91899b3"
+      "sha": "ce18196583d644b5d90030cc98b66dcdf91899b3",
+      "priority": "verify existing controls"
     },
     {
       "path": "PhySims/HeatTransferHouse/index.html",
@@ -85,7 +90,8 @@
       ],
       "custom": [],
       "note": "Additional script(s): ../../shared/inquiry-labs/models.js, ../../shared/inquiry-labs/common.js?v=1.0.3, app.js?v=1.0.3",
-      "sha": "0d0da4a097eacb9d637b7be6a7919ac81f482b19"
+      "sha": "0d0da4a097eacb9d637b7be6a7919ac81f482b19",
+      "priority": "verify existing controls"
     },
     {
       "path": "WorkingScientifically/SamplingBias/index.html",
@@ -98,7 +104,8 @@
       ],
       "custom": [],
       "note": "Additional script(s): ../../shared/inquiry-labs/models.js, ../../shared/inquiry-labs/common.js?v=1.0.3, app.js?v=1.0.3",
-      "sha": "bbb2b08afe6196d0529404bd27e587ba3c50a7fb"
+      "sha": "bbb2b08afe6196d0529404bd27e587ba3c50a7fb",
+      "priority": "verify existing controls"
     },
     {
       "path": "EarthSims/RevisionEngine/index.html",
@@ -107,7 +114,8 @@
       "summaries": [],
       "custom": [],
       "note": "Additional scripts: bank.js, app.js",
-      "sha": "8915f734dbead20ac8d8d93bb7c5f19d9bf9907b"
+      "sha": "8915f734dbead20ac8d8d93bb7c5f19d9bf9907b",
+      "priority": "inspect underlying UI"
     },
     {
       "path": "BioSims/RevisionEngine/index.html",
@@ -116,7 +124,8 @@
       "summaries": [],
       "custom": [],
       "note": "Additional scripts: bank.js, app.js",
-      "sha": "fecf7d26ce1c0a58c2ad0f07da729aace9328fa5"
+      "sha": "fecf7d26ce1c0a58c2ad0f07da729aace9328fa5",
+      "priority": "inspect underlying UI"
     },
     {
       "path": "TeacherSims/FoodWebBuilder/index.html",
@@ -125,7 +134,8 @@
       "summaries": [],
       "custom": [],
       "note": "",
-      "sha": "2ad7400f5aa15b8fb4c2234546860aba8bbf54e3"
+      "sha": "2ad7400f5aa15b8fb4c2234546860aba8bbf54e3",
+      "priority": "priority retrofit review"
     },
     {
       "path": "TeacherSims/ParticleDetective/index.html",
@@ -134,7 +144,8 @@
       "summaries": [],
       "custom": [],
       "note": "",
-      "sha": "f181f859bfc26accf04d8f227ad1213b293a0360"
+      "sha": "f181f859bfc26accf04d8f227ad1213b293a0360",
+      "priority": "priority retrofit review"
     },
     {
       "path": "TeacherSims/ScienceCodebreaker/index.html",
@@ -143,7 +154,8 @@
       "summaries": [],
       "custom": [],
       "note": "",
-      "sha": "4a95e7236352f954d4fd2b672dfe328b748e541d"
+      "sha": "4a95e7236352f954d4fd2b672dfe328b748e541d",
+      "priority": "priority retrofit review"
     },
     {
       "path": "TeacherSims/ScienceFlow/index.html",
@@ -152,7 +164,8 @@
       "summaries": [],
       "custom": [],
       "note": "",
-      "sha": "0f9550f17332edbd4de2845cc33072eeb0ae03d1"
+      "sha": "0f9550f17332edbd4de2845cc33072eeb0ae03d1",
+      "priority": "priority retrofit review"
     },
     {
       "path": "TeacherSims/CircuitBuilder/index.html",
@@ -161,7 +174,8 @@
       "summaries": [],
       "custom": [],
       "note": "",
-      "sha": "7cf1ac0e5af6768a4f8f20acf66953d8a11a0504"
+      "sha": "7cf1ac0e5af6768a4f8f20acf66953d8a11a0504",
+      "priority": "priority retrofit review"
     },
     {
       "path": "TeacherSims/LabEscape/index.html",
@@ -172,7 +186,8 @@
       ],
       "custom": [],
       "note": "",
-      "sha": "2d6b61adbd3a390c44d723dd0eb15c3c597c7534"
+      "sha": "2d6b61adbd3a390c44d723dd0eb15c3c597c7534",
+      "priority": "verify existing controls"
     },
     {
       "path": "TeacherSims/ScienceSequence/index.html",
@@ -181,7 +196,8 @@
       "summaries": [],
       "custom": [],
       "note": "",
-      "sha": "5d350e8e2b0435abf3e36ad172d13d67384ae66f"
+      "sha": "5d350e8e2b0435abf3e36ad172d13d67384ae66f",
+      "priority": "priority retrofit review"
     },
     {
       "path": "PhySims/VectorRover/index.html",
@@ -192,7 +208,8 @@
       ],
       "custom": [],
       "note": "Additional scripts: game.js",
-      "sha": "77942eff7bfc5bdf050beb77686cf4c6f2e9861e"
+      "sha": "77942eff7bfc5bdf050beb77686cf4c6f2e9861e",
+      "priority": "verify existing controls"
     },
     {
       "path": "Games/GirderRush/index.html",
@@ -203,7 +220,8 @@
       ],
       "custom": [],
       "note": "",
-      "sha": "e3f2174bcc30879de2a13c007cba3fabe5f4d82a"
+      "sha": "e3f2174bcc30879de2a13c007cba3fabe5f4d82a",
+      "priority": "verify existing controls"
     },
     {
       "path": "EarthSims/SpaceGuessr/index.html",
@@ -215,7 +233,8 @@
       ],
       "custom": [],
       "note": "",
-      "sha": "1268e905b8b08ed8617b64fd9103676cd30a974d"
+      "sha": "1268e905b8b08ed8617b64fd9103676cd30a974d",
+      "priority": "verify existing controls"
     },
     {
       "path": "Games/ImmersionImagination/index.html",
@@ -226,7 +245,8 @@
       ],
       "custom": [],
       "note": "Additional scripts: app.js",
-      "sha": "3c155f64a86edea12c5c09904e9ea84cf7be8da7"
+      "sha": "3c155f64a86edea12c5c09904e9ea84cf7be8da7",
+      "priority": "verify existing controls"
     },
     {
       "path": "ChemSims/ElementConnections/index.html",
@@ -237,7 +257,8 @@
       ],
       "custom": [],
       "note": "",
-      "sha": "558451c8b056717f8ab07b748bb31225e4cbdc12"
+      "sha": "558451c8b056717f8ab07b748bb31225e4cbdc12",
+      "priority": "verify existing controls"
     },
     {
       "path": "ChemSims/RevisionEngine/index.html",
@@ -248,7 +269,8 @@
       ],
       "custom": [],
       "note": "",
-      "sha": "281adc02f9f45154614988f11307efbbb876f8da"
+      "sha": "281adc02f9f45154614988f11307efbbb876f8da",
+      "priority": "verify existing controls"
     },
     {
       "path": "PhySims/RevisionEngine/year-7.html",
@@ -259,7 +281,8 @@
       ],
       "custom": [],
       "note": "",
-      "sha": "4c092081df02bcc239ba8cbc5b8992b5b10786d4"
+      "sha": "4c092081df02bcc239ba8cbc5b8992b5b10786d4",
+      "priority": "verify existing controls"
     },
     {
       "path": "PhySims/RevisionEngine/worksheet.html",
@@ -268,7 +291,8 @@
       "summaries": [],
       "custom": [],
       "note": "",
-      "sha": "6eb9b0dcfd3c0780715b9ff0cd2aa1a1ab8ab82d"
+      "sha": "6eb9b0dcfd3c0780715b9ff0cd2aa1a1ab8ab82d",
+      "priority": "priority retrofit review"
     },
     {
       "path": "PhySims/RevisionEngine/index.html",
@@ -281,7 +305,8 @@
         "expandTrajectory"
       ],
       "note": "",
-      "sha": "3ff0c33287ff7abddd9d302d8f29885fa9ede3bb"
+      "sha": "3ff0c33287ff7abddd9d302d8f29885fa9ede3bb",
+      "priority": "verify existing controls"
     },
     {
       "path": "Animation-Lab/index.html",
@@ -292,7 +317,8 @@
       ],
       "custom": [],
       "note": "",
-      "sha": "9d7025ffd03abacc64f8e1b036f7782a11a6fc26"
+      "sha": "9d7025ffd03abacc64f8e1b036f7782a11a6fc26",
+      "priority": "verify existing controls"
     },
     {
       "path": "ChemSims/PeriodicTable/SciSims-3000-Periodic-Table-v1.2.html",
@@ -309,7 +335,8 @@
       ],
       "custom": [],
       "note": "",
-      "sha": "f2523c544bb544867fc83d80e56b3c5c0f40eab4"
+      "sha": "f2523c544bb544867fc83d80e56b3c5c0f40eab4",
+      "priority": "verify existing controls"
     },
     {
       "path": "EarthSims/CosmicJourney/index.html",
@@ -318,7 +345,8 @@
       "summaries": [],
       "custom": [],
       "note": "",
-      "sha": "dc7ac639a1f527a1dc1dae040e93b7e9f9a6dc17"
+      "sha": "dc7ac639a1f527a1dc1dae040e93b7e9f9a6dc17",
+      "priority": "priority retrofit review"
     },
     {
       "path": "EarthSims/EarthInMotion/index.html",
@@ -331,7 +359,8 @@
       ],
       "custom": [],
       "note": "",
-      "sha": "a6dd172b9605972ae17bf66d3b2067eefaf8ea93"
+      "sha": "a6dd172b9605972ae17bf66d3b2067eefaf8ea93",
+      "priority": "verify existing controls"
     },
     {
       "path": "PhySims/CombinationCircuits/index.html",
@@ -340,7 +369,8 @@
       "summaries": [],
       "custom": [],
       "note": "",
-      "sha": "fd1459a74ae6c4f2a338a41a56ae349475c48a8d"
+      "sha": "fd1459a74ae6c4f2a338a41a56ae349475c48a8d",
+      "priority": "priority retrofit review"
     },
     {
       "path": "PhySims/WorkEnergy/index.html",
@@ -349,7 +379,8 @@
       "summaries": [],
       "custom": [],
       "note": "",
-      "sha": "5e7baece9478d8c187c1fdc233f8635724709dd0"
+      "sha": "5e7baece9478d8c187c1fdc233f8635724709dd0",
+      "priority": "priority retrofit review"
     },
     {
       "path": "Games/Jeopardy/Biology/index.html",
@@ -358,7 +389,8 @@
       "summaries": [],
       "custom": [],
       "note": "Additional scripts: ../../../shared/jeopardy-course-switcher.js, jeopardy-bank.js?v=90d9e16",
-      "sha": "d5d7eee37eed6cf85deb3aa780c99a23577fd0e5"
+      "sha": "d5d7eee37eed6cf85deb3aa780c99a23577fd0e5",
+      "priority": "inspect underlying UI"
     },
     {
       "path": "Games/Jeopardy/Chemistry/index.html",
@@ -367,7 +399,8 @@
       "summaries": [],
       "custom": [],
       "note": "Additional scripts: ../../../shared/jeopardy-course-switcher.js, jeopardy-bank.js?v=90d9e16",
-      "sha": "a65701f8a7f847e412f956de2fd2cf8127a44b9c"
+      "sha": "a65701f8a7f847e412f956de2fd2cf8127a44b9c",
+      "priority": "inspect underlying UI"
     },
     {
       "path": "Games/Jeopardy/EarthEnvironmentalScience/index.html",
@@ -376,7 +409,8 @@
       "summaries": [],
       "custom": [],
       "note": "Additional scripts: ../../../shared/jeopardy-course-switcher.js, jeopardy-bank.js",
-      "sha": "30bb8e5ccfef7eb6c6f266e3e7a10fde0915f115"
+      "sha": "30bb8e5ccfef7eb6c6f266e3e7a10fde0915f115",
+      "priority": "inspect underlying UI"
     },
     {
       "path": "Games/Jeopardy/Physics/index.html",
@@ -385,7 +419,8 @@
       "summaries": [],
       "custom": [],
       "note": "Additional scripts: ../../../shared/jeopardy-course-switcher.js, jeopardy-bank.js?v=90d9e16",
-      "sha": "262500c8526ba4e78795985be6f995d0d84b49ae"
+      "sha": "262500c8526ba4e78795985be6f995d0d84b49ae",
+      "priority": "inspect underlying UI"
     },
     {
       "path": "Games/Jeopardy/ScienceExtension/index.html",
@@ -394,7 +429,8 @@
       "summaries": [],
       "custom": [],
       "note": "Additional scripts: ../../../shared/jeopardy-course-switcher.js, jeopardy-bank.js?v=90d9e16",
-      "sha": "485ad51a998f37f7c66b3c6db4cd1a453a3972d5"
+      "sha": "485ad51a998f37f7c66b3c6db4cd1a453a3972d5",
+      "priority": "inspect underlying UI"
     },
     {
       "path": "Games/Jeopardy/InvSci/index.html",
@@ -403,7 +439,8 @@
       "summaries": [],
       "custom": [],
       "note": "Additional scripts: ../../../shared/jeopardy-course-switcher.js, jeopardy-bank.js?v=90d9e16",
-      "sha": "c3f10358ff95dbf12a89d58859d3add99393c0b5"
+      "sha": "c3f10358ff95dbf12a89d58859d3add99393c0b5",
+      "priority": "inspect underlying UI"
     },
     {
       "path": "PracticeExamBuilder/index.html",
@@ -412,7 +449,8 @@
       "summaries": [],
       "custom": [],
       "note": "",
-      "sha": "61277b094c04a40524cd8512a1d313b0ed6ac931"
+      "sha": "61277b094c04a40524cd8512a1d313b0ed6ac931",
+      "priority": "review for applicability"
     },
     {
       "path": "EarthSims/SolarSystemShowdown/index.html",
@@ -426,7 +464,8 @@
       ],
       "custom": [],
       "note": "",
-      "sha": "682e73656e1535bfecd47f557bf001c1882344d9"
+      "sha": "682e73656e1535bfecd47f557bf001c1882344d9",
+      "priority": "verify existing controls"
     },
     {
       "path": "BrainBreak/ScienceLetters/index.html",
@@ -437,7 +476,8 @@
       ],
       "custom": [],
       "note": "",
-      "sha": "ce05500365f1c0c31d9b558214a2a1cbe297b9e7"
+      "sha": "ce05500365f1c0c31d9b558214a2a1cbe297b9e7",
+      "priority": "verify existing controls"
     },
     {
       "path": "BrainBreak/TargetReactor/index.html",
@@ -449,7 +489,8 @@
       ],
       "custom": [],
       "note": "",
-      "sha": "08bc66ce3b0c0d0ba37d4bdba164bdbe07763a20"
+      "sha": "08bc66ce3b0c0d0ba37d4bdba164bdbe07763a20",
+      "priority": "verify existing controls"
     },
     {
       "path": "PhySims/QuantitiesOfMotion/index.html",
@@ -460,7 +501,8 @@
       ],
       "custom": [],
       "note": "",
-      "sha": "71063d9b17cd2e4ccb8b879419fcbdcf544e51c2"
+      "sha": "71063d9b17cd2e4ccb8b879419fcbdcf544e51c2",
+      "priority": "verify existing controls"
     },
     {
       "path": "PhySims/InclinedPlane/index.html",
@@ -471,7 +513,8 @@
       ],
       "custom": [],
       "note": "",
-      "sha": "b70c4c6de7819b36147421cee231d6efc4333149"
+      "sha": "b70c4c6de7819b36147421cee231d6efc4333149",
+      "priority": "verify existing controls"
     },
     {
       "path": "PhySims/SpeedOfSound/index.html",
@@ -483,7 +526,8 @@
       ],
       "custom": [],
       "note": "",
-      "sha": "11ab7ab4272bf6fdcda452bd73280a6b312f8455"
+      "sha": "11ab7ab4272bf6fdcda452bd73280a6b312f8455",
+      "priority": "verify existing controls"
     },
     {
       "path": "PhySims/LightIntensity/index.html",
@@ -492,7 +536,8 @@
       "summaries": [],
       "custom": [],
       "note": "",
-      "sha": "fba4227573f5cb0fab68e177004705e6fbb799e6"
+      "sha": "fba4227573f5cb0fab68e177004705e6fbb799e6",
+      "priority": "priority retrofit review"
     },
     {
       "path": "PhySims/Electroscope/index.html",
@@ -503,7 +548,8 @@
       ],
       "custom": [],
       "note": "",
-      "sha": "14eb0446ba13cdf1ccb18c09ddee7f7ea0340901"
+      "sha": "14eb0446ba13cdf1ccb18c09ddee7f7ea0340901",
+      "priority": "verify existing controls"
     },
     {
       "path": "PhySims/Solenoid/index.html",
@@ -515,7 +561,8 @@
       ],
       "custom": [],
       "note": "",
-      "sha": "56cd16fceadb44c13cc5fe8637a091b06e14969b"
+      "sha": "56cd16fceadb44c13cc5fe8637a091b06e14969b",
+      "priority": "verify existing controls"
     },
     {
       "path": "TeacherSims/PresentationPlayer/index.html",
@@ -524,7 +571,8 @@
       "summaries": [],
       "custom": [],
       "note": "",
-      "sha": "e7398b693f231680653f02f3a68c274ca3668fcc"
+      "sha": "e7398b693f231680653f02f3a68c274ca3668fcc",
+      "priority": "priority retrofit review"
     },
     {
       "path": "TeacherSims/Class/index.html",
@@ -540,7 +588,8 @@
       ],
       "custom": [],
       "note": "Additional script(s): core.js, spreadsheet.js?v=1.0.4, app.js?v=1.2.3",
-      "sha": "61443f7cb4d8af03c8bc264f573931780ce39d98"
+      "sha": "61443f7cb4d8af03c8bc264f573931780ce39d98",
+      "priority": "verify existing controls"
     },
     {
       "path": "TeacherSims/GroupMaker/index.html",
@@ -549,7 +598,8 @@
       "summaries": [],
       "custom": [],
       "note": "Additional script(s): ../../shared/scisims-class-list.js, ../../shared/scisims-legacy-class.js",
-      "sha": "b4a011e5c980ed685e07667eab6e0588b3246393"
+      "sha": "b4a011e5c980ed685e07667eab6e0588b3246393",
+      "priority": "inspect underlying UI"
     },
     {
       "path": "TeacherSims/SeatingPlanMaker/index.html",
@@ -567,7 +617,8 @@
       ],
       "custom": [],
       "note": "Additional script(s): ../../shared/scisims-class-list.js, ../../shared/scisims-legacy-class.js",
-      "sha": "6a603af0d4efd147df0e980a2ebf44f699b5814c"
+      "sha": "6a603af0d4efd147df0e980a2ebf44f699b5814c",
+      "priority": "verify existing controls"
     },
     {
       "path": "TeacherSims/EverybodyThinks/index.html",
@@ -576,7 +627,8 @@
       "summaries": [],
       "custom": [],
       "note": "Additional scripts: ../../shared/scisims-class-list.js, ./assets/index-DmKI_J8M.js?v=classlist1, ./question-pool-addon.js?v=6, ../../shared/scisims-legacy-class.js",
-      "sha": "c74f5beee7a9af0a5874545b5015e828892a4830"
+      "sha": "c74f5beee7a9af0a5874545b5015e828892a4830",
+      "priority": "inspect underlying UI"
     },
     {
       "path": "TeacherSims/Cookie/index.html",
@@ -585,7 +637,8 @@
       "summaries": [],
       "custom": [],
       "note": "Additional scripts: ../shared/otu-bank-app.js",
-      "sha": "686fbf074f9b8091eb0db19b5de0a9286dd1b5f4"
+      "sha": "686fbf074f9b8091eb0db19b5de0a9286dd1b5f4",
+      "priority": "inspect underlying UI"
     },
     {
       "path": "TeacherSims/Countdown/index.html",
@@ -594,7 +647,8 @@
       "summaries": [],
       "custom": [],
       "note": "",
-      "sha": "1ac9403db09b32a7c843e654f5a6e7ee6f8eebac"
+      "sha": "1ac9403db09b32a7c843e654f5a6e7ee6f8eebac",
+      "priority": "priority retrofit review"
     },
     {
       "path": "TeacherSims/Magic8/index.html",
@@ -603,7 +657,8 @@
       "summaries": [],
       "custom": [],
       "note": "",
-      "sha": "5bb3f568ec247a63bdb3252770605ad04d627e1c"
+      "sha": "5bb3f568ec247a63bdb3252770605ad04d627e1c",
+      "priority": "priority retrofit review"
     },
     {
       "path": "TeacherSims/WouldYou/index.html",
@@ -612,7 +667,8 @@
       "summaries": [],
       "custom": [],
       "note": "Additional scripts: ../shared/otu-bank-app.js?v=2.1.0",
-      "sha": "f9091d28a25c7b06dbe7b1907ca115d361c0ca95"
+      "sha": "f9091d28a25c7b06dbe7b1907ca115d361c0ca95",
+      "priority": "inspect underlying UI"
     },
     {
       "path": "TeacherSims/SciSlide/index.html",
@@ -623,7 +679,8 @@
       ],
       "custom": [],
       "note": "",
-      "sha": "9da735090ea9c6c392f242d375a2b863292f3748"
+      "sha": "9da735090ea9c6c392f242d375a2b863292f3748",
+      "priority": "verify existing controls"
     },
     {
       "path": "TeacherSims/SoundboardCollection/index.html",
@@ -635,7 +692,8 @@
       ],
       "custom": [],
       "note": "",
-      "sha": "12a7ccab32cfe1f8c94fa6669f2e3cac222ca294"
+      "sha": "12a7ccab32cfe1f8c94fa6669f2e3cac222ca294",
+      "priority": "verify existing controls"
     },
     {
       "path": "TeacherSims/FarmyardSoundboard/index.html",
@@ -646,7 +704,8 @@
       ],
       "custom": [],
       "note": "",
-      "sha": "bc6fb482aee33f0d3df04511b78523aa852bedf7"
+      "sha": "bc6fb482aee33f0d3df04511b78523aa852bedf7",
+      "priority": "priority retrofit review"
     },
     {
       "path": "TeacherSims/Soundboard/index.html",
@@ -660,7 +719,8 @@
         "collapseAll"
       ],
       "note": "",
-      "sha": "c298f0bbad056e2cf7846821c5ba67d1a3908bd0"
+      "sha": "c298f0bbad056e2cf7846821c5ba67d1a3908bd0",
+      "priority": "verify existing controls"
     },
     {
       "path": "TeacherSims/ClassNoise3K/index.html",
@@ -675,7 +735,8 @@
       ],
       "custom": [],
       "note": "",
-      "sha": "de9687bf795fac928893aca3d17bfc5f166bb2e9"
+      "sha": "de9687bf795fac928893aca3d17bfc5f166bb2e9",
+      "priority": "reference implementation"
     },
     {
       "path": "TeacherSims/TruthOrLie/index.html",
@@ -687,7 +748,8 @@
       ],
       "custom": [],
       "note": "Additional script(s): app.js?v=1.2.1",
-      "sha": "050b628644290e958363f5bdf30eab48d5230233"
+      "sha": "050b628644290e958363f5bdf30eab48d5230233",
+      "priority": "verify existing controls"
     },
     {
       "path": "TeacherSims/SpotTheMistake/index.html",
@@ -699,7 +761,8 @@
       ],
       "custom": [],
       "note": "Additional scripts: app.js",
-      "sha": "6c4e9731b2e91f591126f850783cbdf7e7ad3d7c"
+      "sha": "6c4e9731b2e91f591126f850783cbdf7e7ad3d7c",
+      "priority": "verify existing controls"
     },
     {
       "path": "BrainBreak/Drift/index.html",
@@ -710,7 +773,8 @@
         "Hide controls"
       ],
       "note": "Additional script(s): music.js",
-      "sha": "866b271344443f62b3bb630d94346aead2550c1d"
+      "sha": "866b271344443f62b3bb630d94346aead2550c1d",
+      "priority": "verify existing controls"
     },
     {
       "path": "WorkingScientifically/KnowledgeThroughTime/index.html",
@@ -733,7 +797,8 @@
         "expandSections"
       ],
       "note": "",
-      "sha": "2e059acde7c24f546448a7f9378d7e81bae451a4"
+      "sha": "2e059acde7c24f546448a7f9378d7e81bae451a4",
+      "priority": "reference implementation"
     },
     {
       "path": "WorkingScientifically/Variables/index.html",
@@ -742,7 +807,8 @@
       "summaries": [],
       "custom": [],
       "note": "",
-      "sha": "752aa9214e0e663ac95a14abf6c7dca8c381027e"
+      "sha": "752aa9214e0e663ac95a14abf6c7dca8c381027e",
+      "priority": "priority retrofit review"
     },
     {
       "path": "ScienceFormulaDeconstructor/index.html",
@@ -751,7 +817,8 @@
       "summaries": [],
       "custom": [],
       "note": "Additional scripts: /SciSims/ScienceFormulaDeconstructor/assets/index-ekuKlnlH.js",
-      "sha": "dcce32a62bbfb014bd779fabdd89df76d8118311"
+      "sha": "dcce32a62bbfb014bd779fabdd89df76d8118311",
+      "priority": "inspect underlying UI"
     },
     {
       "path": "InvSci/VAR/index.html",
@@ -760,7 +827,8 @@
       "summaries": [],
       "custom": [],
       "note": "",
-      "sha": "46a48503a9b2ee0dd28a8330dfb9e2075874f00a"
+      "sha": "46a48503a9b2ee0dd28a8330dfb9e2075874f00a",
+      "priority": "priority retrofit review"
     },
     {
       "path": "ChemSims/ChemicalReactionReactor/index.html",
@@ -769,7 +837,8 @@
       "summaries": [],
       "custom": [],
       "note": "Additional scripts: app.js",
-      "sha": "2faf2a62386d76cb2add740f0d7398e1a15c331e"
+      "sha": "2faf2a62386d76cb2add740f0d7398e1a15c331e",
+      "priority": "inspect underlying UI"
     },
     {
       "path": "PhySims/NuclearDecayHalfLife/index.html",
@@ -778,7 +847,8 @@
       "summaries": [],
       "custom": [],
       "note": "",
-      "sha": "5317d08c385fc7db15e02ea4e9fed3e776d18899"
+      "sha": "5317d08c385fc7db15e02ea4e9fed3e776d18899",
+      "priority": "priority retrofit review"
     },
     {
       "path": "PhySims/Doppler/index.html",
@@ -787,7 +857,8 @@
       "summaries": [],
       "custom": [],
       "note": "",
-      "sha": "30c075c5391117ad05748a5f2441bd7a0a36c70a"
+      "sha": "30c075c5391117ad05748a5f2441bd7a0a36c70a",
+      "priority": "priority retrofit review"
     },
     {
       "path": "InvSci/Eratosthenes/index.html",
@@ -796,7 +867,8 @@
       "summaries": [],
       "custom": [],
       "note": "",
-      "sha": "56439b0376a37e984f5508809f55ed6ad4995510"
+      "sha": "56439b0376a37e984f5508809f55ed6ad4995510",
+      "priority": "priority retrofit review"
     },
     {
       "path": "InvSci/FairTest/index.html",
@@ -805,7 +877,8 @@
       "summaries": [],
       "custom": [],
       "note": "",
-      "sha": "d175eca5d5e66fe57f28bc8e6055082bf89f418f"
+      "sha": "d175eca5d5e66fe57f28bc8e6055082bf89f418f",
+      "priority": "priority retrofit review"
     },
     {
       "path": "InvSci/Helicobacter/index.html",
@@ -814,7 +887,8 @@
       "summaries": [],
       "custom": [],
       "note": "",
-      "sha": "dd22f51bc211529008f784572ccad87dc9e285c2"
+      "sha": "dd22f51bc211529008f784572ccad87dc9e285c2",
+      "priority": "priority retrofit review"
     },
     {
       "path": "InvSci/Priestley/index.html",
@@ -823,7 +897,8 @@
       "summaries": [],
       "custom": [],
       "note": "",
-      "sha": "c70312ce03cc39adf895b3d878c0b8a24fd0cb3b"
+      "sha": "c70312ce03cc39adf895b3d878c0b8a24fd0cb3b",
+      "priority": "priority retrofit review"
     },
     {
       "path": "InvSci/VanH/index.html",
@@ -836,7 +911,8 @@
       ],
       "custom": [],
       "note": "",
-      "sha": "fe298ddc4455283853ed5dca57abcfc2582aec13"
+      "sha": "fe298ddc4455283853ed5dca57abcfc2582aec13",
+      "priority": "verify existing controls"
     },
     {
       "path": "InvSci/DNAXRay/index.html",
@@ -845,7 +921,8 @@
       "summaries": [],
       "custom": [],
       "note": "",
-      "sha": "089072cf3df2f18fc71b74a1374e3a3b231a043c"
+      "sha": "089072cf3df2f18fc71b74a1374e3a3b231a043c",
+      "priority": "priority retrofit review"
     },
     {
       "path": "InvSci/EarthEvidence/index.html",
@@ -854,7 +931,8 @@
       "summaries": [],
       "custom": [],
       "note": "",
-      "sha": "78cb7f7c18f57a12749951c0255543c6215a9751"
+      "sha": "78cb7f7c18f57a12749951c0255543c6215a9751",
+      "priority": "priority retrofit review"
     },
     {
       "path": "InvSci/GasLaws/index.html",
@@ -863,7 +941,8 @@
       "summaries": [],
       "custom": [],
       "note": "",
-      "sha": "e00182b14a003e10cbee73e62214e2b1630d2f4b"
+      "sha": "e00182b14a003e10cbee73e62214e2b1630d2f4b",
+      "priority": "priority retrofit review"
     },
     {
       "path": "InvSci/LHC/index.html",
@@ -872,7 +951,8 @@
       "summaries": [],
       "custom": [],
       "note": "",
-      "sha": "e6c1f13c1cdde1d7d2b0b756bfd37ca5669330ea"
+      "sha": "e6c1f13c1cdde1d7d2b0b756bfd37ca5669330ea",
+      "priority": "priority retrofit review"
     },
     {
       "path": "InvSci/MedScan/index.html",
@@ -881,7 +961,8 @@
       "summaries": [],
       "custom": [],
       "note": "",
-      "sha": "4723e5c5ad22d3f3b25b7fcce0d3366c6d4ccfe3"
+      "sha": "4723e5c5ad22d3f3b25b7fcce0d3366c6d4ccfe3",
+      "priority": "priority retrofit review"
     },
     {
       "path": "InvSci/OpticalTech/index.html",
@@ -890,7 +971,8 @@
       "summaries": [],
       "custom": [],
       "note": "",
-      "sha": "cb999a1d4b682d26bd756f722630e33244e4f277"
+      "sha": "cb999a1d4b682d26bd756f722630e33244e4f277",
+      "priority": "priority retrofit review"
     },
     {
       "path": "InvSci/RadioactivityEvidence/index.html",
@@ -899,7 +981,8 @@
       "summaries": [],
       "custom": [],
       "note": "",
-      "sha": "e6b1bdd357d85fd44c197bed78ad84f121f7bbf8"
+      "sha": "e6b1bdd357d85fd44c197bed78ad84f121f7bbf8",
+      "priority": "priority retrofit review"
     },
     {
       "path": "InvSci/SpeedVDist/index.html",
@@ -908,7 +991,8 @@
       "summaries": [],
       "custom": [],
       "note": "",
-      "sha": "3bb1a0fac1e5c22ef5228eb199cfe27f167c2866"
+      "sha": "3bb1a0fac1e5c22ef5228eb199cfe27f167c2866",
+      "priority": "priority retrofit review"
     },
     {
       "path": "InvSci/TempRate/index.html",
@@ -917,7 +1001,8 @@
       "summaries": [],
       "custom": [],
       "note": "",
-      "sha": "200ea45f0511530ae04ba1ed003fdf62a2b9d9a3"
+      "sha": "200ea45f0511530ae04ba1ed003fdf62a2b9d9a3",
+      "priority": "priority retrofit review"
     },
     {
       "path": "BioSims/CellSorter/index.html",
@@ -926,7 +1011,8 @@
       "summaries": [],
       "custom": [],
       "note": "",
-      "sha": "5563b07a6aa10349c4c8e498c4ab329e7762a7c4"
+      "sha": "5563b07a6aa10349c4c8e498c4ab329e7762a7c4",
+      "priority": "priority retrofit review"
     },
     {
       "path": "BioSims/CharacteristicsLivingThings/index.html",
@@ -937,7 +1023,8 @@
       ],
       "custom": [],
       "note": "",
-      "sha": "744b4c5aad06f0af2d993432858b7f8877acf710"
+      "sha": "744b4c5aad06f0af2d993432858b7f8877acf710",
+      "priority": "verify existing controls"
     },
     {
       "path": "BioSims/OrganisingDiversity/index.html",
@@ -948,7 +1035,8 @@
       ],
       "custom": [],
       "note": "",
-      "sha": "44e4aa2a73865b485b3f6e30b382e33143ff02f2"
+      "sha": "44e4aa2a73865b485b3f6e30b382e33143ff02f2",
+      "priority": "verify existing controls"
     },
     {
       "path": "BioSims/CellSiege/index.html",
@@ -957,7 +1045,8 @@
       "summaries": [],
       "custom": [],
       "note": "",
-      "sha": "78800343b17a2766353cba897d228e694a53d225"
+      "sha": "78800343b17a2766353cba897d228e694a53d225",
+      "priority": "priority retrofit review"
     },
     {
       "path": "BioSims/Pandemic/index.html",
@@ -966,7 +1055,8 @@
       "summaries": [],
       "custom": [],
       "note": "",
-      "sha": "4508caa34e46244448e24c13fb352324825ff2df"
+      "sha": "4508caa34e46244448e24c13fb352324825ff2df",
+      "priority": "priority retrofit review"
     },
     {
       "path": "BioSims/BiosecurityOutbreak/index.html",
@@ -975,7 +1065,8 @@
       "summaries": [],
       "custom": [],
       "note": "",
-      "sha": "1387822975574268259888c56d4b85fe3be197d8"
+      "sha": "1387822975574268259888c56d4b85fe3be197d8",
+      "priority": "priority retrofit review"
     },
     {
       "path": "BioSims/PetriBacteria/index.html",
@@ -984,7 +1075,8 @@
       "summaries": [],
       "custom": [],
       "note": "",
-      "sha": "c8f31799b7e89b82e09be8461d1b40b689d87520"
+      "sha": "c8f31799b7e89b82e09be8461d1b40b689d87520",
+      "priority": "priority retrofit review"
     },
     {
       "path": "BioSims/Sneeze/index.html",
@@ -993,7 +1085,8 @@
       "summaries": [],
       "custom": [],
       "note": "",
-      "sha": "0ea41b39663f200649c15be6c6f5d6c93904fe62"
+      "sha": "0ea41b39663f200649c15be6c6f5d6c93904fe62",
+      "priority": "priority retrofit review"
     },
     {
       "path": "BioSims/DNAProfiling/index.html",
@@ -1002,7 +1095,8 @@
       "summaries": [],
       "custom": [],
       "note": "",
-      "sha": "3f430643743fa28abe65b81d315b7bc8bb5498cf"
+      "sha": "3f430643743fa28abe65b81d315b7bc8bb5498cf",
+      "priority": "priority retrofit review"
     },
     {
       "path": "BioSims/PunnettSq/index.html",
@@ -1011,7 +1105,8 @@
       "summaries": [],
       "custom": [],
       "note": "",
-      "sha": "d3ae0a037c1392364a8b7c35b1d23b6386cef784"
+      "sha": "d3ae0a037c1392364a8b7c35b1d23b6386cef784",
+      "priority": "priority retrofit review"
     },
     {
       "path": "BioSims/GingerDawn/index.html",
@@ -1020,7 +1115,8 @@
       "summaries": [],
       "custom": [],
       "note": "",
-      "sha": "d6a1e6f51d559aabdedf6eb06a3ba4538ad1b8b8"
+      "sha": "d6a1e6f51d559aabdedf6eb06a3ba4538ad1b8b8",
+      "priority": "priority retrofit review"
     },
     {
       "path": "BioSims/Pedigree/index.html",
@@ -1029,7 +1125,8 @@
       "summaries": [],
       "custom": [],
       "note": "",
-      "sha": "27d39f6b8fc9f3ab50d5c308a48ffecefd871d89"
+      "sha": "27d39f6b8fc9f3ab50d5c308a48ffecefd871d89",
+      "priority": "priority retrofit review"
     },
     {
       "path": "BioSims/PunnettSq2/index.html",
@@ -1038,7 +1135,8 @@
       "summaries": [],
       "custom": [],
       "note": "",
-      "sha": "53319d1a4ee68a3e4013f0c662948644ae98f035"
+      "sha": "53319d1a4ee68a3e4013f0c662948644ae98f035",
+      "priority": "priority retrofit review"
     },
     {
       "path": "BioSims/Rats/index.html",
@@ -1047,7 +1145,8 @@
       "summaries": [],
       "custom": [],
       "note": "",
-      "sha": "a950e9082eac7836361501332923700dd70bcf7f"
+      "sha": "a950e9082eac7836361501332923700dd70bcf7f",
+      "priority": "priority retrofit review"
     },
     {
       "path": "BioSims/EvolutionTimeline/index.html",
@@ -1056,7 +1155,8 @@
       "summaries": [],
       "custom": [],
       "note": "",
-      "sha": "3300b7a1e0caf3df4f65958dfffc9c1bea7415c3"
+      "sha": "3300b7a1e0caf3df4f65958dfffc9c1bea7415c3",
+      "priority": "priority retrofit review"
     },
     {
       "path": "BioSims/Abundance/index.html",
@@ -1065,7 +1165,8 @@
       "summaries": [],
       "custom": [],
       "note": "",
-      "sha": "b99e228739319ecb05cf05621403e6f7bc2ab208"
+      "sha": "b99e228739319ecb05cf05621403e6f7bc2ab208",
+      "priority": "priority retrofit review"
     },
     {
       "path": "BioSims/PredPrey/index.html",
@@ -1078,7 +1179,8 @@
       ],
       "custom": [],
       "note": "",
-      "sha": "af8bb5d19f82e70033084bf9a7e03e86a8cb6b51"
+      "sha": "af8bb5d19f82e70033084bf9a7e03e86a8cb6b51",
+      "priority": "reference implementation"
     },
     {
       "path": "BioSims/Moths/index.html",
@@ -1087,7 +1189,8 @@
       "summaries": [],
       "custom": [],
       "note": "",
-      "sha": "a0da444125fca8b8f97ad56f979b6af3b4fb59bb"
+      "sha": "a0da444125fca8b8f97ad56f979b6af3b4fb59bb",
+      "priority": "priority retrofit review"
     },
     {
       "path": "BioSims/Darwin/index.html",
@@ -1096,7 +1199,8 @@
       "summaries": [],
       "custom": [],
       "note": "",
-      "sha": "37eea21c1d66664e5dca32edba7ae98e3f036974"
+      "sha": "37eea21c1d66664e5dca32edba7ae98e3f036974",
+      "priority": "priority retrofit review"
     },
     {
       "path": "BioSims/NegativeFeedback/index.html",
@@ -1105,7 +1209,8 @@
       "summaries": [],
       "custom": [],
       "note": "",
-      "sha": "6019226b9d6dcc2b1d839aa2bb46489b17cd57c8"
+      "sha": "6019226b9d6dcc2b1d839aa2bb46489b17cd57c8",
+      "priority": "priority retrofit review"
     },
     {
       "path": "BioSims/ReactionTime/index.html",
@@ -1114,7 +1219,8 @@
       "summaries": [],
       "custom": [],
       "note": "",
-      "sha": "64f406f1544c1eab096dcc30aa720f70107c4438"
+      "sha": "64f406f1544c1eab096dcc30aa720f70107c4438",
+      "priority": "priority retrofit review"
     },
     {
       "path": "BioSims/GreatSpermRace/index.html",
@@ -1123,7 +1229,8 @@
       "summaries": [],
       "custom": [],
       "note": "",
-      "sha": "9080ac56d0b4058ae06c411afaa0e93f5f528be8"
+      "sha": "9080ac56d0b4058ae06c411afaa0e93f5f528be8",
+      "priority": "priority retrofit review"
     },
     {
       "path": "ChemSims/CationsAnions/index.html",
@@ -1132,7 +1239,8 @@
       "summaries": [],
       "custom": [],
       "note": "",
-      "sha": "20b5cd66c1d8ce3d108f74fc6b88cda45f6df8c4"
+      "sha": "20b5cd66c1d8ce3d108f74fc6b88cda45f6df8c4",
+      "priority": "priority retrofit review"
     },
     {
       "path": "ChemSims/IonForm/index.html",
@@ -1141,7 +1249,8 @@
       "summaries": [],
       "custom": [],
       "note": "",
-      "sha": "e8ee361f318b0f7c5b2589a152ff4567608728da"
+      "sha": "e8ee361f318b0f7c5b2589a152ff4567608728da",
+      "priority": "priority retrofit review"
     },
     {
       "path": "ChemSims/Element_Game/index.html",
@@ -1150,18 +1259,20 @@
       "summaries": [],
       "custom": [],
       "note": "",
-      "sha": "c1c5d53bdafa5b743aa06a205eaac76d8b2a1900"
+      "sha": "c1c5d53bdafa5b743aa06a205eaac76d8b2a1900",
+      "priority": "priority retrofit review"
     },
     {
       "path": "ChemSims/Bonding/index.html",
-      "status": "native evidence",
+      "status": "guide-only evidence",
       "details": 1,
       "summaries": [
         "Version 1.1.1"
       ],
       "custom": [],
       "note": "",
-      "sha": "310041ebaec2d41b3c60211ac088bc68ef19b7f7"
+      "sha": "310041ebaec2d41b3c60211ac088bc68ef19b7f7",
+      "priority": "priority retrofit review"
     },
     {
       "path": "ChemSims/BondTestLab/index.html",
@@ -1170,7 +1281,8 @@
       "summaries": [],
       "custom": [],
       "note": "",
-      "sha": "b4522e5a8a1d80caff56d8197417568914765664"
+      "sha": "b4522e5a8a1d80caff56d8197417568914765664",
+      "priority": "priority retrofit review"
     },
     {
       "path": "ChemSims/EquationBalancer/index.html",
@@ -1182,7 +1294,8 @@
       ],
       "custom": [],
       "note": "",
-      "sha": "dd40074d256a9ad83b1fefdd809af946fdbcf1eb"
+      "sha": "dd40074d256a9ad83b1fefdd809af946fdbcf1eb",
+      "priority": "verify existing controls"
     },
     {
       "path": "ChemSims/EquilibriumExplorer/index.html",
@@ -1191,7 +1304,8 @@
       "summaries": [],
       "custom": [],
       "note": "",
-      "sha": "d6abe6522fe0a3c2454b69200e4a2d34a24982d6"
+      "sha": "d6abe6522fe0a3c2454b69200e4a2d34a24982d6",
+      "priority": "priority retrofit review"
     },
     {
       "path": "ChemSims/AlkaneFormulaBuilder/index.html",
@@ -1200,7 +1314,8 @@
       "summaries": [],
       "custom": [],
       "note": "",
-      "sha": "77627b4e86488200b967f9861a206e9a246dccc7"
+      "sha": "77627b4e86488200b967f9861a206e9a246dccc7",
+      "priority": "priority retrofit review"
     },
     {
       "path": "ChemSims/FracDist/index.html",
@@ -1209,7 +1324,8 @@
       "summaries": [],
       "custom": [],
       "note": "",
-      "sha": "aee3f6ee3135585e327ffe13a6afc8b3f12edd45"
+      "sha": "aee3f6ee3135585e327ffe13a6afc8b3f12edd45",
+      "priority": "priority retrofit review"
     },
     {
       "path": "ChemSims/OrganicPatternBuilder/index.html",
@@ -1218,7 +1334,8 @@
       "summaries": [],
       "custom": [],
       "note": "",
-      "sha": "a2e123df10d457d117e3832e6e15ad14fa3bad4b"
+      "sha": "a2e123df10d457d117e3832e6e15ad14fa3bad4b",
+      "priority": "priority retrofit review"
     },
     {
       "path": "EarthSims/ElNino/index.html",
@@ -1227,7 +1344,8 @@
       "summaries": [],
       "custom": [],
       "note": "",
-      "sha": "801b010004a053ed6bab0749a8f2c029bf3e493f"
+      "sha": "801b010004a053ed6bab0749a8f2c029bf3e493f",
+      "priority": "priority retrofit review"
     },
     {
       "path": "EarthSims/GreenHouse/index.html",
@@ -1236,7 +1354,8 @@
       "summaries": [],
       "custom": [],
       "note": "",
-      "sha": "907107746dc486c0a206f7c7f6cda2efd1b71d67"
+      "sha": "907107746dc486c0a206f7c7f6cda2efd1b71d67",
+      "priority": "priority retrofit review"
     },
     {
       "path": "EarthSims/Seismograph/index.html",
@@ -1245,7 +1364,8 @@
       "summaries": [],
       "custom": [],
       "note": "",
-      "sha": "865b94d650edd5b628ee26a2692e53ed168dd236"
+      "sha": "865b94d650edd5b628ee26a2692e53ed168dd236",
+      "priority": "priority retrofit review"
     },
     {
       "path": "EarthSims/RenewableGrid/index.html",
@@ -1254,7 +1374,8 @@
       "summaries": [],
       "custom": [],
       "note": "",
-      "sha": "fd79733618d8a787d58505c6c301e79584c99800"
+      "sha": "fd79733618d8a787d58505c6c301e79584c99800",
+      "priority": "priority retrofit review"
     },
     {
       "path": "EarthSims/QuakeForces/index.html",
@@ -1263,7 +1384,8 @@
       "summaries": [],
       "custom": [],
       "note": "",
-      "sha": "33360ff2bf10d4771e28c42bab3f9afbdb8995ae"
+      "sha": "33360ff2bf10d4771e28c42bab3f9afbdb8995ae",
+      "priority": "priority retrofit review"
     },
     {
       "path": "EarthSims/WaterManage/index.html",
@@ -1272,7 +1394,8 @@
       "summaries": [],
       "custom": [],
       "note": "",
-      "sha": "dffd842ad244bed492e67a3ea144af2dec5d861f"
+      "sha": "dffd842ad244bed492e67a3ea144af2dec5d861f",
+      "priority": "priority retrofit review"
     },
     {
       "path": "PhySims/AirFlow/index.html",
@@ -1281,7 +1404,8 @@
       "summaries": [],
       "custom": [],
       "note": "",
-      "sha": "290e22f719495d709d666997791fdf6d8fde27f7"
+      "sha": "290e22f719495d709d666997791fdf6d8fde27f7",
+      "priority": "priority retrofit review"
     },
     {
       "path": "PhySims/MagForce2/index.html",
@@ -1290,7 +1414,8 @@
       "summaries": [],
       "custom": [],
       "note": "",
-      "sha": "1fa8220d5dd3de2b49216198ee41836e82e6c97b"
+      "sha": "1fa8220d5dd3de2b49216198ee41836e82e6c97b",
+      "priority": "priority retrofit review"
     },
     {
       "path": "PhySims/SimpleMachines/index.html",
@@ -1299,7 +1424,8 @@
       "summaries": [],
       "custom": [],
       "note": "",
-      "sha": "08db8e941ecc4d332d8f965579f411c6aaead512"
+      "sha": "08db8e941ecc4d332d8f965579f411c6aaead512",
+      "priority": "priority retrofit review"
     },
     {
       "path": "PhySims/NewtonsCradle/index.html",
@@ -1308,7 +1434,8 @@
       "summaries": [],
       "custom": [],
       "note": "",
-      "sha": "4300dcb79730412c39b2c5254eab67b9c4b76b1d"
+      "sha": "4300dcb79730412c39b2c5254eab67b9c4b76b1d",
+      "priority": "priority retrofit review"
     },
     {
       "path": "PhySims/NewtonsLaws/index.html",
@@ -1317,7 +1444,8 @@
       "summaries": [],
       "custom": [],
       "note": "",
-      "sha": "4bd34558b6cb2df33e90a0eeff2361f70bf13a70"
+      "sha": "4bd34558b6cb2df33e90a0eeff2361f70bf13a70",
+      "priority": "priority retrofit review"
     },
     {
       "path": "PhySims/SUVAT/index.html",
@@ -1326,7 +1454,8 @@
       "summaries": [],
       "custom": [],
       "note": "",
-      "sha": "7ae6bff03daaf0dc961b830bb271c7e004bc2d2d"
+      "sha": "7ae6bff03daaf0dc961b830bb271c7e004bc2d2d",
+      "priority": "priority retrofit review"
     },
     {
       "path": "PhySims/NewtonsApples/index.html",
@@ -1335,7 +1464,8 @@
       "summaries": [],
       "custom": [],
       "note": "",
-      "sha": "e9349f0f20ba6ed7335f970622458ad393ed322e"
+      "sha": "e9349f0f20ba6ed7335f970622458ad393ed322e",
+      "priority": "priority retrofit review"
     },
     {
       "path": "PhySims/Parachute/index.html",
@@ -1344,7 +1474,8 @@
       "summaries": [],
       "custom": [],
       "note": "",
-      "sha": "e05964efa0e219c4fc2e80cf6332941816fa3298"
+      "sha": "e05964efa0e219c4fc2e80cf6332941816fa3298",
+      "priority": "priority retrofit review"
     },
     {
       "path": "PhySims/ProjectilePanic/index.html",
@@ -1353,7 +1484,8 @@
       "summaries": [],
       "custom": [],
       "note": "",
-      "sha": "9ec5b4519faabf2e1e87c318b1943e8893165698"
+      "sha": "9ec5b4519faabf2e1e87c318b1943e8893165698",
+      "priority": "priority retrofit review"
     },
     {
       "path": "PhySims/MagField/index.html",
@@ -1362,7 +1494,8 @@
       "summaries": [],
       "custom": [],
       "note": "",
-      "sha": "76f7a000803d98d473b9aa666d9cd6db184b438b"
+      "sha": "76f7a000803d98d473b9aa666d9cd6db184b438b",
+      "priority": "priority retrofit review"
     },
     {
       "path": "PhySims/MagForce/index.html",
@@ -1371,7 +1504,8 @@
       "summaries": [],
       "custom": [],
       "note": "",
-      "sha": "0e1e76b4feed7e8b73f23b0ddf8baa06fecd698b"
+      "sha": "0e1e76b4feed7e8b73f23b0ddf8baa06fecd698b",
+      "priority": "priority retrofit review"
     },
     {
       "path": "PhySims/Ohm/index.html",
@@ -1380,7 +1514,8 @@
       "summaries": [],
       "custom": [],
       "note": "",
-      "sha": "d4910f4ff18997a5b9ef5252df16743c7f8ef26d"
+      "sha": "d4910f4ff18997a5b9ef5252df16743c7f8ef26d",
+      "priority": "priority retrofit review"
     },
     {
       "path": "PhySims/Electromag/index.html",
@@ -1389,7 +1524,8 @@
       "summaries": [],
       "custom": [],
       "note": "",
-      "sha": "17e83868b5578e9dc747ab1de5e15f028f8a7f8f"
+      "sha": "17e83868b5578e9dc747ab1de5e15f028f8a7f8f",
+      "priority": "priority retrofit review"
     },
     {
       "path": "PhySims/Al/index.html",
@@ -1398,7 +1534,8 @@
       "summaries": [],
       "custom": [],
       "note": "",
-      "sha": "7b8ffa8f02ca3964829654baecd657da294e6c70"
+      "sha": "7b8ffa8f02ca3964829654baecd657da294e6c70",
+      "priority": "priority retrofit review"
     },
     {
       "path": "PhySims/RelTrain/index.html",
@@ -1407,7 +1544,8 @@
       "summaries": [],
       "custom": [],
       "note": "",
-      "sha": "b9fddb44dcd818e887de575b6c4704cb5c7a1197"
+      "sha": "b9fddb44dcd818e887de575b6c4704cb5c7a1197",
+      "priority": "priority retrofit review"
     },
     {
       "path": "PhySims/Optics/index.html",
@@ -1416,7 +1554,8 @@
       "summaries": [],
       "custom": [],
       "note": "",
-      "sha": "b26b6b56ad3b9c70a0a492cbf593b387dac0f11e"
+      "sha": "b26b6b56ad3b9c70a0a492cbf593b387dac0f11e",
+      "priority": "priority retrofit review"
     },
     {
       "path": "PhySims/Microscope/index.html",
@@ -1425,7 +1564,8 @@
       "summaries": [],
       "custom": [],
       "note": "",
-      "sha": "8a3bc101f2fefe05522e82c24c2eafb74687250a"
+      "sha": "8a3bc101f2fefe05522e82c24c2eafb74687250a",
+      "priority": "priority retrofit review"
     },
     {
       "path": "PhySims/PhotoElectric/index.html",
@@ -1434,7 +1574,8 @@
       "summaries": [],
       "custom": [],
       "note": "",
-      "sha": "c6028827a3256e60e49e40ad1e9d60376f782e0e"
+      "sha": "c6028827a3256e60e49e40ad1e9d60376f782e0e",
+      "priority": "priority retrofit review"
     },
     {
       "path": "PhySims/LightLaws/index.html",
@@ -1443,7 +1584,8 @@
       "summaries": [],
       "custom": [],
       "note": "",
-      "sha": "63f0b1e632d3266c6913c9090e6a3f706b32c8c4"
+      "sha": "63f0b1e632d3266c6913c9090e6a3f706b32c8c4",
+      "priority": "priority retrofit review"
     },
     {
       "path": "PhySims/SpecRel/index.html",
@@ -1452,7 +1594,8 @@
       "summaries": [],
       "custom": [],
       "note": "",
-      "sha": "db7ff7348888f9e5f7f48247b7ee4e6a72332cf9"
+      "sha": "db7ff7348888f9e5f7f48247b7ee4e6a72332cf9",
+      "priority": "priority retrofit review"
     },
     {
       "path": "PhySims/Spectrometer/index.html",
@@ -1461,7 +1604,8 @@
       "summaries": [],
       "custom": [],
       "note": "",
-      "sha": "a9efaf4ff4a23ded1dcf9047e4dee937d368b086"
+      "sha": "a9efaf4ff4a23ded1dcf9047e4dee937d368b086",
+      "priority": "priority retrofit review"
     },
     {
       "path": "PhySims/Telescope/index.html",
@@ -1470,7 +1614,8 @@
       "summaries": [],
       "custom": [],
       "note": "",
-      "sha": "a8340871d1478d873f37319dd1bd44d03c1522ed"
+      "sha": "a8340871d1478d873f37319dd1bd44d03c1522ed",
+      "priority": "priority retrofit review"
     },
     {
       "path": "PhySims/NuclearReactor/index.html",
@@ -1479,7 +1624,8 @@
       "summaries": [],
       "custom": [],
       "note": "",
-      "sha": "23ea0b56d935380131a3d62efff9f26334b53172"
+      "sha": "23ea0b56d935380131a3d62efff9f26334b53172",
+      "priority": "priority retrofit review"
     },
     {
       "path": "BrainBreak/GravitySlingshot/index.html",
@@ -1488,7 +1634,8 @@
       "summaries": [],
       "custom": [],
       "note": "",
-      "sha": "e6ae94783bf0480fbaadaedef6f2285aa0cdf1da"
+      "sha": "e6ae94783bf0480fbaadaedef6f2285aa0cdf1da",
+      "priority": "review for applicability"
     },
     {
       "path": "BrainBreak/ImmuneDefender/index.html",
@@ -1497,7 +1644,8 @@
       "summaries": [],
       "custom": [],
       "note": "",
-      "sha": "3f58a51038869191e8be749f433af96ad57d3a2f"
+      "sha": "3f58a51038869191e8be749f433af96ad57d3a2f",
+      "priority": "review for applicability"
     },
     {
       "path": "Games/ScienceWordMatch/index.html",
@@ -1506,7 +1654,8 @@
       "summaries": [],
       "custom": [],
       "note": "Additional scripts: ../../shared/standalone-revision-banks.js",
-      "sha": "1f3ac0c0e76fd2de031f9576bf8b8dc9acb668ed"
+      "sha": "1f3ac0c0e76fd2de031f9576bf8b8dc9acb668ed",
+      "priority": "inspect underlying UI"
     },
     {
       "path": "Games/MysteryScienceWord/index.html",
@@ -1517,7 +1666,8 @@
       ],
       "custom": [],
       "note": "Additional scripts: ../../shared/standalone-revision-banks.js",
-      "sha": "4d8b5bcfc8d4d84a4d9f22f5f9be570dc4cfde49"
+      "sha": "4d8b5bcfc8d4d84a4d9f22f5f9be570dc4cfde49",
+      "priority": "verify existing controls"
     },
     {
       "path": "Games/OddOneOut/index.html",
@@ -1526,7 +1676,8 @@
       "summaries": [],
       "custom": [],
       "note": "Additional scripts: ../../shared/standalone-revision-banks.js",
-      "sha": "3ca655854e8e8de8d4ccc7572c11ae95d8ad3b46"
+      "sha": "3ca655854e8e8de8d4ccc7572c11ae95d8ad3b46",
+      "priority": "inspect underlying UI"
     },
     {
       "path": "Games/ScienceConnections/index.html",
@@ -1535,7 +1686,8 @@
       "summaries": [],
       "custom": [],
       "note": "Additional script(s): ../../shared/standalone-revision-banks.js",
-      "sha": "e6475e28b824f420a269028b56e09afa39d0eab3"
+      "sha": "e6475e28b824f420a269028b56e09afa39d0eab3",
+      "priority": "inspect underlying UI"
     },
     {
       "path": "Games/ChainReactions/index.html",
@@ -1544,7 +1696,8 @@
       "summaries": [],
       "custom": [],
       "note": "Additional scripts: ../../shared/standalone-revision-banks.js",
-      "sha": "e13fa0f921f8d1644f44f1527a66726c27bf60e5"
+      "sha": "e13fa0f921f8d1644f44f1527a66726c27bf60e5",
+      "priority": "inspect underlying UI"
     },
     {
       "path": "Games/Jeopardy/index.html",
@@ -1553,7 +1706,8 @@
       "summaries": [],
       "custom": [],
       "note": "",
-      "sha": "64c8f0d3ee8c451ce6347032bb568fc77295b283"
+      "sha": "64c8f0d3ee8c451ce6347032bb568fc77295b283",
+      "priority": "review for applicability"
     },
     {
       "path": "Games/Jeopardy/Junior/index.html",
@@ -1562,7 +1716,8 @@
       "summaries": [],
       "custom": [],
       "note": "Additional scripts: ../../../shared/jeopardy-course-switcher.js, jeopardy-banks.js?v=90d9e16",
-      "sha": "45e07da51eb1815d687ce4184d58d74d018ea275"
+      "sha": "45e07da51eb1815d687ce4184d58d74d018ea275",
+      "priority": "inspect underlying UI"
     },
     {
       "path": "Games/RevisionHub/index.html",
@@ -1571,7 +1726,8 @@
       "summaries": [],
       "custom": [],
       "note": "Additional scripts: ../../shared/revision-bank-loader.js, app.js",
-      "sha": "f09145223cdeed8ad9c8be87fb93807cbc395afc"
+      "sha": "f09145223cdeed8ad9c8be87fb93807cbc395afc",
+      "priority": "inspect underlying UI"
     },
     {
       "path": "Games/SciX15Marker/index.html",
@@ -1580,7 +1736,8 @@
       "summaries": [],
       "custom": [],
       "note": "",
-      "sha": "7ca6719d2bc18ce192bb73463c50b716485139f3"
+      "sha": "7ca6719d2bc18ce192bb73463c50b716485139f3",
+      "priority": "review for applicability"
     },
     {
       "path": "BrainBreak/ParticlePanic/index.html",
@@ -1589,7 +1746,8 @@
       "summaries": [],
       "custom": [],
       "note": "",
-      "sha": "782edbabce56fbdc87ba719ed50a117e289d656e"
+      "sha": "782edbabce56fbdc87ba719ed50a117e289d656e",
+      "priority": "review for applicability"
     },
     {
       "path": "BrainBreak/Pong/index.html",
@@ -1598,7 +1756,8 @@
       "summaries": [],
       "custom": [],
       "note": "",
-      "sha": "bed53b55c5556882a99d7e546129a151291f8140"
+      "sha": "bed53b55c5556882a99d7e546129a151291f8140",
+      "priority": "review for applicability"
     },
     {
       "path": "BrainBreak/Stroop/index.html",
@@ -1607,7 +1766,8 @@
       "summaries": [],
       "custom": [],
       "note": "",
-      "sha": "b18af30db8f2e91e4e2822017a25d6589d17831f"
+      "sha": "b18af30db8f2e91e4e2822017a25d6589d17831f",
+      "priority": "review for applicability"
     },
     {
       "path": "BrainBreak/Target/index.html",
@@ -1616,7 +1776,8 @@
       "summaries": [],
       "custom": [],
       "note": "",
-      "sha": "4ad2ab292b26c7360a4d5abb352e30386a496dad"
+      "sha": "4ad2ab292b26c7360a4d5abb352e30386a496dad",
+      "priority": "review for applicability"
     },
     {
       "path": "BrainBreak/Snake/index.html",
@@ -1625,7 +1786,8 @@
       "summaries": [],
       "custom": [],
       "note": "",
-      "sha": "c582e2af2c047552c06b9d232d97757802661990"
+      "sha": "c582e2af2c047552c06b9d232d97757802661990",
+      "priority": "review for applicability"
     },
     {
       "path": "InterestingSims/LemStand/index.html",
@@ -1636,7 +1798,8 @@
       ],
       "custom": [],
       "note": "",
-      "sha": "7ed9be935d0f49396c1408b4983b2f32d3c3f3ad"
+      "sha": "7ed9be935d0f49396c1408b4983b2f32d3c3f3ad",
+      "priority": "verify existing controls"
     },
     {
       "path": "InterestingSims/DualOsc/index.html",
@@ -1645,7 +1808,8 @@
       "summaries": [],
       "custom": [],
       "note": "",
-      "sha": "2c557c3a423b7edc390d87a2004af54299d52d69"
+      "sha": "2c557c3a423b7edc390d87a2004af54299d52d69",
+      "priority": "review for applicability"
     },
     {
       "path": "InterestingSims/TwoToneOsc/index.html",
@@ -1654,7 +1818,8 @@
       "summaries": [],
       "custom": [],
       "note": "",
-      "sha": "c1f229f1f414b134a6f3bb915bfb297f11360284"
+      "sha": "c1f229f1f414b134a6f3bb915bfb297f11360284",
+      "priority": "review for applicability"
     },
     {
       "path": "InterestingSims/KOAS/index.html",
@@ -1663,7 +1828,8 @@
       "summaries": [],
       "custom": [],
       "note": "",
-      "sha": "71768af0264b00c9dc64bb6e1610c33c1a38c591"
+      "sha": "71768af0264b00c9dc64bb6e1610c33c1a38c591",
+      "priority": "review for applicability"
     },
     {
       "path": "InterestingSims/Fractal/index.html",
@@ -1672,7 +1838,8 @@
       "summaries": [],
       "custom": [],
       "note": "",
-      "sha": "30070132964656a122c3752a8d38df21afa033bc"
+      "sha": "30070132964656a122c3752a8d38df21afa033bc",
+      "priority": "review for applicability"
     },
     {
       "path": "PhySims/Cars/index.html",
@@ -1681,7 +1848,8 @@
       "summaries": [],
       "custom": [],
       "note": "",
-      "sha": "8ef8b20e607699c39e00c3c45756409030b567fb"
+      "sha": "8ef8b20e607699c39e00c3c45756409030b567fb",
+      "priority": "priority retrofit review"
     },
     {
       "path": "PhySims/TickerTimer/index.html",
@@ -1690,7 +1858,8 @@
       "summaries": [],
       "custom": [],
       "note": "",
-      "sha": "837fcb9b79cea6ea782dec45005e26cdbc99655b"
+      "sha": "837fcb9b79cea6ea782dec45005e26cdbc99655b",
+      "priority": "priority retrofit review"
     },
     {
       "path": "PhySims/StaticWire/index.html",
@@ -1699,7 +1868,8 @@
       "summaries": [],
       "custom": [],
       "note": "",
-      "sha": "3c098b6cfac50b26e5c65ad6e327e4a4088c3f8a"
+      "sha": "3c098b6cfac50b26e5c65ad6e327e4a4088c3f8a",
+      "priority": "priority retrofit review"
     },
     {
       "path": "PhySims/TwoWire/index.html",
@@ -1708,7 +1878,8 @@
       "summaries": [],
       "custom": [],
       "note": "",
-      "sha": "c75d84dca7f7c82703a073888214d9e6f1603784"
+      "sha": "c75d84dca7f7c82703a073888214d9e6f1603784",
+      "priority": "priority retrofit review"
     },
     {
       "path": "PhySims/CRO/index.html",
@@ -1717,7 +1888,8 @@
       "summaries": [],
       "custom": [],
       "note": "",
-      "sha": "e8c29a4520b17ec81f1166e3c167f5c27f781034"
+      "sha": "e8c29a4520b17ec81f1166e3c167f5c27f781034",
+      "priority": "priority retrofit review"
     },
     {
       "path": "PhySims/LongWave/index.html",
@@ -1726,7 +1898,8 @@
       "summaries": [],
       "custom": [],
       "note": "",
-      "sha": "f3a70422da8d71f7d0cc816ea662c8096fddd29b"
+      "sha": "f3a70422da8d71f7d0cc816ea662c8096fddd29b",
+      "priority": "priority retrofit review"
     },
     {
       "path": "PhySims/SoundGen/index.html",
@@ -1735,7 +1908,8 @@
       "summaries": [],
       "custom": [],
       "note": "",
-      "sha": "ed21a00876fb392fc0f6f6db144814e9f7305199"
+      "sha": "ed21a00876fb392fc0f6f6db144814e9f7305199",
+      "priority": "priority retrofit review"
     },
     {
       "path": "PhySims/TransWave/index.html",
@@ -1744,7 +1918,8 @@
       "summaries": [],
       "custom": [],
       "note": "",
-      "sha": "e4e0487bf4674b2e9fe9ffbff54c9e8cddcea7a2"
+      "sha": "e4e0487bf4674b2e9fe9ffbff54c9e8cddcea7a2",
+      "priority": "priority retrofit review"
     },
     {
       "path": "BioSims/Zombie/index.html",
@@ -1753,7 +1928,8 @@
       "summaries": [],
       "custom": [],
       "note": "",
-      "sha": "f6a4ec0f845665eb61909113ec7ae463cdde6338"
+      "sha": "f6a4ec0f845665eb61909113ec7ae463cdde6338",
+      "priority": "priority retrofit review"
     },
     {
       "path": "Math/AlgebraBuilder/index.html",
@@ -1764,7 +1940,8 @@
       ],
       "custom": [],
       "note": "",
-      "sha": "329929c864599b8c50f4705968830ee1fadced74"
+      "sha": "329929c864599b8c50f4705968830ee1fadced74",
+      "priority": "priority retrofit review"
     },
     {
       "path": "Math/Galton/index.html",
@@ -1773,7 +1950,8 @@
       "summaries": [],
       "custom": [],
       "note": "",
-      "sha": "e295f76b4322f160a220772a5f8498e2bd3532b9"
+      "sha": "e295f76b4322f160a220772a5f8498e2bd3532b9",
+      "priority": "priority retrofit review"
     },
     {
       "path": "Math/Lottery/index.html",
@@ -1782,7 +1960,8 @@
       "summaries": [],
       "custom": [],
       "note": "",
-      "sha": "6ea0b05ac8c6c4dc7a0f77cb5105b85ff44b2221"
+      "sha": "6ea0b05ac8c6c4dc7a0f77cb5105b85ff44b2221",
+      "priority": "priority retrofit review"
     },
     {
       "path": "BioSims/Eye/index.html",
@@ -1791,7 +1970,8 @@
       "summaries": [],
       "custom": [],
       "note": "",
-      "sha": "e2d5cf3b45d5195a9897d71768bc0b3728477ed2"
+      "sha": "e2d5cf3b45d5195a9897d71768bc0b3728477ed2",
+      "priority": "priority retrofit review"
     },
     {
       "path": "BioSims/Ear/index.html",
@@ -1800,7 +1980,8 @@
       "summaries": [],
       "custom": [],
       "note": "",
-      "sha": "80e9fcef341aaeb8f299f4c3202418b3b63951c8"
+      "sha": "80e9fcef341aaeb8f299f4c3202418b3b63951c8",
+      "priority": "priority retrofit review"
     },
     {
       "path": "PhySims/DrumSizes/index.html",
@@ -1809,7 +1990,8 @@
       "summaries": [],
       "custom": [],
       "note": "",
-      "sha": "51a7d833b0a05b1247c81159fcbdc75bf7cc23d3"
+      "sha": "51a7d833b0a05b1247c81159fcbdc75bf7cc23d3",
+      "priority": "priority retrofit review"
     },
     {
       "path": "PhySims/GuitarString/index.html",
@@ -1818,7 +2000,8 @@
       "summaries": [],
       "custom": [],
       "note": "",
-      "sha": "fd7b27ea8c5f2e89bfc840b9550ffbfa482c9b37"
+      "sha": "fd7b27ea8c5f2e89bfc840b9550ffbfa482c9b37",
+      "priority": "priority retrofit review"
     },
     {
       "path": "ChemSims/MolMod/index.html",
@@ -1827,7 +2010,8 @@
       "summaries": [],
       "custom": [],
       "note": "",
-      "sha": "ca15c0e587cf346f937b17df182d499d240a8e01"
+      "sha": "ca15c0e587cf346f937b17df182d499d240a8e01",
+      "priority": "priority retrofit review"
     },
     {
       "path": "Games/HSCConnections/Biology/index.html",
@@ -1836,7 +2020,8 @@
       "summaries": [],
       "custom": [],
       "note": "Additional scripts: ../../../shared/stage6-year11-games.js",
-      "sha": "808c153b4959bf804a52d711c1e4476a90e44b83"
+      "sha": "808c153b4959bf804a52d711c1e4476a90e44b83",
+      "priority": "inspect underlying UI"
     },
     {
       "path": "Games/HSCWordMatch/Biology/index.html",
@@ -1845,7 +2030,8 @@
       "summaries": [],
       "custom": [],
       "note": "Additional scripts: ../../../shared/stage6-year11-games.js",
-      "sha": "d81eb117592643a3a1e6bda8fb09271ea65e649a"
+      "sha": "d81eb117592643a3a1e6bda8fb09271ea65e649a",
+      "priority": "inspect underlying UI"
     },
     {
       "path": "Games/Stage6ChainReaction/Biology/index.html",
@@ -1854,7 +2040,8 @@
       "summaries": [],
       "custom": [],
       "note": "Additional scripts: ../../../shared/stage6-year11-games.js",
-      "sha": "1cea8fa0d2ae8e621d2ff2bfaba9bd58c9e209c6"
+      "sha": "1cea8fa0d2ae8e621d2ff2bfaba9bd58c9e209c6",
+      "priority": "inspect underlying UI"
     },
     {
       "path": "Games/HSCConnections/Chemistry/index.html",
@@ -1863,7 +2050,8 @@
       "summaries": [],
       "custom": [],
       "note": "Additional scripts: ../../../shared/stage6-year11-games.js",
-      "sha": "b9497b7d5d4fc8033acad1fa509bbbf6bfe45897"
+      "sha": "b9497b7d5d4fc8033acad1fa509bbbf6bfe45897",
+      "priority": "inspect underlying UI"
     },
     {
       "path": "Games/HSCWordMatch/Chemistry/index.html",
@@ -1872,7 +2060,8 @@
       "summaries": [],
       "custom": [],
       "note": "Additional scripts: ../../../shared/stage6-year11-games.js",
-      "sha": "d601a231bbd680cf0e24c0c744a49f0e200c6650"
+      "sha": "d601a231bbd680cf0e24c0c744a49f0e200c6650",
+      "priority": "inspect underlying UI"
     },
     {
       "path": "Games/Stage6ChainReaction/Chemistry/index.html",
@@ -1881,7 +2070,8 @@
       "summaries": [],
       "custom": [],
       "note": "Additional scripts: ../../../shared/stage6-year11-games.js",
-      "sha": "374345f375a204ca18b6d93a00f2765bd1dfaf0e"
+      "sha": "374345f375a204ca18b6d93a00f2765bd1dfaf0e",
+      "priority": "inspect underlying UI"
     },
     {
       "path": "Games/HSCConnections/EarthEnvironmentalScience/index.html",
@@ -1890,7 +2080,8 @@
       "summaries": [],
       "custom": [],
       "note": "Additional scripts: ../../../shared/stage6-year11-games.js",
-      "sha": "baaaa4be955c1dfe5a876b118f39db5ededf0fb0"
+      "sha": "baaaa4be955c1dfe5a876b118f39db5ededf0fb0",
+      "priority": "inspect underlying UI"
     },
     {
       "path": "Games/HSCWordMatch/EarthEnvironmentalScience/index.html",
@@ -1899,7 +2090,8 @@
       "summaries": [],
       "custom": [],
       "note": "Additional scripts: ../../../shared/stage6-year11-games.js",
-      "sha": "effe71bb2d0e26effd6ee07dc3fcf02d56ef6578"
+      "sha": "effe71bb2d0e26effd6ee07dc3fcf02d56ef6578",
+      "priority": "inspect underlying UI"
     },
     {
       "path": "Games/Stage6ChainReaction/EarthEnvironmentalScience/index.html",
@@ -1908,7 +2100,8 @@
       "summaries": [],
       "custom": [],
       "note": "Additional scripts: ../../../shared/stage6-year11-games.js",
-      "sha": "531d7fc264ee1e1f19002dae913734475eacb06a"
+      "sha": "531d7fc264ee1e1f19002dae913734475eacb06a",
+      "priority": "inspect underlying UI"
     },
     {
       "path": "Games/HSCConnections/InvSci/index.html",
@@ -1917,7 +2110,8 @@
       "summaries": [],
       "custom": [],
       "note": "Additional scripts: ../../../shared/stage6-year11-games.js",
-      "sha": "bb02bd7adc517081ecb3b2061fa39de502a1d4bd"
+      "sha": "bb02bd7adc517081ecb3b2061fa39de502a1d4bd",
+      "priority": "inspect underlying UI"
     },
     {
       "path": "Games/HSCWordMatch/InvSci/index.html",
@@ -1926,7 +2120,8 @@
       "summaries": [],
       "custom": [],
       "note": "Additional scripts: ../../../shared/stage6-year11-games.js",
-      "sha": "1c03bf70722d66321e73b9f0c63b4e8628a34fdd"
+      "sha": "1c03bf70722d66321e73b9f0c63b4e8628a34fdd",
+      "priority": "inspect underlying UI"
     },
     {
       "path": "Games/Stage6ChainReaction/InvSci/index.html",
@@ -1935,7 +2130,8 @@
       "summaries": [],
       "custom": [],
       "note": "Additional scripts: ../../../shared/stage6-year11-games.js",
-      "sha": "cff840b238dcea51596073aa61e2645821122c6a"
+      "sha": "cff840b238dcea51596073aa61e2645821122c6a",
+      "priority": "inspect underlying UI"
     },
     {
       "path": "Games/HSCConnections/Physics/index.html",
@@ -1944,7 +2140,8 @@
       "summaries": [],
       "custom": [],
       "note": "Additional scripts: ../../../shared/stage6-year11-games.js",
-      "sha": "9098c547a5a9330b2ecb1f91b58c2ea8e4e4a906"
+      "sha": "9098c547a5a9330b2ecb1f91b58c2ea8e4e4a906",
+      "priority": "inspect underlying UI"
     },
     {
       "path": "Games/HSCWordMatch/Physics/index.html",
@@ -1953,7 +2150,8 @@
       "summaries": [],
       "custom": [],
       "note": "Additional scripts: ../../../shared/stage6-year11-games.js",
-      "sha": "b7ec841c87a9616a2332b4d59875538a70823e3b"
+      "sha": "b7ec841c87a9616a2332b4d59875538a70823e3b",
+      "priority": "inspect underlying UI"
     },
     {
       "path": "Games/Stage6ChainReaction/Physics/index.html",
@@ -1962,7 +2160,8 @@
       "summaries": [],
       "custom": [],
       "note": "Additional scripts: ../../../shared/stage6-year11-games.js",
-      "sha": "ad33b8dea74df450c46131a376ce7966f15d5678"
+      "sha": "ad33b8dea74df450c46131a376ce7966f15d5678",
+      "priority": "inspect underlying UI"
     },
     {
       "path": "Games/HSCConnections/ScienceExtension/index.html",
@@ -1971,7 +2170,8 @@
       "summaries": [],
       "custom": [],
       "note": "",
-      "sha": "e5fdf8ac51184e2787c448d0287ac2760f5534c9"
+      "sha": "e5fdf8ac51184e2787c448d0287ac2760f5534c9",
+      "priority": "review for applicability"
     },
     {
       "path": "Games/HSCWordMatch/ScienceExtension/index.html",
@@ -1980,7 +2180,8 @@
       "summaries": [],
       "custom": [],
       "note": "",
-      "sha": "57d78172c29d468e269f68383b04e050df3dce72"
+      "sha": "57d78172c29d468e269f68383b04e050df3dce72",
+      "priority": "review for applicability"
     },
     {
       "path": "Games/Stage6ChainReaction/SciX/index.html",
@@ -1989,7 +2190,8 @@
       "summaries": [],
       "custom": [],
       "note": "",
-      "sha": "05a2c624952cc2a1e1b224e8ee5f3e6519736876"
+      "sha": "05a2c624952cc2a1e1b224e8ee5f3e6519736876",
+      "priority": "review for applicability"
     },
     {
       "path": "Games/ScienceWeb/index.html",
@@ -1998,51 +2200,125 @@
       "summaries": [],
       "custom": [],
       "note": "",
-      "sha": "962998fb38fe363acb800982420f6258b14d90fe"
+      "sha": "962998fb38fe363acb800982420f6258b14d90fe",
+      "priority": "review for applicability"
     },
     {
       "path": "ChemSims/Avogadro/index.html",
-      "status": "not inspected"
+      "status": "native evidence",
+      "details": 4,
+      "summaries": [
+        "What should I notice?",
+        "Why does the piston move?",
+        "What is idealised?",
+        "What does the slope mean?"
+      ],
+      "custom": [],
+      "note": "",
+      "sha": "f842eeeed23469120895c556b65046dc33fd800c",
+      "priority": "verify existing controls"
     },
     {
       "path": "Games/StudyPlanner/index.html",
-      "status": "not inspected"
+      "status": "no static evidence",
+      "details": 0,
+      "summaries": [],
+      "custom": [],
+      "note": "",
+      "sha": "f98f32ed319a45082d8262d36b24a69123965ba4",
+      "priority": "review for applicability"
     },
     {
       "path": "STEAM/STEAMWeb/index.html",
-      "status": "not inspected"
+      "status": "guide-only evidence",
+      "details": 1,
+      "summaries": [
+        "Project and group information These details stay available across every phase. Show / hide"
+      ],
+      "custom": [],
+      "note": "Additional scripts: app.js",
+      "sha": "5e4814d68925752863a0cb41052acbd9da4bb990",
+      "priority": "review for applicability"
     },
     {
       "path": "StudyBoard3K/index.html",
-      "status": "not inspected"
+      "status": "external/complex UI",
+      "details": 0,
+      "summaries": [],
+      "custom": [],
+      "note": "Additional scripts: app.js",
+      "sha": "8f623d63cfc9ad5f6c0a7820a849e849bb5df40b",
+      "priority": "inspect underlying UI"
     },
     {
       "path": "PhySims/OrbitalMechanics/index.html",
-      "status": "not inspected"
+      "status": "no static evidence",
+      "details": 0,
+      "summaries": [],
+      "custom": [],
+      "note": "",
+      "sha": "01e4bcc3c905630bebb9072f57757382ae0569a6",
+      "priority": "priority retrofit review"
     },
     {
       "path": "PhySims/InductionLab/index.html",
-      "status": "not inspected"
+      "status": "no static evidence",
+      "details": 0,
+      "summaries": [],
+      "custom": [],
+      "note": "",
+      "sha": "936be894eae86ba926a453a3f35f367581245a1a",
+      "priority": "priority retrofit review"
     },
     {
       "path": "PhySims/ElectricalMachines/index.html",
-      "status": "not inspected"
+      "status": "no static evidence",
+      "details": 0,
+      "summaries": [],
+      "custom": [],
+      "note": "",
+      "sha": "24d5bcbb82f2a3d4aa0a8eae728f79fac7df9e06",
+      "priority": "priority retrofit review"
     },
     {
       "path": "PhySims/WaveNatureLight/index.html",
-      "status": "not inspected"
+      "status": "no static evidence",
+      "details": 0,
+      "summaries": [],
+      "custom": [],
+      "note": "",
+      "sha": "558368a135b85947cce01370121a8c2614e5b056",
+      "priority": "priority retrofit review"
     },
     {
       "path": "PhySims/AtomicModels/index.html",
-      "status": "not inspected"
+      "status": "no static evidence",
+      "details": 0,
+      "summaries": [],
+      "custom": [],
+      "note": "",
+      "sha": "84cc0654d19b14a97b706912210b0b0118dce0c4",
+      "priority": "priority retrofit review"
     },
     {
       "path": "PhySims/BlackbodyStars/index.html",
-      "status": "not inspected"
+      "status": "no static evidence",
+      "details": 0,
+      "summaries": [],
+      "custom": [],
+      "note": "",
+      "sha": "3f6c812b16397424e5fee332aa05d1864d76ead9",
+      "priority": "priority retrofit review"
     },
     {
       "path": "PhySims/MassEnergyNuclear/index.html",
-      "status": "not inspected"
+      "status": "no static evidence",
+      "details": 0,
+      "summaries": [],
+      "custom": [],
+      "note": "",
+      "sha": "d4f7134429e7eaa0f4a1a40417c0e801dd5bce81",
+      "priority": "priority retrofit review"
     },
     {
       "path": "PhySims/RadiationPenetration/index.html",
@@ -2051,7 +2327,8 @@
       "summaries": [],
       "custom": [],
       "note": "",
-      "sha": "76830073031b90fb8ca8e46a25370a38330d4a4d"
+      "sha": "76830073031b90fb8ca8e46a25370a38330d4a4d",
+      "priority": "priority retrofit review"
     },
     {
       "path": "TeacherSims/MarkingMachine3K/index.html",
@@ -2060,11 +2337,18 @@
       "summaries": [],
       "custom": [],
       "note": "",
-      "sha": "e6aacc84e1336402ce41d8c7d3869fbc2ecfb052"
+      "sha": "e6aacc84e1336402ce41d8c7d3869fbc2ecfb052",
+      "priority": "priority retrofit review"
     },
     {
       "path": "Games/SciWord/index.html",
-      "status": "not inspected"
+      "status": "no static evidence",
+      "details": 0,
+      "summaries": [],
+      "custom": [],
+      "note": "",
+      "sha": "6e46e5dc4aa1a1b26eed0c944f73f393dbcf4236",
+      "priority": "review for applicability"
     }
   ],
   "referenceImplementations": [
@@ -2074,10 +2358,81 @@
   ],
   "counts": {
     "native evidence": 44,
-    "external/complex UI": 35,
-    "no static evidence": 123,
-    "guide-only evidence": 2,
-    "custom evidence": 1,
-    "not inspected": 12
+    "external/complex UI": 36,
+    "no static evidence": 132,
+    "guide-only evidence": 4,
+    "custom evidence": 1
+  },
+  "byArea": {
+    "MathsSims": {
+      "native evidence": 1
+    },
+    "TeacherSims": {
+      "native evidence": 10,
+      "no static evidence": 10,
+      "external/complex UI": 4,
+      "guide-only evidence": 1
+    },
+    "Games": {
+      "native evidence": 4,
+      "external/complex UI": 27,
+      "no static evidence": 8
+    },
+    "BioSims": {
+      "native evidence": 4,
+      "external/complex UI": 1,
+      "no static evidence": 22
+    },
+    "ChemSims": {
+      "native evidence": 6,
+      "external/complex UI": 1,
+      "no static evidence": 9,
+      "guide-only evidence": 1
+    },
+    "PhySims": {
+      "native evidence": 9,
+      "no static evidence": 47
+    },
+    "WorkingScientifically": {
+      "native evidence": 2,
+      "no static evidence": 1
+    },
+    "EarthSims": {
+      "external/complex UI": 1,
+      "native evidence": 3,
+      "no static evidence": 7
+    },
+    "Animation-Lab": {
+      "native evidence": 1
+    },
+    "PracticeExamBuilder": {
+      "no static evidence": 1
+    },
+    "BrainBreak": {
+      "native evidence": 2,
+      "custom evidence": 1,
+      "no static evidence": 7
+    },
+    "ScienceFormulaDeconstructor": {
+      "external/complex UI": 1
+    },
+    "InvSci": {
+      "no static evidence": 14,
+      "native evidence": 1
+    },
+    "InterestingSims": {
+      "native evidence": 1,
+      "no static evidence": 4
+    },
+    "Math": {
+      "guide-only evidence": 1,
+      "no static evidence": 2
+    },
+    "STEAM": {
+      "guide-only evidence": 1
+    },
+    "StudyBoard3K": {
+      "external/complex UI": 1
+    }
   }
 }
