@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#090d16">
-  <title>Drift — a soft-fascination simulator</title>
+  <title>Drift v1.1.0 — a soft-fascination simulator</title>
 <link rel="icon" type="image/png" href="../../favicon.png">
   <link rel="stylesheet" href="../../shared/scisims-nav.css">
   <script defer src="../../shared/scisims-nav.js"></script>
@@ -198,15 +198,29 @@
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after { animation-duration: .001ms !important; animation-iteration-count: 1 !important; transition-duration: .001ms !important; }
     }
+      /* Keep the display controls above the scene, and below the shared site menu. */
+    .corner-actions{z-index:20;top:max(92px,calc(env(safe-area-inset-top) + 84px))}
+    .controls{z-index:10;max-height:calc(100dvh - 170px);overflow-y:auto;overscroll-behavior:contain}
+    #driftGuide{position:fixed!important;top:max(132px,calc(env(safe-area-inset-top) + 124px));left:20px}
+    body.is-fullscreen #driftGuide,body.is-fullscreen #scisimsSiteNav{display:none!important}
+    body.is-fullscreen{padding-top:0!important}
+    body.is-fullscreen .corner-actions{top:max(16px,env(safe-area-inset-top));right:24px}
+    body.is-fullscreen .wordmark{top:max(20px,env(safe-area-inset-top))}
+    body.is-fullscreen .countdown-display{top:max(70px,calc(env(safe-area-inset-top) + 55px))}
+    body.is-fullscreen .controls{max-height:calc(100dvh - 95px)}
+    #fullscreenNotice{position:fixed;z-index:30;top:max(64px,calc(env(safe-area-inset-top) + 55px));left:50%;transform:translateX(-50%);width:max-content;max-width:90vw;padding:10px 14px;border:1px solid var(--line-strong);border-radius:12px;background:#101a28ee;color:var(--ink);font:13px/1.45 system-ui;text-align:center;pointer-events:none}
+    #fullscreenNotice[hidden]{display:none}
+    @media(max-width:650px){.corner-actions{top:max(84px,calc(env(safe-area-inset-top) + 76px));right:16px}.wordmark{top:88px}#driftGuide{top:120px;left:10px}.countdown-display{top:138px}.controls{max-height:calc(100dvh - 180px)}body.is-fullscreen .corner-actions{right:16px}}
+    @media(max-height:500px){.controls{max-height:calc(100dvh - 135px);padding:10px}body.is-fullscreen .controls{max-height:calc(100dvh - 80px)}}
   </style>
 </head>
-<body><div style="position:relative;z-index:2"><a data-teacher-guide="1.0.0" href="../../TeacherSims/guides/brainbreak-drift.html" target="_blank" rel="noopener" style="display:inline-block;flex-shrink:0;margin:8px;padding:9px 14px;border:1px solid #076d70;border-radius:8px;background:#fff;color:#075c60;font:600 15px/1.4 system-ui,sans-serif;text-decoration:underline" aria-label="Teacher guide for Drift — Soft-Fascination Simulator (opens in a new tab)">Teacher guide</a></div>
+<body><div id="driftGuide" style="position:relative;z-index:2"><a data-teacher-guide="1.0.0" href="../../TeacherSims/guides/brainbreak-drift.html" target="_blank" rel="noopener" style="display:inline-block;flex-shrink:0;margin:8px;padding:9px 14px;border:1px solid #076d70;border-radius:8px;background:#fff;color:#075c60;font:600 15px/1.4 system-ui,sans-serif;text-decoration:underline" aria-label="Teacher guide for Drift — Soft-Fascination Simulator (opens in a new tab)">Teacher guide</a></div>
   <div id="scisimsSiteNav" class="scisims-simulation-nav"></div>
   <canvas id="scene" aria-label="A gently animated relaxing scene"></canvas>
   <div class="vignette" aria-hidden="true"></div>
 
   <div class="wordmark" aria-hidden="true">
-    <h1>Drift</h1>
+    <h1>Drift <small style="font:11px system-ui;opacity:.65">v1.1.0</small></h1>
     <p>soft fascination</p>
   </div>
 
@@ -294,7 +308,7 @@
   </section>
 
   <div class="scene-caption" aria-live="polite"><strong id="sceneTitle">Campfire</strong><span id="sceneDescription">embers, warmth, and night air</span></div>
-  <div class="hint" id="hint">Press H to hide the controls</div>
+  <div class="hint" id="hint">F: full screen · H: hide controls</div><div id="fullscreenNotice" role="status" hidden></div>
 
   <script>
     (() => {
@@ -402,6 +416,8 @@
       let paused = false;
       let controlsHidden = false;
       let fullscreenFallback = false;
+      let fullscreenBusy = false;
+      let fullscreenNoticeTimer;
       let hintTimer;
       let noiseSeed = 4;
       let audio = null;
@@ -578,41 +594,78 @@
       }
 
       function fullscreenElement() {
-        return document.fullscreenElement || document.webkitFullscreenElement || null;
+        return document.fullscreenElement || document.webkitFullscreenElement || document.webkitCurrentFullScreenElement || null;
       }
 
       function fullscreenActive() {
         return Boolean(fullscreenElement()) || fullscreenFallback;
       }
 
+      function notifyFullscreen(message) {
+        const notice = document.getElementById('fullscreenNotice');
+        clearTimeout(fullscreenNoticeTimer);
+        notice.textContent = message;
+        notice.hidden = !message;
+        if (message) fullscreenNoticeTimer = setTimeout(() => { notice.hidden = true; }, 6500);
+      }
+
       function syncFullscreenState() {
+        if (fullscreenElement()) fullscreenFallback = false;
         const active = fullscreenActive();
         document.body.classList.toggle('is-fullscreen', active);
         fullscreenButton.setAttribute('aria-pressed', String(active));
         fullscreenButton.setAttribute('aria-label', active ? 'Exit fullscreen' : 'Enter fullscreen');
-        fullscreenButton.setAttribute('title', active ? 'Exit fullscreen' : 'Enter fullscreen');
+        fullscreenButton.setAttribute('title', active ? 'Exit fullscreen (F)' : 'Enter fullscreen (F)');
         fullscreenButton.innerHTML = active
           ? '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3H3v6M15 3h6v6M21 15v6h-6M3 15v6h6"/></svg>'
           : '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3H3v5M16 3h5v5M21 16v5h-5M3 16v5h5"/></svg>';
+        requestAnimationFrame(fit);
+      }
+
+      function useFullscreenFallback() {
+        fullscreenFallback = true;
+        syncFullscreenState();
+        notifyFullscreen('Classroom focus mode · browser fullscreen is unavailable. Press F or Escape to exit. Open Drift in a separate browser tab for native full screen.');
       }
 
       async function toggleFullscreen() {
+        if (fullscreenBusy) return;
+        if (fullscreenFallback && !fullscreenElement()) {
+          fullscreenFallback = false;
+          notifyFullscreen('');
+          syncFullscreenState();
+          return;
+        }
+        fullscreenBusy = true;
         try {
-          if (fullscreenActive()) {
-            if (document.exitFullscreen) await document.exitFullscreen();
-            else if (document.webkitExitFullscreen) await document.webkitExitFullscreen();
-            else fullscreenFallback = false;
-          } else if (document.documentElement.requestFullscreen) {
-            await document.documentElement.requestFullscreen();
-          } else if (document.documentElement.webkitRequestFullscreen) {
-            document.documentElement.webkitRequestFullscreen();
+          if (fullscreenElement()) {
+            const exit = document.exitFullscreen || document.webkitExitFullscreen || document.webkitCancelFullScreen;
+            if (exit) await exit.call(document);
+            else notifyFullscreen('Use Escape or your browser’s full-screen control to exit.');
           } else {
-            fullscreenFallback = true;
+            const root = document.documentElement;
+            const request = root.requestFullscreen || root.webkitRequestFullscreen || root.webkitRequestFullScreen;
+            if (!request || document.fullscreenEnabled === false && !root.webkitRequestFullscreen && !root.webkitRequestFullScreen) {
+              useFullscreenFallback();
+              return;
+            }
+            const result = request.call(root);
+            if (result && typeof result.then === 'function') {
+              await result;
+              if (!fullscreenElement()) useFullscreenFallback();
+            } else {
+              // Older Safari uses an event rather than a Promise.
+              await new Promise(resolve => setTimeout(resolve, 300));
+              if (!fullscreenElement()) useFullscreenFallback();
+            }
           }
         } catch (error) {
-          fullscreenFallback = false;
+          if (!fullscreenElement()) useFullscreenFallback();
+          else notifyFullscreen('Use Escape or your browser’s full-screen control to exit.');
+        } finally {
+          fullscreenBusy = false;
+          syncFullscreenState();
         }
-        syncFullscreenState();
       }
 
       function showControlsBriefly() {
@@ -1130,6 +1183,8 @@
       document.addEventListener('visibilitychange', () => { paused = document.hidden; if (!paused) lastTime = performance.now(); });
       document.addEventListener('fullscreenchange', syncFullscreenState);
       document.addEventListener('webkitfullscreenchange', syncFullscreenState);
+      document.addEventListener('fullscreenerror', () => { if (!fullscreenElement() && fullscreenBusy) useFullscreenFallback(); });
+      document.addEventListener('webkitfullscreenerror', () => { if (!fullscreenElement() && fullscreenBusy) useFullscreenFallback(); });
       fullscreenButton.addEventListener('click', toggleFullscreen);
       hideControls.addEventListener('click', () => toggleControls());
       singleMode.addEventListener('click', () => setMode(false));
@@ -1159,8 +1214,11 @@
       countdownReset.addEventListener('click', resetTimer);
       sceneButtons.forEach(button => button.addEventListener('click', () => { requestScene(button.dataset.scene); showControlsBriefly(); }));
       document.addEventListener('keydown', event => {
-        if (event.key.toLowerCase() === 'h' && !event.metaKey && !event.ctrlKey) { event.preventDefault(); toggleControls(); }
-        if (event.key === 'Escape' && !controlsHidden) toggleControls(true);
+        if (event.key === 'Escape' && fullscreenFallback && !fullscreenElement()) { event.preventDefault(); fullscreenFallback = false; notifyFullscreen(''); syncFullscreenState(); return; }
+        if (event.key === 'Escape') return;
+        if (event.metaKey || event.ctrlKey || event.altKey || event.repeat || event.target?.closest?.('input,select,textarea,[contenteditable]')) return;
+        if (event.key.toLowerCase() === 'f') { event.preventDefault(); toggleFullscreen(); }
+        if (event.key.toLowerCase() === 'h') { event.preventDefault(); toggleControls(); }
       });
       canvas.addEventListener('pointermove', () => { if (!controlsHidden) showControlsBriefly(); }, { passive: true });
 
