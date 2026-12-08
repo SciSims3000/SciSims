@@ -737,11 +737,21 @@
     },
     {
       "path": "WorkingScientifically/Variables/index.html",
-      "status": "not inspected"
+      "status": "no static evidence",
+      "details": 0,
+      "summaries": [],
+      "custom": [],
+      "note": "",
+      "sha": "752aa9214e0e663ac95a14abf6c7dca8c381027e"
     },
     {
       "path": "ScienceFormulaDeconstructor/index.html",
-      "status": "not inspected"
+      "status": "external/complex UI",
+      "details": 0,
+      "summaries": [],
+      "custom": [],
+      "note": "Additional scripts: /SciSims/ScienceFormulaDeconstructor/assets/index-ekuKlnlH.js",
+      "sha": "dcce32a62bbfb014bd779fabdd89df76d8118311"
     },
     {
       "path": "InvSci/VAR/index.html",
@@ -754,19 +764,39 @@
     },
     {
       "path": "ChemSims/ChemicalReactionReactor/index.html",
-      "status": "not inspected"
+      "status": "external/complex UI",
+      "details": 0,
+      "summaries": [],
+      "custom": [],
+      "note": "Additional scripts: app.js",
+      "sha": "2faf2a62386d76cb2add740f0d7398e1a15c331e"
     },
     {
       "path": "PhySims/NuclearDecayHalfLife/index.html",
-      "status": "not inspected"
+      "status": "no static evidence",
+      "details": 0,
+      "summaries": [],
+      "custom": [],
+      "note": "",
+      "sha": "5317d08c385fc7db15e02ea4e9fed3e776d18899"
     },
     {
       "path": "PhySims/Doppler/index.html",
-      "status": "not inspected"
+      "status": "no static evidence",
+      "details": 0,
+      "summaries": [],
+      "custom": [],
+      "note": "",
+      "sha": "30c075c5391117ad05748a5f2441bd7a0a36c70a"
     },
     {
       "path": "InvSci/Eratosthenes/index.html",
-      "status": "not inspected"
+      "status": "no static evidence",
+      "details": 0,
+      "summaries": [],
+      "custom": [],
+      "note": "",
+      "sha": "56439b0376a37e984f5508809f55ed6ad4995510"
     },
     {
       "path": "InvSci/FairTest/index.html",
@@ -779,43 +809,97 @@
     },
     {
       "path": "InvSci/Helicobacter/index.html",
-      "status": "not inspected"
+      "status": "no static evidence",
+      "details": 0,
+      "summaries": [],
+      "custom": [],
+      "note": "",
+      "sha": "dd22f51bc211529008f784572ccad87dc9e285c2"
     },
     {
       "path": "InvSci/Priestley/index.html",
-      "status": "not inspected"
+      "status": "no static evidence",
+      "details": 0,
+      "summaries": [],
+      "custom": [],
+      "note": "",
+      "sha": "c70312ce03cc39adf895b3d878c0b8a24fd0cb3b"
     },
     {
       "path": "InvSci/VanH/index.html",
-      "status": "not inspected"
+      "status": "native evidence",
+      "details": 3,
+      "summaries": [
+        "Setup",
+        "Growth factors",
+        "Run and view"
+      ],
+      "custom": [],
+      "note": "",
+      "sha": "fe298ddc4455283853ed5dca57abcfc2582aec13"
     },
     {
       "path": "InvSci/DNAXRay/index.html",
-      "status": "not inspected"
+      "status": "no static evidence",
+      "details": 0,
+      "summaries": [],
+      "custom": [],
+      "note": "",
+      "sha": "089072cf3df2f18fc71b74a1374e3a3b231a043c"
     },
     {
       "path": "InvSci/EarthEvidence/index.html",
-      "status": "not inspected"
+      "status": "no static evidence",
+      "details": 0,
+      "summaries": [],
+      "custom": [],
+      "note": "",
+      "sha": "78cb7f7c18f57a12749951c0255543c6215a9751"
     },
     {
       "path": "InvSci/GasLaws/index.html",
-      "status": "not inspected"
+      "status": "no static evidence",
+      "details": 0,
+      "summaries": [],
+      "custom": [],
+      "note": "",
+      "sha": "e00182b14a003e10cbee73e62214e2b1630d2f4b"
     },
     {
       "path": "InvSci/LHC/index.html",
-      "status": "not inspected"
+      "status": "no static evidence",
+      "details": 0,
+      "summaries": [],
+      "custom": [],
+      "note": "",
+      "sha": "e6c1f13c1cdde1d7d2b0b756bfd37ca5669330ea"
     },
     {
       "path": "InvSci/MedScan/index.html",
-      "status": "not inspected"
+      "status": "no static evidence",
+      "details": 0,
+      "summaries": [],
+      "custom": [],
+      "note": "",
+      "sha": "4723e5c5ad22d3f3b25b7fcce0d3366c6d4ccfe3"
     },
     {
       "path": "InvSci/OpticalTech/index.html",
-      "status": "not inspected"
+      "status": "no static evidence",
+      "details": 0,
+      "summaries": [],
+      "custom": [],
+      "note": "",
+      "sha": "cb999a1d4b682d26bd756f722630e33244e4f277"
     },
     {
       "path": "InvSci/RadioactivityEvidence/index.html",
-      "status": "not inspected"
+      "status": "no static evidence",
+      "details": 0,
+      "summaries": [],
+      "custom": [],
+      "note": "",
+      "sha": "e6b1bdd357d85fd44c197bed78ad84f121f7bbf8"
     },
     {
       "path": "InvSci/SpeedVDist/index.html",
@@ -1416,11 +1500,11 @@
     "BioSims/PredPrey/index.html"
   ],
   "counts": {
-    "native evidence": 38,
-    "external/complex UI": 13,
-    "no static evidence": 24,
+    "native evidence": 39,
+    "external/complex UI": 15,
+    "no static evidence": 37,
     "guide-only evidence": 1,
     "custom evidence": 1,
-    "not inspected": 140
+    "not inspected": 124
   }
 }
