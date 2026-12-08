@@ -1,0 +1,9 @@
+/* SciSims collapsible sections | v1.0.0 | opt-in only */
+details.scisims-section{min-width:0;border:1px solid var(--scisims-section-border,#cbd9e3);border-radius:12px;margin:0 0 10px;background:var(--scisims-section-background,transparent);color:inherit}
+details.scisims-section>summary{cursor:pointer;list-style-position:inside;padding:12px 14px;font-weight:750;line-height:1.4;overflow-wrap:anywhere}
+details.scisims-section[open]>summary{border-bottom:1px solid var(--scisims-section-border,#cbd9e3)}
+details.scisims-section>summary:focus-visible,[data-scisims-section-action]:focus-visible{outline:3px solid var(--scisims-section-focus,#168591);outline-offset:3px}
+.scisims-section-body{min-width:0;padding:12px 14px}
+.scisims-section-tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 10px}
+.scisims-section-tools button{font:inherit;color:inherit;background:transparent;border:1px solid var(--scisims-section-border,#cbd9e3);border-radius:8px;padding:7px 12px;cursor:pointer}
+@media print{.scisims-section-tools,[data-scisims-section-action]{display:none!important}}
