@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <link rel="icon" type="image/png" href="../../favicon.png">
-<title>Predator-Prey Simulator</title>
+<title>Predator-Prey Simulator v1.1.0</title><link rel="stylesheet" href="../../shared/scisims-sections.css"><script defer src="../../shared/scisims-sections.js"></script>
   <style>
     :root {
       --bg: #eef3f7;
@@ -255,16 +255,16 @@
         grid-template-columns: repeat(2, minmax(120px, 1fr));
       }
     }
-  </style>
+   .sim-version{font-size:.65em;color:var(--muted);font-weight:600}.scisims-section .group{border:0;margin:0}.panel .scisims-section{margin:0}.app.compact-panels{grid-template-columns:minmax(0,1fr)}.compact-panels .panel{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.compact-panels .panel>div:first-child{grid-column:1/-1}.compact-panels .panel .scisims-section-tools{grid-column:1/-1;margin:0}.compact-panels .panel .btn-row{margin:0}.compact-panels .panel .scisims-section{min-width:0}.compact-panels .panel .scisims-section>summary{padding:8px 10px}@media(max-width:760px){.compact-panels .panel{grid-template-columns:1fr}.compact-panels .panel>div:first-child,.compact-panels .panel .scisims-section-tools{grid-column:auto}} </style>
   <link rel="stylesheet" href="../../shared/scisims-nav.css">
   <script defer src="../../shared/scisims-nav.js"></script>
 </head>
 <body>
   <div id="scisimsSiteNav" class="scisims-simulation-nav"></div>
   <div class="app">
-    <aside class="panel">
+    <aside class="panel" id="predPreySettings" data-scisims-section-group>
       <div>
-        <h1>Predator-Prey Simulator</h1>
+        <h1>Predator-Prey Simulator <small class="sim-version">v1.1.0</small></h1>
         <div class="sub">A simplified ecosystem model showing prey, predators, and plant regrowth. Use it to explore how population cycles change when food supply, reproduction, and hunting pressure are adjusted.</div>
       </div>
 
@@ -287,7 +287,8 @@
         <button id="downloadBtn" class="primary">Download data (CSV)</button>
       </div>
 
-      <div class="group">
+      <div class="scisims-section-tools"><button type="button" data-scisims-section-action="collapse">Collapse all</button><button type="button" data-scisims-section-action="expand">Expand all</button></div>
+      <details class="scisims-section" data-scisims-section="parameters" open><summary>Model parameters</summary><div class="group scisims-section-body">
         <div class="row">
           <div class="label-line"><span>Simulation speed</span><span id="speedValue" class="value">1.0×</span></div>
           <input id="speed" type="range" min="0.2" max="3" step="0.1" value="1" />
@@ -316,16 +317,16 @@
           <div class="label-line"><span>Predator hunger</span><span id="hungerValue" class="value">50%</span></div>
           <input id="predatorHunger" type="range" min="10" max="100" step="1" value="50" />
         </div>
-      </div>
+      </div></details>
 
-      <div class="group">
+      <details class="scisims-section" data-scisims-section="display"><summary>Display options</summary><div class="group scisims-section-body">
         <label class="checkbox-row"><input id="showGrid" type="checkbox" /> Show grid</label>
         <label class="checkbox-row"><input id="trails" type="checkbox" checked /> Fade trails</label>
-      </div>
+      </div></details>
 
-      <div class="group note">
+      <details class="scisims-section" data-scisims-section="model"><summary>About the model</summary><div class="group note scisims-section-body">
         This is a conceptual model. It is designed to show general predator-prey cycling rather than exact field data. It works well for discussing carrying capacity, limiting factors, feedback loops, and ecosystem stability.
-      </div>
+      </div></details>
     </aside>
 
     <main class="stage">
@@ -942,5 +943,5 @@
     resetSimulation();
     requestAnimationFrame(animate);
   </script>
-</body>
+<script>(()=>{const panel=document.getElementById('predPreySettings'),app=panel.closest('.app');const sections=[...panel.querySelectorAll('details[data-scisims-section]')];function sync(){app.classList.toggle('compact-panels',sections.every(d=>!d.open))}sections.forEach(d=>d.addEventListener('toggle',sync));sync()})();</script></body>
 </html>
