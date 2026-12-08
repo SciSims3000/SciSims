@@ -738,7 +738,7 @@
     .collapsible-featured[open]>.section-header{margin-bottom:18px;}
     details.recent-sims:not([open]) .recent-summary,details.collapsible-featured:not([open])>.section-header{margin-bottom:0;}
     @media(max-width:600px){.recent-summary,.collapsible-featured>.section-header{align-items:flex-start;flex-direction:column;gap:8px}.recent-summary h2,.collapsible-featured>.section-header h2{font-size:22px}.recent-sims{padding:16px}}
-  </style>
+  .soundboards-section{padding:14px;border:1px solid var(--line);border-radius:var(--radius);background:#eef6ff}.soundboards-section>summary{display:list-item;cursor:pointer;width:fit-content}.soundboards-section[open]>summary{margin-bottom:14px}</style>
 </head>
 <body>
   <div id="scisimsSiteNav"></div>
@@ -1859,7 +1859,7 @@
 },
 {
   "section": "teachertools",
-  "group": "Classroom Engagement",
+  "group": "Soundboards",
   "title": "Farmyard Soundboard",
   "description": "Sixteen animal sound effects, mystery recognition, ambience and Farmageddon.",
   "path": "TeacherSims/FarmyardSoundboard/",
@@ -1874,12 +1874,12 @@
 },
 {
   "section": "teachertools",
-  "group": "Classroom Engagement",
+  "group": "Soundboards",
   "title": "Teacher Soundboard 3000",
   "description": "Touch-friendly classroom responses, humorous sound effects, favourites and custom audio.",
   "path": "TeacherSims/Soundboard/",
   "type": "Teacher Tool",
-  "version": "1.1.0",
+  "version": "1.3.0",
   "tags": [
     "Teacher tool",
     "Classroom engagement",
@@ -4589,7 +4589,7 @@
   const SECTION_ORDER = new Map(SECTIONS.map((section,index)=>[section.id,index]));
 
   const GROUP_ORDER = {
-    teachertools:['Classroom Organisation'],
+    teachertools:['Soundboards','Classroom Organisation'],
     workingscientifically:['Variables and Fair Testing'],
     invsci:['Module 5: Scientific Investigations','Module 6: Technologies'],
     stage6games:['All Years 7–12'],
@@ -4983,10 +4983,11 @@
 
       const grouped = groupSims(simsForSection);
       Object.keys(grouped).forEach(groupName=>{
-        const subsection = document.createElement('div');
-        subsection.className = 'subsection';
-
-        const groupTitle = createTextElement('div','subsection-title',groupName);
+        const isSoundboards = section.id === 'teachertools' && groupName === 'Soundboards';
+        const subsection = document.createElement(isSoundboards ? 'details' : 'div');
+        subsection.className = 'subsection' + (isSoundboards ? ' soundboards-section' : '');
+        if(isSoundboards) subsection.open = true;
+        const groupTitle = createTextElement(isSoundboards ? 'summary' : 'div','subsection-title',isSoundboards ? '🔊 Soundboards' : groupName);
         const cards = document.createElement('div');
         cards.className = 'cards';
 
