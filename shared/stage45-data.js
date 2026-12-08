@@ -148,6 +148,90 @@ window.SCISIMS_STAGE45 = {
   ],
   "resources": [
 {
+  "id": "knowledge-through-time",
+  "title": "Knowledge through Time",
+  "path": "WorkingScientifically/KnowledgeThroughTime/",
+  "description": "Explore 269 historical science events across 24 knowledge lanes, compare evidence and significance, practise chronological ordering and print timeline resources.",
+  "type": "Activity",
+  "tags": [
+    "Science history",
+    "Timeline",
+    "Evidence",
+    "Revision"
+  ],
+  "workingScientifically": [
+    "Analysing data and information",
+    "Communicating"
+  ],
+  "depthStudy": false,
+  "mappings": [
+    {
+      "module": "7.1",
+      "relevance": "Supporting"
+    },
+    {
+      "module": "7.2",
+      "relevance": "Supporting"
+    },
+    {
+      "module": "7.3",
+      "relevance": "Supporting"
+    },
+    {
+      "module": "7.4",
+      "relevance": "Supporting"
+    },
+    {
+      "module": "8.1",
+      "relevance": "Supporting"
+    },
+    {
+      "module": "8.2",
+      "relevance": "Supporting"
+    },
+    {
+      "module": "8.3",
+      "relevance": "Supporting"
+    },
+    {
+      "module": "8.4",
+      "relevance": "Supporting"
+    },
+    {
+      "module": "9.1",
+      "relevance": "Supporting"
+    },
+    {
+      "module": "9.2",
+      "relevance": "Supporting"
+    },
+    {
+      "module": "9.3",
+      "relevance": "Supporting"
+    },
+    {
+      "module": "9.4",
+      "relevance": "Supporting"
+    },
+    {
+      "module": "10.1",
+      "relevance": "Supporting"
+    },
+    {
+      "module": "10.2",
+      "relevance": "Supporting"
+    },
+    {
+      "module": "10.3",
+      "relevance": "Supporting"
+    },
+    {
+      "module": "10.4",
+      "relevance": "Supporting"
+    }
+  ]
+},
+{
   "id": "biosims-microscopemeasurement",
   "title": "Microscope Measurement Lab",
   "path": "BioSims/MicroscopeMeasurement/",
