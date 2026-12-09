@@ -50,7 +50,8 @@
         "teacherGuide": true,
         "visibleVersion": true,
         "fullscreenControlDetected": true,
-        "browserTest": "outstanding"
+        "browserTest": "outstanding",
+        "teacherToolsIndexListed": true
       }
     },
     {
@@ -169,7 +170,8 @@
         "teacherGuide": true,
         "visibleVersion": true,
         "fullscreenControlDetected": true,
-        "browserTest": "outstanding"
+        "browserTest": "outstanding",
+        "teacherToolsIndexListed": true
       }
     },
     {
@@ -198,7 +200,8 @@
         "teacherGuide": true,
         "visibleVersion": true,
         "fullscreenControlDetected": true,
-        "browserTest": "outstanding"
+        "browserTest": "outstanding",
+        "teacherToolsIndexListed": true
       }
     },
     {
@@ -229,7 +232,8 @@
         "teacherGuide": true,
         "visibleVersion": true,
         "fullscreenControlDetected": true,
-        "browserTest": "outstanding"
+        "browserTest": "outstanding",
+        "teacherToolsIndexListed": true
       }
     },
     {
@@ -258,7 +262,8 @@
         "teacherGuide": true,
         "visibleVersion": true,
         "fullscreenControlDetected": true,
-        "browserTest": "outstanding"
+        "browserTest": "outstanding",
+        "teacherToolsIndexListed": true
       }
     },
     {
@@ -286,7 +291,8 @@
         "teacherGuide": true,
         "visibleVersion": true,
         "fullscreenControlDetected": true,
-        "browserTest": "outstanding"
+        "browserTest": "outstanding",
+        "teacherToolsIndexListed": true
       }
     },
     {
@@ -299,7 +305,19 @@
       "custom": [],
       "note": "",
       "sha": "2d6b61adbd3a390c44d723dd0eb15c3c597c7534",
-      "priority": "verify existing controls"
+      "priority": "functional browser review",
+      "rollout": {
+        "date": "2026-12-10",
+        "state": "retained existing disclosures",
+        "reason": "Existing research notebook disclosure; preserve active puzzles.",
+        "inlineSyntax": "pass",
+        "navigation": true,
+        "favicon": true,
+        "teacherGuide": true,
+        "visibleVersion": true,
+        "browserTest": "outstanding",
+        "teacherToolsIndexListed": true
+      }
     },
     {
       "path": "TeacherSims/ScienceSequence/index.html",
@@ -327,7 +345,8 @@
         "teacherGuide": true,
         "visibleVersion": true,
         "fullscreenControlDetected": true,
-        "browserTest": "outstanding"
+        "browserTest": "outstanding",
+        "teacherToolsIndexListed": true
       }
     },
     {
@@ -720,7 +739,8 @@
         "teacherGuide": true,
         "visibleVersion": true,
         "fullscreenControlDetected": true,
-        "browserTest": "outstanding"
+        "browserTest": "outstanding",
+        "teacherToolsIndexListed": true
       }
     },
     {
@@ -753,7 +773,8 @@
         "teacherGuide": true,
         "visibleVersion": true,
         "fullscreenControlDetected": true,
-        "browserTest": "outstanding"
+        "browserTest": "outstanding",
+        "teacherToolsIndexListed": true
       }
     },
     {
@@ -783,7 +804,8 @@
         "teacherGuide": true,
         "visibleVersion": true,
         "fullscreenControlDetected": true,
-        "browserTest": "outstanding"
+        "browserTest": "outstanding",
+        "teacherToolsIndexListed": true
       }
     },
     {
@@ -818,7 +840,8 @@
         "teacherGuide": true,
         "visibleVersion": true,
         "fullscreenControlDetected": true,
-        "browserTest": "outstanding"
+        "browserTest": "outstanding",
+        "teacherToolsIndexListed": true
       }
     },
     {
@@ -844,7 +867,8 @@
         "teacherGuide": true,
         "visibleVersion": true,
         "fullscreenControlDetected": false,
-        "browserTest": "outstanding"
+        "browserTest": "outstanding",
+        "teacherToolsIndexListed": true
       }
     },
     {
@@ -873,7 +897,8 @@
         "teacherGuide": true,
         "visibleVersion": true,
         "fullscreenControlDetected": true,
-        "browserTest": "outstanding"
+        "browserTest": "outstanding",
+        "teacherToolsIndexListed": true
       }
     },
     {
@@ -903,7 +928,8 @@
         "teacherGuide": true,
         "visibleVersion": true,
         "fullscreenControlDetected": true,
-        "browserTest": "outstanding"
+        "browserTest": "outstanding",
+        "teacherToolsIndexListed": true
       }
     },
     {
@@ -931,7 +957,8 @@
         "teacherGuide": true,
         "visibleVersion": true,
         "fullscreenControlDetected": true,
-        "browserTest": "outstanding"
+        "browserTest": "outstanding",
+        "teacherToolsIndexListed": true
       }
     },
     {
@@ -960,7 +987,8 @@
         "teacherGuide": true,
         "visibleVersion": true,
         "fullscreenControlDetected": true,
-        "browserTest": "outstanding"
+        "browserTest": "outstanding",
+        "teacherToolsIndexListed": true
       }
     },
     {
@@ -973,7 +1001,19 @@
       "custom": [],
       "note": "",
       "sha": "9da735090ea9c6c392f242d375a2b863292f3748",
-      "priority": "verify existing controls"
+      "priority": "functional browser review",
+      "rollout": {
+        "date": "2026-12-10",
+        "state": "retained existing disclosures",
+        "reason": "Teacher image import and challenge management already collapsible.",
+        "inlineSyntax": "pass",
+        "navigation": true,
+        "favicon": true,
+        "teacherGuide": true,
+        "visibleVersion": true,
+        "browserTest": "outstanding",
+        "teacherToolsIndexListed": true
+      }
     },
     {
       "path": "TeacherSims/SoundboardCollection/index.html",
@@ -986,7 +1026,19 @@
       "custom": [],
       "note": "",
       "sha": "12a7ccab32cfe1f8c94fa6669f2e3cac222ca294",
-      "priority": "verify existing controls"
+      "priority": "functional browser review",
+      "rollout": {
+        "date": "2026-12-10",
+        "state": "retained existing disclosures",
+        "reason": "Pack builder and teacher guide already collapsible.",
+        "inlineSyntax": "pass",
+        "navigation": true,
+        "favicon": true,
+        "teacherGuide": true,
+        "visibleVersion": true,
+        "browserTest": "outstanding",
+        "teacherToolsIndexListed": false
+      }
     },
     {
       "path": "TeacherSims/FarmyardSoundboard/index.html",
@@ -998,7 +1050,19 @@
       "custom": [],
       "note": "",
       "sha": "bc6fb482aee33f0d3df04511b78523aa852bedf7",
-      "priority": "priority retrofit review"
+      "priority": "functional browser review",
+      "rollout": {
+        "date": "2026-12-10",
+        "state": "retained existing disclosures",
+        "reason": "Guide and recording customisation are grouped in a disclosure; main playback, speed, volume and Stop remain accessible.",
+        "inlineSyntax": "pass",
+        "navigation": true,
+        "favicon": true,
+        "teacherGuide": true,
+        "visibleVersion": true,
+        "browserTest": "outstanding",
+        "teacherToolsIndexListed": false
+      }
     },
     {
       "path": "TeacherSims/Soundboard/index.html",
@@ -1013,7 +1077,19 @@
       ],
       "note": "",
       "sha": "c298f0bbad056e2cf7846821c5ba67d1a3908bd0",
-      "priority": "verify existing controls"
+      "priority": "functional browser review",
+      "rollout": {
+        "date": "2026-12-10",
+        "state": "retained existing disclosures",
+        "reason": "Existing sound-section global open/collapse controls retained.",
+        "inlineSyntax": "pass",
+        "navigation": true,
+        "favicon": true,
+        "teacherGuide": true,
+        "visibleVersion": true,
+        "browserTest": "outstanding",
+        "teacherToolsIndexListed": true
+      }
     },
     {
       "path": "TeacherSims/ClassNoise3K/index.html",
@@ -1029,7 +1105,19 @@
       "custom": [],
       "note": "",
       "sha": "de9687bf795fac928893aca3d17bfc5f166bb2e9",
-      "priority": "reference implementation"
+      "priority": "functional browser review",
+      "rollout": {
+        "date": "2026-12-10",
+        "state": "retained existing disclosures",
+        "reason": "Reference implementation from previous pass.",
+        "inlineSyntax": "pass",
+        "navigation": true,
+        "favicon": true,
+        "teacherGuide": true,
+        "visibleVersion": true,
+        "browserTest": "outstanding",
+        "teacherToolsIndexListed": true
+      }
     },
     {
       "path": "TeacherSims/TruthOrLie/index.html",
@@ -1042,7 +1130,19 @@
       "custom": [],
       "note": "Additional script(s): app.js?v=1.2.1",
       "sha": "050b628644290e958363f5bdf30eab48d5230233",
-      "priority": "verify existing controls"
+      "priority": "functional browser review",
+      "rollout": {
+        "date": "2026-12-10",
+        "state": "retained existing disclosures",
+        "reason": "Question banks and JSON example collapsible; setup is separate from play. Secret mode retained.",
+        "inlineSyntax": "external runtime not tested",
+        "navigation": true,
+        "favicon": true,
+        "teacherGuide": true,
+        "visibleVersion": true,
+        "browserTest": "outstanding",
+        "teacherToolsIndexListed": true
+      }
     },
     {
       "path": "TeacherSims/SpotTheMistake/index.html",
@@ -1055,7 +1155,19 @@
       "custom": [],
       "note": "Additional scripts: app.js",
       "sha": "6c4e9731b2e91f591126f850783cbdf7e7ad3d7c",
-      "priority": "verify existing controls"
+      "priority": "functional browser review",
+      "rollout": {
+        "date": "2026-12-10",
+        "state": "retained existing disclosures",
+        "reason": "Question banks and JSON example collapsible; separate setup/play.",
+        "inlineSyntax": "external runtime not tested",
+        "navigation": true,
+        "favicon": true,
+        "teacherGuide": true,
+        "visibleVersion": true,
+        "browserTest": "outstanding",
+        "teacherToolsIndexListed": true
+      }
     },
     {
       "path": "BrainBreak/Drift/index.html",
@@ -2649,7 +2761,8 @@
         "teacherGuide": true,
         "visibleVersion": true,
         "fullscreenControlDetected": false,
-        "browserTest": "outstanding"
+        "browserTest": "outstanding",
+        "teacherToolsIndexListed": true
       }
     },
     {
@@ -2750,7 +2863,14 @@
     "date": "2026-12-10",
     "scope": 25,
     "changed": 17,
-    "phase": "source changes and validation; browser QA outstanding",
-    "notes": "Retained custom/native equivalents where suitable. No blanket transformation. Marking Machine remains parody, not assessment. Interface revision for Everybody Thinks shell only."
+    "phase": "25 source-reviewed, 17 updated, 8 existing disclosure designs retained; functional browser QA outstanding",
+    "notes": "Retained custom/native equivalents where suitable. No blanket transformation. Marking Machine remains parody, not assessment. Interface revision for Everybody Thinks shell only.",
+    "reviewed": 25,
+    "retained": 8,
+    "indexMissing": [
+      "TeacherSims/SoundboardCollection/index.html",
+      "TeacherSims/FarmyardSoundboard/index.html"
+    ],
+    "sharedHelperMockTest": "pass: expand/collapse, protected and hidden sections"
   }
 }
