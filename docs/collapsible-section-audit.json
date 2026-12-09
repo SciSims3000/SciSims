@@ -1037,7 +1037,7 @@
         "teacherGuide": true,
         "visibleVersion": true,
         "browserTest": "outstanding",
-        "teacherToolsIndexListed": false
+        "teacherToolsIndexListed": true
       }
     },
     {
@@ -1061,7 +1061,7 @@
         "teacherGuide": true,
         "visibleVersion": true,
         "browserTest": "outstanding",
-        "teacherToolsIndexListed": false
+        "teacherToolsIndexListed": true
       }
     },
     {
@@ -2867,10 +2867,11 @@
     "notes": "Retained custom/native equivalents where suitable. No blanket transformation. Marking Machine remains parody, not assessment. Interface revision for Everybody Thinks shell only.",
     "reviewed": 25,
     "retained": 8,
-    "indexMissing": [
-      "TeacherSims/SoundboardCollection/index.html",
-      "TeacherSims/FarmyardSoundboard/index.html"
-    ],
-    "sharedHelperMockTest": "pass: expand/collapse, protected and hidden sections"
+    "indexMissing": [],
+    "sharedHelperMockTest": "pass: expand/collapse, protected and hidden sections",
+    "indexRepairs": [
+      "SoundboardCollection",
+      "FarmyardSoundboard"
+    ]
   }
 }
