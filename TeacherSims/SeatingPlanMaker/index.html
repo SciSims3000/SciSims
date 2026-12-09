@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- TeacherSims | SeatingPlan | Version 1.7.3 -->
+<!-- TeacherSims | SeatingPlan | Version 1.7.4 -->
 <html lang="en-AU">
 <head>
 <script src="../../shared/scisims-class-list.js"></script>
@@ -323,7 +323,7 @@
   <link rel="stylesheet" href="../../shared/scisims-nav.css">
   <script defer src="../../shared/scisims-nav.js"></script>
 <script defer src="../../shared/scisims-legacy-class.js"></script>
-</head>
+<link rel="stylesheet" href="../../shared/scisims-sections.css"><script defer src="../../shared/scisims-sections.js"></script></head>
 <body>
   <div id="scisimsSiteNav" class="scisims-simulation-nav"></div>
   <main class="app-shell">
@@ -331,12 +331,12 @@
     <header class="hero"><a data-teacher-guide="1.0.0" href="../../TeacherSims/guides/teachersims-seatingplanmaker.html" target="_blank" rel="noopener" style="display:inline-block;flex-shrink:0;margin:8px;padding:9px 14px;border:1px solid #076d70;border-radius:8px;background:#fff;color:#075c60;font:600 15px/1.4 system-ui,sans-serif;text-decoration:underline" aria-label="Teacher guide for Seating Plan Maker (opens in a new tab)">Teacher guide</a>
       <div class="hero-heading"><h1>Seating Plan Maker</h1><button class="icon-button" id="themeButton" type="button" aria-label="Switch to dark mode">🌙 <span>Dark mode</span></button></div>
       <div class="version-wrap">
-        <button id="versionButton" class="version-button" type="button" aria-expanded="false" aria-controls="versionNotes">Version 1.7.3</button>
+        <button id="versionButton" class="version-button" type="button" aria-expanded="false" aria-controls="versionNotes">Version 1.7.4</button>
         <span class="version-tooltip" role="tooltip">Click for the latest changes</span>
       </div>
       <div id="versionNotes" class="version-notes" hidden>
         <strong>Latest changes</strong>
-        Added a compact display that hides empty seats and unused desks, plus optional EDI questioning that selects only the middle-scoring half of present students.
+        Added expand/collapse all to planning sections, with seating actions protected. Retained compact student display, attendance and EDI selection.
       </div>
       <p>Plan, save and project flexible classroom seating arrangements. Classes, plans, room tabs and planning information remain on this device unless you export a JSON backup.</p>
     </header>
@@ -347,10 +347,10 @@
     </div>
 
     <section class="workspace">
-      <aside class="panel controls" aria-labelledby="setupHeading">
+      <aside class="panel controls" aria-labelledby="setupHeading" data-scisims-section-group>
         <div class="panel-heading"><div><h2 id="setupHeading">Class and plan setup</h2><p class="subtle">Saved locally. Nothing is uploaded.</p></div></div>
 
-        <label class="field-label" for="savedClassSelect"><span>Saved class</span></label>
+        <div class="scisims-section-tools" role="group" aria-label="Settings sections"><button type="button" data-scisims-section-action="collapse">Collapse all</button><button type="button" data-scisims-section-action="expand">Expand all</button></div><label class="field-label" for="savedClassSelect"><span>Saved class</span></label>
         <select id="savedClassSelect"><option value="">New class list</option></select>
         <div class="form-grid three" style="margin-top:10px">
           <label><span class="field-label">Year</span><select id="yearSelect"><option>Year 7</option><option>Year 8</option><option>Year 9</option><option>Year 10</option><option>Year 11</option><option>Year 12</option><option>Other</option></select></label>
@@ -364,14 +364,14 @@
         <div class="mini-actions" style="margin-top:10px"><button class="button primary" id="saveClassButton" type="button">Save class</button><button class="button secondary" id="newClassButton" type="button">New class</button><button class="button danger" id="deleteClassButton" type="button" disabled>Delete</button></div>
         <div id="classStatus" aria-live="polite"></div>
 
-        <details class="control-section" open>
+        <details class="control-section" open data-scisims-section="attendance">
           <summary>Attendance</summary>
           <p class="hint" style="margin-top:10px"><strong>This is not an official record.</strong> Its purpose is for randomly selecting students.</p>
           <div class="field-label" style="margin-top:10px"><span>Present students</span><button class="button small secondary" id="allPresentButton" type="button">Mark all present</button></div>
           <div id="attendanceList" class="attendance-list"></div>
         </details>
 
-        <details class="control-section" open>
+        <details class="control-section" open data-scisims-section="lesson">
           <summary>Lesson task</summary>
           <p class="hint" style="margin-top:10px">Prepare the instructions that students will see between the timer and random picker. Use one task or instruction per line.</p>
           <label style="display:block;margin-top:9px"><span class="field-label">Task heading</span><input id="lessonTaskTitleInput" type="text" maxlength="80" placeholder="Lesson task"></label>
@@ -395,7 +395,7 @@
           <div id="planStatus" aria-live="polite"></div>
         </div>
 
-        <details class="control-section" open>
+        <details class="control-section" open data-scisims-section="room">
           <summary>Room and colour</summary>
           <div class="layout-mode-grid" style="margin-top:10px">
             <label class="layout-option"><input type="radio" name="layoutMode" value="quick" checked><span><strong>Quick layout</strong><small>Ready-made rows, pairs, pods, U-shape, exam or lab.</small></span></label>
@@ -415,7 +415,7 @@
           <div class="colour-row" style="margin-top:9px"><label><span class="field-label">Picker highlight colour</span><span class="hint">Used when a student is selected randomly.</span></label><input id="highlightColourInput" class="colour-input" type="color" value="#f59e0b" aria-label="Picker highlight colour"></div>
         </details>
 
-        <details id="planningDetails" class="control-section">
+        <details id="planningDetails" class="control-section" data-scisims-section="planning">
           <summary>Planning mode and seating rules</summary>
           <label class="switch-row" style="margin-top:10px"><input id="planningModeInput" type="checkbox"><span>Enable planning mode</span></label>
           <p class="hint">Planning notes and rules are teacher-only and hidden from the full-screen student display. Notes are stored locally but are not encrypted.</p>
@@ -428,7 +428,7 @@
           <button class="button small secondary" id="clearHistoryButton" type="button" style="margin-top:8px">Clear seating history</button>
         </details>
 
-        <details id="zonesDetails" class="control-section">
+        <details id="zonesDetails" class="control-section" data-scisims-section="zones">
           <summary>Learning zones and roles</summary>
           <p class="hint">Custom-room tables can be assigned to coloured learning zones. Roles are distributed among students seated in each zone.</p>
           <div class="form-grid" style="margin-top:10px"><label><span class="field-label">Zone name</span><input id="zoneNameInput" type="text" placeholder="Investigation station" maxlength="36"></label><label><span class="field-label">Zone colour</span><input id="zoneColourInput" class="colour-input" type="color" value="#7c3aed"></label></div>
@@ -438,18 +438,18 @@
           <div id="roleChipList" class="role-chip-list" style="margin-top:8px"></div>
         </details>
 
-        <details id="objectsDetails" class="control-section">
+        <details id="objectsDetails" class="control-section" data-scisims-section="objects">
           <summary>Room objects</summary>
           <div class="form-grid" style="margin-top:10px"><label><span class="field-label">Object</span><select id="objectTypeSelect"><option value="board">Whiteboard</option><option value="teacher">Teacher desk</option><option value="door">Door</option><option value="window">Window</option><option value="sink">Sink</option><option value="equipment">Equipment station</option><option value="storage">Storage</option><option value="screen">Projector screen</option></select></label><label><span class="field-label">Colour</span><input id="objectColourInput" class="colour-input" type="color" value="#64748b"></label></div>
           <button class="button small primary" id="addObjectButton" type="button" style="margin-top:8px">＋ Add room object</button>
           <div id="objectList" class="object-list"></div>
         </details>
 
-        <details class="control-section" open>
+        <details class="control-section" open data-scisims-section="seating" data-scisims-section-protected>
           <summary>Seating actions</summary>
           <label class="switch-row" style="margin-top:10px"><input id="compactSeatsInput" type="checkbox" checked><span>Hide empty seats and resize desks</span></label>
           <p class="hint">Empty seats and unused desks are hidden in the display. Enable Planning mode to see all seats for editing. Room capacity and locked seats are preserved.</p>
-          <details style="margin-top:12px">
+          <details style="margin-top:12px" data-scisims-section="qci">
             <summary>Organise by pre-test / QCI (optional)</summary>
             <p class="hint">Rank present students using results for the current topic. A seats alternate higher- and lower-scoring students; B seats take the middle-scoring students. About one quarter are higher, one quarter lower and one half middle. A/B labels belong to seats, not permanent student groups.</p>
             <label class="switch-row"><input id="qciLabelsInput" type="checkbox"><span>Show A/B seat labels</span></label>
@@ -1241,9 +1241,9 @@
 
   function safeFilePart(value){return String(value||'Seating-Workspace').trim().replace(/[^a-z0-9_-]+/gi,'-').replace(/^-+|-+$/g,'').slice(0,70)||'Seating-Workspace'}
   function downloadJson(payload,fileName){const blob=new Blob([JSON.stringify(payload,null,2)],{type:'application/json'});const link=document.createElement('a');link.href=URL.createObjectURL(blob);link.download=fileName;document.body.appendChild(link);link.click();link.remove();URL.revokeObjectURL(link.href)}
-  function exportSharedWorkspace(){syncStudentsFromInput();if(!sharedStudents().length){setStatus(refs.planStatus,'Add or load a class before sharing a workspace.','error');return}const planName=refs.planNameInput.value.trim()||'Shared seating workspace';const payload={schema:'teachersims-seating-shared-workspace-1',version:'1.7.3',exportedAt:new Date().toISOString(),class:{year:refs.yearSelect.value,course:currentCourse(),classCode:refs.classCodeInput.value.trim()},planName,activeTabId,workspace:workspaceForStorage()};downloadJson(payload,`${safeFilePart(planName)}-${new Date().toISOString().slice(0,10)}.json`);setStatus(refs.planStatus,'Downloaded the current class workspace as shareable JSON. Another staff member can open it with “Open shared workspace”.')}
+  function exportSharedWorkspace(){syncStudentsFromInput();if(!sharedStudents().length){setStatus(refs.planStatus,'Add or load a class before sharing a workspace.','error');return}const planName=refs.planNameInput.value.trim()||'Shared seating workspace';const payload={schema:'teachersims-seating-shared-workspace-1',version:'1.7.4',exportedAt:new Date().toISOString(),class:{year:refs.yearSelect.value,course:currentCourse(),classCode:refs.classCodeInput.value.trim()},planName,activeTabId,workspace:workspaceForStorage()};downloadJson(payload,`${safeFilePart(planName)}-${new Date().toISOString().slice(0,10)}.json`);setStatus(refs.planStatus,'Downloaded the current class workspace as shareable JSON. Another staff member can open it with “Open shared workspace”.')}
   async function importSharedWorkspace(file){if(!file)return;try{const payload=JSON.parse(await file.text());if(!payload?.workspace||!Array.isArray(payload.workspace.tabs))throw new Error('Invalid shared workspace');if(!window.confirm('Open this shared workspace? It will replace the current unsaved workspace, but it will not overwrite saved classes or plans until you choose Save.'))return;cancelPickerAnimation();stopTimer();workspace=hydrateWorkspace(payload.workspace);activeTabId=workspace.tabs.some(tab=>tab.id===payload.activeTabId)?payload.activeTabId:workspace.activeTabId;workspace.activeTabId=activeTabId;activeClassId='';activePlanId='';const classInfo=payload.class||{};refs.yearSelect.value=classInfo.year||'Year 7';const course=classInfo.course||'Science';const standard=[...refs.courseSelect.options].some(option=>option.value===course&&course!=='Other');refs.courseSelect.value=standard?course:'Other';refs.customCourseInput.value=standard?'':course;refs.customCourseWrap.hidden=refs.courseSelect.value!=='Other';refs.classCodeInput.value=classInfo.classCode||'';refs.namesInput.value=sharedStudents().map(student=>student.name).join('\n');refs.planNameInput.value=payload.planName||'Imported shared workspace';lastSavedSignature='';draftRecovered=false;undoStack=[];redoStack=[];syncControlsFromTab();renderClassOptions();renderPlanOptions();renderAll();saveDraft();setStatus(refs.planStatus,'Shared workspace opened. Review it, then save the class and workspace locally if required.')}catch(error){setStatus(refs.planStatus,'That file is not a valid shared Seating Plan Maker workspace.','error')}finally{refs.importWorkspaceInput.value=''}}
-  function exportBackup(){const payload={schema:'teachersims-seating-backup-3',version:'1.7.3',exportedAt:new Date().toISOString(),classes,plans,draft:{workspace:workspaceForStorage(),activeClassId,activePlanId,activeTabId,year:refs.yearSelect.value,course:currentCourse(),classCode:refs.classCodeInput.value.trim(),planName:refs.planNameInput.value.trim()}};downloadJson(payload,`TeacherSims-SeatingPlan-Backup-${new Date().toISOString().slice(0,10)}.json`);setStatus(refs.planStatus,'Downloaded a JSON backup of all saved classes and seating-plan workspaces.')}
+  function exportBackup(){const payload={schema:'teachersims-seating-backup-3',version:'1.7.4',exportedAt:new Date().toISOString(),classes,plans,draft:{workspace:workspaceForStorage(),activeClassId,activePlanId,activeTabId,year:refs.yearSelect.value,course:currentCourse(),classCode:refs.classCodeInput.value.trim(),planName:refs.planNameInput.value.trim()}};downloadJson(payload,`TeacherSims-SeatingPlan-Backup-${new Date().toISOString().slice(0,10)}.json`);setStatus(refs.planStatus,'Downloaded a JSON backup of all saved classes and seating-plan workspaces.')}
   async function importBackup(file){if(!file)return;try{const payload=JSON.parse(await file.text());if(!payload||!Array.isArray(payload.classes)||!Array.isArray(payload.plans))throw new Error('Invalid backup');if(!window.confirm('Import and merge this backup with the items already stored on this device?'))return;const classMap=new Map(classes.map(i=>[i.id,i]));payload.classes.forEach(i=>{if(i?.id&&Array.isArray(i.names))classMap.set(i.id,i)});classes=[...classMap.values()];const planMap=new Map(plans.map(i=>[i.id,i]));payload.plans.forEach(i=>{if(i?.id&&Array.isArray(i.tabs))planMap.set(i.id,i)});plans=[...planMap.values()];saveValue(STORAGE.classes,classes);saveValue(STORAGE.plans,plans);renderClassOptions();renderPlanOptions();setStatus(refs.planStatus,'Backup imported and merged successfully.')}catch(error){setStatus(refs.planStatus,'That file is not a valid Seating Plan Maker backup.','error')}finally{refs.importInput.value=''}}
   function saveDraft(){saveValue(STORAGE.draft,{workspace:workspaceForStorage(),activeClassId,activePlanId,activeTabId,year:refs.yearSelect.value,course:currentCourse(),classCode:refs.classCodeInput.value.trim(),planName:refs.planNameInput.value.trim(),savedAt:Date.now()});renderSaveState()}
   function loadDraft(){const draft=loadObject(STORAGE.draft);if(!draft?.workspace)return false;workspace=hydrateWorkspace(draft.workspace);activeClassId=draft.activeClassId||'';activePlanId=draft.activePlanId||'';activeTabId=workspace.tabs.some(t=>t.id===draft.activeTabId)?draft.activeTabId:workspace.activeTabId;refs.yearSelect.value=draft.year||'Year 7';const standard=[...refs.courseSelect.options].some(o=>o.value===draft.course&&draft.course!=='Other');refs.courseSelect.value=standard?draft.course:'Other';refs.customCourseInput.value=standard?'':draft.course||'';refs.customCourseWrap.hidden=refs.courseSelect.value!=='Other';refs.classCodeInput.value=draft.classCode||'';refs.planNameInput.value=draft.planName||'';refs.namesInput.value=sharedStudents().map(s=>s.name).join('\n');draftRecovered=true;lastSavedSignature='';return true}
