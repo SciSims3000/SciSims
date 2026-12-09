@@ -30,12 +30,28 @@
         "Names &amp; draws",
         "Animated scenes",
         "Images &amp; colours",
-        "Save &amp; help"
+        "Backup &amp; teacher guide"
       ],
       "custom": [],
       "note": "",
-      "sha": "b6b117dd0b5e7c7cca88ef9b4712dfc094494379",
-      "priority": "verify existing controls"
+      "sha": "4f564923c087c8c4984de953bee5a505242da21a",
+      "priority": "functional browser review",
+      "rollout": {
+        "date": "2026-12-10",
+        "version": "1.4.4",
+        "state": "source retrofit committed",
+        "dynamicSections": false,
+        "inlineScripts": 1,
+        "inlineSyntax": "pass",
+        "staticDetailsBalanced": true,
+        "duplicateIds": [],
+        "navigation": true,
+        "favicon": true,
+        "teacherGuide": true,
+        "visibleVersion": true,
+        "fullscreenControlDetected": true,
+        "browserTest": "outstanding"
+      }
     },
     {
       "path": "Games/SciJigsaw/index.html",
@@ -129,53 +145,149 @@
     },
     {
       "path": "TeacherSims/FoodWebBuilder/index.html",
-      "status": "no static evidence",
-      "details": 0,
-      "summaries": [],
+      "status": "native evidence",
+      "details": 2,
+      "summaries": [
+        "Field guide",
+        "Beyond the diagram"
+      ],
       "custom": [],
       "note": "",
-      "sha": "2ad7400f5aa15b8fb4c2234546860aba8bbf54e3",
-      "priority": "priority retrofit review"
+      "sha": "f01862f7370b245d2c10082640de267de297c34e",
+      "priority": "functional browser review",
+      "rollout": {
+        "date": "2026-12-10",
+        "version": "1.2",
+        "state": "source retrofit committed",
+        "dynamicSections": true,
+        "inlineScripts": 1,
+        "inlineSyntax": "pass",
+        "staticDetailsBalanced": true,
+        "duplicateIds": [],
+        "navigation": true,
+        "favicon": true,
+        "teacherGuide": true,
+        "visibleVersion": true,
+        "fullscreenControlDetected": true,
+        "browserTest": "outstanding"
+      }
     },
     {
       "path": "TeacherSims/ParticleDetective/index.html",
-      "status": "no static evidence",
-      "details": 0,
-      "summaries": [],
+      "status": "native evidence",
+      "details": 2,
+      "summaries": [
+        "Detective’s toolkit",
+        "About the model"
+      ],
       "custom": [],
       "note": "",
-      "sha": "f181f859bfc26accf04d8f227ad1213b293a0360",
-      "priority": "priority retrofit review"
+      "sha": "4815db75ab02efa6f34f03ee964827c635b57e74",
+      "priority": "functional browser review",
+      "rollout": {
+        "date": "2026-12-10",
+        "version": "1.2",
+        "state": "source retrofit committed",
+        "dynamicSections": true,
+        "inlineScripts": 1,
+        "inlineSyntax": "pass",
+        "staticDetailsBalanced": true,
+        "duplicateIds": [],
+        "navigation": true,
+        "favicon": true,
+        "teacherGuide": true,
+        "visibleVersion": true,
+        "fullscreenControlDetected": true,
+        "browserTest": "outstanding"
+      }
     },
     {
       "path": "TeacherSims/ScienceCodebreaker/index.html",
-      "status": "no static evidence",
-      "details": 0,
-      "summaries": [],
+      "status": "native evidence",
+      "details": 4,
+      "summaries": [
+        "Classroom challenge",
+        "How to play",
+        "Investigation log",
+        "Teacher notes"
+      ],
       "custom": [],
       "note": "",
-      "sha": "4a95e7236352f954d4fd2b672dfe328b748e541d",
-      "priority": "priority retrofit review"
+      "sha": "5205b665f4c2c05974fff0bdef1521187a3219e2",
+      "priority": "functional browser review",
+      "rollout": {
+        "date": "2026-12-10",
+        "version": "1.4",
+        "state": "source retrofit committed",
+        "dynamicSections": false,
+        "inlineScripts": 1,
+        "inlineSyntax": "pass",
+        "staticDetailsBalanced": true,
+        "duplicateIds": [],
+        "navigation": true,
+        "favicon": true,
+        "teacherGuide": true,
+        "visibleVersion": true,
+        "fullscreenControlDetected": true,
+        "browserTest": "outstanding"
+      }
     },
     {
       "path": "TeacherSims/ScienceFlow/index.html",
-      "status": "no static evidence",
-      "details": 0,
-      "summaries": [],
+      "status": "native evidence",
+      "details": 2,
+      "summaries": [
+        "Science connections",
+        "How to play"
+      ],
       "custom": [],
       "note": "",
-      "sha": "0f9550f17332edbd4de2845cc33072eeb0ae03d1",
-      "priority": "priority retrofit review"
+      "sha": "82add07bda3b52683c4cf3b9878afbd0fa7d3fac",
+      "priority": "functional browser review",
+      "rollout": {
+        "date": "2026-12-10",
+        "version": "1.2",
+        "state": "source retrofit committed",
+        "dynamicSections": false,
+        "inlineScripts": 1,
+        "inlineSyntax": "pass",
+        "staticDetailsBalanced": true,
+        "duplicateIds": [],
+        "navigation": true,
+        "favicon": true,
+        "teacherGuide": true,
+        "visibleVersion": true,
+        "fullscreenControlDetected": true,
+        "browserTest": "outstanding"
+      }
     },
     {
       "path": "TeacherSims/CircuitBuilder/index.html",
-      "status": "no static evidence",
-      "details": 0,
-      "summaries": [],
+      "status": "native evidence",
+      "details": 1,
+      "summaries": [
+        "Think like a scientist"
+      ],
       "custom": [],
       "note": "",
-      "sha": "7cf1ac0e5af6768a4f8f20acf66953d8a11a0504",
-      "priority": "priority retrofit review"
+      "sha": "7c8c008534901988ba3e7b32001ecaa5422f840b",
+      "priority": "functional browser review",
+      "rollout": {
+        "date": "2026-12-10",
+        "version": "1.2",
+        "state": "source retrofit committed",
+        "dynamicSections": false,
+        "inlineScripts": 1,
+        "inlineSyntax": "pass",
+        "staticDetailsBalanced": true,
+        "duplicateIds": [],
+        "navigation": true,
+        "favicon": true,
+        "teacherGuide": true,
+        "visibleVersion": true,
+        "fullscreenControlDetected": true,
+        "browserTest": "outstanding"
+      }
     },
     {
       "path": "TeacherSims/LabEscape/index.html",
@@ -191,13 +303,32 @@
     },
     {
       "path": "TeacherSims/ScienceSequence/index.html",
-      "status": "no static evidence",
-      "details": 0,
-      "summaries": [],
+      "status": "native evidence",
+      "details": 2,
+      "summaries": [
+        "How to earn your stars",
+        "Order with a reason"
+      ],
       "custom": [],
       "note": "",
-      "sha": "5d350e8e2b0435abf3e36ad172d13d67384ae66f",
-      "priority": "priority retrofit review"
+      "sha": "1cbf155cce188c24d0f710b0738a43a90fb3faa2",
+      "priority": "functional browser review",
+      "rollout": {
+        "date": "2026-12-10",
+        "version": "1.1",
+        "state": "source retrofit committed",
+        "dynamicSections": false,
+        "inlineScripts": 1,
+        "inlineSyntax": "pass",
+        "staticDetailsBalanced": true,
+        "duplicateIds": [],
+        "navigation": true,
+        "favicon": true,
+        "teacherGuide": true,
+        "visibleVersion": true,
+        "fullscreenControlDetected": true,
+        "browserTest": "outstanding"
+      }
     },
     {
       "path": "PhySims/VectorRover/index.html",
@@ -566,20 +697,38 @@
     },
     {
       "path": "TeacherSims/PresentationPlayer/index.html",
-      "status": "no static evidence",
-      "details": 0,
-      "summaries": [],
+      "status": "native evidence",
+      "details": 1,
+      "summaries": [
+        "Engagement toolbar settings"
+      ],
       "custom": [],
       "note": "",
-      "sha": "e7398b693f231680653f02f3a68c274ca3668fcc",
-      "priority": "priority retrofit review"
+      "sha": "aca593d143c3a3300be589aa5a2fdceea7a69f55",
+      "priority": "functional browser review",
+      "rollout": {
+        "date": "2026-12-10",
+        "version": "1.9",
+        "state": "source retrofit committed",
+        "dynamicSections": false,
+        "inlineScripts": 1,
+        "inlineSyntax": "pass",
+        "staticDetailsBalanced": true,
+        "duplicateIds": [],
+        "navigation": true,
+        "favicon": true,
+        "teacherGuide": true,
+        "visibleVersion": true,
+        "fullscreenControlDetected": true,
+        "browserTest": "outstanding"
+      }
     },
     {
       "path": "TeacherSims/Class/index.html",
       "status": "native evidence",
       "details": 6,
       "summaries": [
-        "Version 1.2.3 · Latest three updates",
+        "Version 1.2.4 · Latest three updates",
         "Students and shared attendance",
         "Shared relationship rules · teacher only",
         "Portable JSON and privacy",
@@ -588,18 +737,54 @@
       ],
       "custom": [],
       "note": "Additional script(s): core.js, spreadsheet.js?v=1.0.4, app.js?v=1.2.3",
-      "sha": "61443f7cb4d8af03c8bc264f573931780ce39d98",
-      "priority": "verify existing controls"
+      "sha": "85cf8da84fd3b07bd0485ea0ac2ffd3346d678b5",
+      "priority": "functional browser review",
+      "rollout": {
+        "date": "2026-12-10",
+        "version": "1.2.4",
+        "state": "source retrofit committed",
+        "dynamicSections": false,
+        "inlineScripts": 0,
+        "inlineSyntax": "no inline scripts; external runtime not tested",
+        "staticDetailsBalanced": true,
+        "duplicateIds": [],
+        "navigation": true,
+        "favicon": true,
+        "teacherGuide": true,
+        "visibleVersion": true,
+        "fullscreenControlDetected": true,
+        "browserTest": "outstanding"
+      }
     },
     {
       "path": "TeacherSims/GroupMaker/index.html",
-      "status": "external/complex UI",
-      "details": 0,
-      "summaries": [],
+      "status": "native evidence",
+      "details": 3,
+      "summaries": [
+        "Saved class lists",
+        "Make groups by",
+        "Optional tools"
+      ],
       "custom": [],
       "note": "Additional script(s): ../../shared/scisims-class-list.js, ../../shared/scisims-legacy-class.js",
-      "sha": "b4a011e5c980ed685e07667eab6e0588b3246393",
-      "priority": "inspect underlying UI"
+      "sha": "1202ece1653e3293f1e71ab42aa86801405cda53",
+      "priority": "functional browser review",
+      "rollout": {
+        "date": "2026-12-10",
+        "version": "1.5",
+        "state": "source retrofit committed",
+        "dynamicSections": false,
+        "inlineScripts": 1,
+        "inlineSyntax": "pass",
+        "staticDetailsBalanced": true,
+        "duplicateIds": [],
+        "navigation": true,
+        "favicon": true,
+        "teacherGuide": true,
+        "visibleVersion": true,
+        "fullscreenControlDetected": true,
+        "browserTest": "outstanding"
+      }
     },
     {
       "path": "TeacherSims/SeatingPlanMaker/index.html",
@@ -617,58 +802,166 @@
       ],
       "custom": [],
       "note": "Additional script(s): ../../shared/scisims-class-list.js, ../../shared/scisims-legacy-class.js",
-      "sha": "6a603af0d4efd147df0e980a2ebf44f699b5814c",
-      "priority": "verify existing controls"
+      "sha": "0e881d28873afbe06ef9b9bc7dbdfaedc34c0fdb",
+      "priority": "functional browser review",
+      "rollout": {
+        "date": "2026-12-10",
+        "version": "1.7.4",
+        "state": "source retrofit committed",
+        "dynamicSections": false,
+        "inlineScripts": 1,
+        "inlineSyntax": "pass",
+        "staticDetailsBalanced": true,
+        "duplicateIds": [],
+        "navigation": true,
+        "favicon": true,
+        "teacherGuide": true,
+        "visibleVersion": true,
+        "fullscreenControlDetected": true,
+        "browserTest": "outstanding"
+      }
     },
     {
       "path": "TeacherSims/EverybodyThinks/index.html",
-      "status": "external/complex UI",
+      "status": "custom evidence",
       "details": 0,
       "summaries": [],
       "custom": [],
       "note": "Additional scripts: ../../shared/scisims-class-list.js, ./assets/index-DmKI_J8M.js?v=classlist1, ./question-pool-addon.js?v=6, ../../shared/scisims-legacy-class.js",
-      "sha": "c74f5beee7a9af0a5874545b5015e828892a4830",
-      "priority": "inspect underlying UI"
+      "sha": "c659eba4dda830a2e304441b61cb6ac513f311c7",
+      "priority": "functional browser review",
+      "rollout": {
+        "date": "2026-12-10",
+        "version": "1.0.1",
+        "state": "source retrofit committed",
+        "dynamicSections": false,
+        "inlineScripts": 0,
+        "inlineSyntax": "no inline scripts; external runtime not tested",
+        "staticDetailsBalanced": true,
+        "duplicateIds": [],
+        "navigation": true,
+        "favicon": true,
+        "teacherGuide": true,
+        "visibleVersion": true,
+        "fullscreenControlDetected": false,
+        "browserTest": "outstanding"
+      }
     },
     {
       "path": "TeacherSims/Cookie/index.html",
-      "status": "external/complex UI",
-      "details": 0,
-      "summaries": [],
+      "status": "native evidence",
+      "details": 2,
+      "summaries": [
+        "Fortune type",
+        "Recent fortunes"
+      ],
       "custom": [],
       "note": "Additional scripts: ../shared/otu-bank-app.js",
-      "sha": "686fbf074f9b8091eb0db19b5de0a9286dd1b5f4",
-      "priority": "inspect underlying UI"
+      "sha": "b14116946643a2895522ad0af2450c31e2cfd01a",
+      "priority": "functional browser review",
+      "rollout": {
+        "date": "2026-12-10",
+        "version": "1.2.0",
+        "state": "source retrofit committed",
+        "dynamicSections": false,
+        "inlineScripts": 0,
+        "inlineSyntax": "no inline scripts; external runtime not tested",
+        "staticDetailsBalanced": true,
+        "duplicateIds": [],
+        "navigation": true,
+        "favicon": true,
+        "teacherGuide": true,
+        "visibleVersion": true,
+        "fullscreenControlDetected": true,
+        "browserTest": "outstanding"
+      }
     },
     {
       "path": "TeacherSims/Countdown/index.html",
-      "status": "no static evidence",
-      "details": 0,
-      "summaries": [],
+      "status": "native evidence",
+      "details": 3,
+      "summaries": [
+        "Timer duration",
+        "Appearance and final message",
+        "Keyboard shortcuts"
+      ],
       "custom": [],
       "note": "",
-      "sha": "1ac9403db09b32a7c843e654f5a6e7ee6f8eebac",
-      "priority": "priority retrofit review"
+      "sha": "81d0de40544e07c1482ecb9866c507d8245450ff",
+      "priority": "functional browser review",
+      "rollout": {
+        "date": "2026-12-10",
+        "version": "1.2.0",
+        "state": "source retrofit committed",
+        "dynamicSections": false,
+        "inlineScripts": 1,
+        "inlineSyntax": "pass",
+        "staticDetailsBalanced": true,
+        "duplicateIds": [],
+        "navigation": true,
+        "favicon": true,
+        "teacherGuide": true,
+        "visibleVersion": true,
+        "fullscreenControlDetected": true,
+        "browserTest": "outstanding"
+      }
     },
     {
       "path": "TeacherSims/Magic8/index.html",
-      "status": "no static evidence",
-      "details": 0,
-      "summaries": [],
+      "status": "native evidence",
+      "details": 1,
+      "summaries": [
+        "Question and appearance"
+      ],
       "custom": [],
       "note": "",
-      "sha": "5bb3f568ec247a63bdb3252770605ad04d627e1c",
-      "priority": "priority retrofit review"
+      "sha": "8c6c30c1460f28eea40ecac6779739ad7913886d",
+      "priority": "functional browser review",
+      "rollout": {
+        "date": "2026-12-10",
+        "version": "1.2.0",
+        "state": "source retrofit committed",
+        "dynamicSections": false,
+        "inlineScripts": 1,
+        "inlineSyntax": "pass",
+        "staticDetailsBalanced": true,
+        "duplicateIds": [],
+        "navigation": true,
+        "favicon": true,
+        "teacherGuide": true,
+        "visibleVersion": true,
+        "fullscreenControlDetected": true,
+        "browserTest": "outstanding"
+      }
     },
     {
       "path": "TeacherSims/WouldYou/index.html",
-      "status": "external/complex UI",
-      "details": 0,
-      "summaries": [],
+      "status": "native evidence",
+      "details": 2,
+      "summaries": [
+        "Question category",
+        "Classroom discussion idea"
+      ],
       "custom": [],
       "note": "Additional scripts: ../shared/otu-bank-app.js?v=2.1.0",
-      "sha": "f9091d28a25c7b06dbe7b1907ca115d361c0ca95",
-      "priority": "inspect underlying UI"
+      "sha": "17ae684b8e84d918d1943ac8821f7c7cd0f8f24e",
+      "priority": "functional browser review",
+      "rollout": {
+        "date": "2026-12-10",
+        "version": "1.2.0",
+        "state": "source retrofit committed",
+        "dynamicSections": false,
+        "inlineScripts": 0,
+        "inlineSyntax": "no inline scripts; external runtime not tested",
+        "staticDetailsBalanced": true,
+        "duplicateIds": [],
+        "navigation": true,
+        "favicon": true,
+        "teacherGuide": true,
+        "visibleVersion": true,
+        "fullscreenControlDetected": true,
+        "browserTest": "outstanding"
+      }
     },
     {
       "path": "TeacherSims/SciSlide/index.html",
@@ -2332,13 +2625,32 @@
     },
     {
       "path": "TeacherSims/MarkingMachine3K/index.html",
-      "status": "no static evidence",
-      "details": 0,
-      "summaries": [],
+      "status": "native evidence",
+      "details": 2,
+      "summaries": [
+        "Assessment parameters",
+        "Marker preset and engine"
+      ],
       "custom": [],
       "note": "",
-      "sha": "e6aacc84e1336402ce41d8c7d3869fbc2ecfb052",
-      "priority": "priority retrofit review"
+      "sha": "944c87cfe9d50b594306ad20676676d9e70bf6fe",
+      "priority": "functional browser review",
+      "rollout": {
+        "date": "2026-12-10",
+        "version": "1.1.0",
+        "state": "source retrofit committed",
+        "dynamicSections": false,
+        "inlineScripts": 1,
+        "inlineSyntax": "pass",
+        "staticDetailsBalanced": true,
+        "duplicateIds": [],
+        "navigation": true,
+        "favicon": true,
+        "teacherGuide": true,
+        "visibleVersion": true,
+        "fullscreenControlDetected": false,
+        "browserTest": "outstanding"
+      }
     },
     {
       "path": "Games/SciWord/index.html",
@@ -2357,20 +2669,19 @@
     "BioSims/PredPrey/index.html"
   ],
   "counts": {
-    "native evidence": 44,
-    "external/complex UI": 36,
-    "no static evidence": 132,
-    "guide-only evidence": 4,
-    "custom evidence": 1
+    "native evidence": 57,
+    "external/complex UI": 32,
+    "no static evidence": 122,
+    "custom evidence": 2,
+    "guide-only evidence": 4
   },
   "byArea": {
     "MathsSims": {
       "native evidence": 1
     },
     "TeacherSims": {
-      "native evidence": 10,
-      "no static evidence": 10,
-      "external/complex UI": 4,
+      "native evidence": 23,
+      "custom evidence": 1,
       "guide-only evidence": 1
     },
     "Games": {
@@ -2434,5 +2745,12 @@
     "StudyBoard3K": {
       "external/complex UI": 1
     }
+  },
+  "teacherToolsRollout": {
+    "date": "2026-12-10",
+    "scope": 25,
+    "changed": 17,
+    "phase": "source changes and validation; browser QA outstanding",
+    "notes": "Retained custom/native equivalents where suitable. No blanket transformation. Marking Machine remains parody, not assessment. Interface revision for Everybody Thinks shell only."
   }
 }
