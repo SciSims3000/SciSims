@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- TeacherSims | GroupMaker | Version 1.4 -->
+<!-- TeacherSims | GroupMaker | Version 1.5 -->
 <html lang="en-AU">
 <head>
 <script src="../../shared/scisims-class-list.js"></script>
@@ -777,11 +777,11 @@
       .member { min-height: 9mm; }
       .lock-button { display: none !important; }
     }
-  </style>
+  details.scisims-section{--scisims-section-border:var(--border);padding:0;margin:10px 0}.scisims-section-body{padding:10px 12px}.scisims-section-tools{margin-top:10px} </style>
   <link rel="stylesheet" href="../../shared/scisims-nav.css">
   <script defer src="../../shared/scisims-nav.js"></script>
 <script defer src="../../shared/scisims-legacy-class.js"></script>
-</head>
+<link rel="stylesheet" href="../../shared/scisims-sections.css"><script defer src="../../shared/scisims-sections.js"></script></head>
 <body>
   <div id="scisimsSiteNav" class="scisims-simulation-nav"></div>
   <main class="app-shell">
@@ -791,12 +791,12 @@
 
     <header class="hero"><a data-teacher-guide="1.0.0" href="../../TeacherSims/guides/teachersims-groupmaker.html" target="_blank" rel="noopener" style="display:inline-block;flex-shrink:0;margin:8px;padding:9px 14px;border:1px solid #076d70;border-radius:8px;background:#fff;color:#075c60;font:600 15px/1.4 system-ui,sans-serif;text-decoration:underline" aria-label="Teacher guide for Random Group Maker (opens in a new tab)">Teacher guide</a>
       <h1>Random Group Maker</h1>
-      <p class="version-label">Version 1.4</p>
+      <p class="version-label">Version 1.5</p>
       <p>Create balanced classroom groups with optional attendance, locks, grouping rules, pairing history, student roles and a full-screen activity timer.</p>
     </header>
 
     <section class="workspace">
-      <aside class="panel controls" aria-labelledby="setupHeading">
+      <aside class="panel controls" aria-labelledby="setupHeading" data-scisims-section-group>
         <div class="panel-heading">
           <div>
             <h2 id="setupHeading">Class setup</h2>
@@ -804,8 +804,8 @@
           </div>
         </div>
 
-        <section class="control-section first" aria-labelledby="savedClassesHeading">
-          <h3 id="savedClassesHeading">Saved class lists</h3>
+        <div class="scisims-section-tools" role="group" aria-label="Settings sections"><button type="button" data-scisims-section-action="collapse">Collapse all</button><button type="button" data-scisims-section-action="expand">Expand all</button></div><details class="control-section first scisims-section" data-scisims-section="classes" open>
+          <summary id="savedClassesHeading">Saved class lists</summary><div class="scisims-section-body">
           <div class="metadata-grid" style="margin-top:10px">
             <label class="wide">
               <span class="label-small">Saved class</span>
@@ -838,7 +838,7 @@
             <button class="button secondary compact" id="newRosterButton" type="button">New class</button>
             <button class="button danger compact" id="deleteRosterButton" type="button" disabled>Delete saved class</button>
           </div>
-        </section>
+        </div></details>
 
         <section class="control-section" aria-labelledby="studentsHeading">
           <label class="field-label" for="namesInput">
@@ -855,8 +855,7 @@
           </div>
         </section>
 
-        <section class="control-section" aria-labelledby="groupingHeading">
-          <h3 id="groupingHeading">Make groups by</h3>
+        <details class="control-section scisims-section" data-scisims-section="grouping" open><summary id="groupingHeading">Make groups by</summary><div class="scisims-section-body">
           <div class="mode-grid">
             <label class="mode-card">
               <input type="radio" name="groupMode" value="count" checked>
@@ -878,10 +877,9 @@
               <div class="summary-chip" id="groupPreview">Add names</div>
             </div>
           </div>
-        </section>
+        </div></details>
 
-        <section class="control-section" aria-labelledby="optionalToolsHeading">
-          <h3 id="optionalToolsHeading">Optional tools</h3>
+        <details class="control-section scisims-section" data-scisims-section="optional"><summary id="optionalToolsHeading">Optional tools</summary><div class="scisims-section-body">
           <p class="hint">Turn on only the features needed for this lesson.</p>
 
           <div class="feature-list">
@@ -978,7 +976,7 @@
               </div>
             </div>
           </div>
-        </section>
+        </div></details>
 
         <div class="primary-actions">
           <button class="button primary" id="generateButton" type="button" disabled>🎲 Make groups</button>
