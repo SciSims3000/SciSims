@@ -1,5 +1,6 @@
 /* Curated playable catalogue. Keep canonical URLs; see README.md. */
 export const games = [
+  {"id":"brainbreak-minesweeper","name":"Minesweeper","group":"Brain breaks","path":"BrainBreak/Minesweeper/","description":"Play classic Minesweeper with three difficulty levels, safe first reveal, flagging, local best times and a teacher guide exploring deduction and probability."},
   {"id": "scijigsaw", "name": "SciJigsaw", "group": "Classroom challenges", "path": "Games/SciJigsaw/", "description": "Choose from 36 science illustrations across six collections, assemble interlocking jigsaws or reveal a mystery in stages. Includes a searchable gallery, prediction notebooks and teacher image uploads."},
   {"id": "teachersims-sciencecodebreaker", "name": "Science Codebreaker", "group": "Classroom challenges", "path": "TeacherSims/ScienceCodebreaker/", "description": "Crack hidden science-symbol codes using evidence, hints and classroom challenge codes."},
   {"id": "teachersims-scienceflow", "name": "Science Flow", "group": "Classroom challenges", "path": "TeacherSims/ScienceFlow/", "description": "Connect related science pictures without crossing paths. Fill the board, earn stars and continue saved puzzles."},
