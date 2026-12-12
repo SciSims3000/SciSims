@@ -31,3 +31,7 @@ Separate app: exploration, encounters, decisions, dice resolution, consequences,
 
 ## Release
 Shared navigation, favicon, catalogue links, Mac/Windows Chrome testing, print testing, accessibility. This specification is not a claim of implementation.
+
+
+## Release notes convention
+Every DiceLab release must update the clickable version number in the header, with a collapsed-by-default What's new panel. Summarise the most recent user-visible changes in short bullet points, keep earlier releases in nested collapsed sections, and synchronise the SciSims catalogue version. Do not imply features or browser tests that have not been completed.
