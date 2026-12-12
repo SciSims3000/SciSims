@@ -26,3 +26,20 @@ export function geometry(sides){if(!raw[sides])return null;if(cache.has(sides))r
  const mesh={vertices,faces,sides};cache.set(sides,mesh);return mesh}
 export function resultPose(mesh,index,yaw=0){const f=mesh.faces.find(f=>f.value===index+1)||mesh.faces[index];return qmul(axisQ([0,1,0],yaw),fromTo(f.n,mesh.sides===4?[0,-1,0]:[0,1,0]))}
 export function support(mesh,q,r=1){return Math.max(...mesh.vertices.map(v=>-rotate(q,v)[1]*r))}
+
+// A small chamfer on all edges and vertices. The original hull remains the collision envelope.
+const surfaceCache=new Map();
+export function renderSurfaces(mesh){
+ if(surfaceCache.has(mesh.sides))return surfaceCache.get(mesh.sides);
+ const inset=.075,surfaces=[],edges=new Map(),corners=mesh.vertices.map(()=>[]);
+ const centreOf=ps=>scale(ps.reduce((a,p)=>add(a,p),[0,0,0]),1/ps.length);
+ function panel(ps,n,value=null){surfaces.push({points:ps,n,value})}
+ for(const f of mesh.faces){
+ const ps=f.ids.map(i=>add(scale(mesh.vertices[i],1-inset),scale(f.centre,inset)));
+ panel(ps,f.n,f.value);
+ for(let j=0;j<f.ids.length;j++){const a=f.ids[j],b=f.ids[(j+1)%f.ids.length],key=[Math.min(a,b),Math.max(a,b)].join(',');if(!edges.has(key))edges.set(key,[]);edges.get(key).push({a,b,pa:ps[j],pb:ps[(j+1)%ps.length],n:f.n});corners[a].push(ps[j])}
+ }
+ for(const pair of edges.values()){if(pair.length!==2)continue;const [a,b]=pair;panel([a.pa,a.pb,b.a===a.b?b.pa:b.pb,b.a===a.a?b.pa:b.pb],unit(add(a.n,b.n)))}
+ for(let i=0;i<corners.length;i++){const ps=corners[i];if(ps.length<3)continue;const c=centreOf(ps),n=unit(mesh.vertices[i]),u=unit(sub(ps[0],c)),v=cross(n,u);ps.sort((a,b)=>Math.atan2(dot(sub(a,c),v),dot(sub(a,c),u))-Math.atan2(dot(sub(b,c),v),dot(sub(b,c),u)));panel(ps,n)}
+ surfaceCache.set(mesh.sides,surfaces);return surfaces;
+}
