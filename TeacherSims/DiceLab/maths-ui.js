@@ -1,4 +1,4 @@
-import {drawFace,animateDice,unlockDiceSound} from './dice-visuals.js?v=0.5.1';
+import {drawFace,animateDice,unlockDiceSound} from './dice-visuals.js?v=0.5.3';
 import {die,roll,rollAll} from '../../shared/dice-engine.js';
 import {ops,op,prime,expressions,equal,equationSolutions,maths} from './maths.js';
 export function mountMath(root,id){
