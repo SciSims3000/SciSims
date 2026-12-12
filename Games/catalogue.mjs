@@ -1,5 +1,6 @@
 /* Curated playable catalogue. Keep canonical URLs; see README.md. */
 export const games = [
+  {"id":"brainbreak-solitaire","name":"Classic Solitaire","group":"Brain breaks","path":"BrainBreak/Solitaire/","description":"Play classic Klondike with draw-one and draw-three, drag-and-drop or tap controls, replay, undo, hints, adaptive full-screen play and a teacher guide exploring planning and problem solving."},
   {"id":"brainbreak-minesweeper","name":"Minesweeper","group":"Brain breaks","path":"BrainBreak/Minesweeper/","description":"Play classic Minesweeper or try verified no-guess Pure Logic, guided Tutorial, Daily Challenge and custom boards. Includes adaptive full-screen play, local trial history, CSV export and a teacher guide."},
   {"id": "scijigsaw", "name": "SciJigsaw", "group": "Classroom challenges", "path": "Games/SciJigsaw/", "description": "Choose from 36 science illustrations across six collections, assemble interlocking jigsaws or reveal a mystery in stages. Includes a searchable gallery, prediction notebooks and teacher image uploads."},
   {"id": "teachersims-sciencecodebreaker", "name": "Science Codebreaker", "group": "Classroom challenges", "path": "TeacherSims/ScienceCodebreaker/", "description": "Crack hidden science-symbol codes using evidence, hints and classroom challenge codes."},
