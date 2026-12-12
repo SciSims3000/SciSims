@@ -1,0 +1,18 @@
+// Pure mathematics challenge engine; no eval or user-code execution.
+export const ops=['+','−','×','÷'];
+export function op(a,b,o){return o==='+'?a+b:o==='−'?a-b:o==='×'?a*b:b===0?NaN:a/b}
+export const prime=n=>Number.isInteger(n)&&n>1&&Array.from({length:Math.floor(Math.sqrt(n))-1},(_,i)=>i+2).every(x=>n%x!==0);
+export function expressions(nums){if(nums.length===1)return [{v:nums[0],s:String(nums[0])}];const out=[];for(let i=1;i<(1<<nums.length)-1;i++){const a=nums.filter((_,j)=>i&(1<<j)),b=nums.filter((_,j)=>!(i&(1<<j)));for(const l of expressions(a))for(const r of expressions(b))for(const o of ops){const v=op(l.v,r.v,o);if(Number.isFinite(v))out.push({v,s:'('+l.s+o+r.s+')'})}}return out}
+export const equal=(a,b)=>Math.abs(a-b)<1e-9;
+export const gcd=(a,b)=>b?gcd(b,a%b):Math.abs(a);
+export const pairProbability=(a,b)=>a.reduce((n,x)=>n+b.filter(y=>x>y).length,0)/(a.length*b.length);
+export const maths={
+ countdown:['Dice Countdown','Construct mathematical expressions to solve numerical problems.','Roll three dice. Use all three exactly once and two operations to reach an achievable target. Score one point per correct expression.','2,3,4: (2+3)×4=20.','Check operation order; brackets change the result.'],
+ duel:['Dice Duel','Select mathematical operations to optimise an outcome.','Roll two dice; each player independently chooses an operation and operand order. Reveal both choices. Greater result earns a point; ties earn neither. First to five wins.','2 and 5: 5×2=10 beats 5+2=7.','Multiplication is not always largest when zero, fractions or negatives are introduced.'],
+ fraction:['Fraction Frenzy','Construct and compare fractions.','Roll four dice to form two fractions (first pair and second pair). Predict which is greater or whether they are equal. One point per correct comparison; play ten rounds.','2/3 is greater than 3/5 because 10 > 9 after cross multiplication.','Larger denominators alone do not imply larger fractions.'],
+ prime:['Prime Time','Identify and generate prime numbers.','Roll two dice. Choose an operation and operand order to create a prime number. One point for a valid prime; if none exists, identify that fact. Play ten rounds.','2 and 5: 2+5=7 is prime.','One is not prime; two is the only even prime.'],
+ golf:['Dice Golf','Select efficient mathematical strategies to reach a target.','Start at zero; target 25. Each roll gives two dice. Choose one die or their sum and add or subtract it. Reach exactly 25 in as few rolls as possible; no negative totals.','At 22, roll 3 and 5; add 3 to finish.','Large jumps can overshoot; subtraction can recover.'],
+ equation:['Equation Builder','Construct mathematically valid equations.','Roll four dice. Arrange them into two pairs; choose an operation for each pair to make both sides equal. If impossible, declare no solution. Play ten rounds.','2,3,1,6: 2×3=6×1.','Equality means both sides have the same value, not identical symbols.'],
+ pyramid:['Dice Pyramid','Apply logical reasoning to solve numerical constraints.','Roll three base numbers; calculate the two adjacent sums and their sum at the apex. Enter the missing three values. One point per complete pyramid; play ten rounds.','Base 2,3,4 gives middle 5,7 and top 12.','The centre base number contributes twice to the apex.']
+};
+export function equationSolutions(a){const out=[];for(let i=0;i<4;i++)for(let j=0;j<4;j++)if(j!==i){const k=[0,1,2,3].filter(x=>x!==i&&x!==j);for(const l of [k,k.slice().reverse()])for(const x of ops)for(const y of ops){const p=op(a[i],a[j],x),q=op(a[l[0]],a[l[1]],y);if(Number.isFinite(p)&&equal(p,q))out.push(a[i]+x+a[j]+' = '+a[l[0]]+y+a[l[1]])}}return [...new Set(out)]}
