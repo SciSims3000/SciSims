@@ -3,6 +3,7 @@
    The home catalogue supplies display names and takes the 10 newest.
    See docs/recent-simulation-additions.md for the evidence and inclusion rule. */
 window.SCISIMS_RECENT_ADDITIONS = Object.freeze({
+  'TeacherSims/DiceLab/': { addedAt:'2026-12-11T22:59:51Z', firstCommit:'40cff44' },
   'BrainBreak/Minesweeper/': { addedAt:"2026-12-11T09:46:24Z", firstCommit:'eb2955e' },
   'WorkingScientifically/KnowledgeThroughTime/': { addedAt:"2026-12-08T21:23:07Z", firstCommit:'ed1900b' },
   'MathsSims/HowManyFolds/': { addedAt:'2026-12-05T09:53:41Z', firstCommit:'350040b' },
