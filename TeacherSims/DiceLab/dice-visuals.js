@@ -1,6 +1,6 @@
-import {unlockDiceSound,impactDice,rollDiceSound,settleDiceSound} from '../../shared/dice-audio.js?v=0.5.1';
+import {unlockDiceSound,impactDice,rollDiceSound,settleDiceSound} from '../../shared/dice-audio.js?v=0.5.3';
 export {unlockDiceSound};
-import {createDiceTray} from '../../shared/dice-tray.js?v=0.5.1';
+import {createDiceTray} from '../../shared/dice-tray.js?v=0.5.3';
 // Presentation only. Gameplay results are selected by the shared dice engine.
 const ns='http://www.w3.org/2000/svg';
 const pips=[[],[[35,35]],[[18,18],[52,52]],[[18,18],[35,35],[52,52]],[[18,18],[18,52],[52,18],[52,52]],[[18,18],[18,52],[52,18],[52,52],[35,35]],[[18,15],[18,35],[18,55],[52,15],[52,35],[52,55]]];
