@@ -127,9 +127,9 @@ header .scisims-section{--scisims-section-border:#7ba0b4;--scisims-section-focus
 <link rel="stylesheet" href="../../shared/scisims-sections.css"></head>
 <body>
 <div id="scisimsSiteNav" class="scisims-simulation-nav"></div>
-<header><a data-teacher-guide="1.0.0" href="../../TeacherSims/guides/teachersims-presentationplayer.html" target="_blank" rel="noopener" style="display:inline-block;flex-shrink:0;margin:8px;padding:9px 14px;border:1px solid #076d70;border-radius:8px;background:#fff;color:#075c60;font:600 15px/1.4 system-ui,sans-serif;text-decoration:underline" aria-label="Teacher guide for SciSims Presentation Player (opens in a new tab)">Teacher guide</a><h1>🔬 SciSims Presentation Player</h1><label for="source">Slides / PowerPoint URL</label><input id="source" aria-label="Google Slides URL" placeholder="Paste a Google Slides link or public PowerPoint URL"><button id="load">Open slides</button><button id="external">Open in Google Slides ↗</button><button id="fullHeader">Fullscreen</button><button id="versionButton" type="button" aria-expanded="false" aria-controls="versionNotes">v1.9 <span aria-hidden="true">▾</span></button><details class="scisims-section" data-scisims-section="toolbar-settings"><summary>Engagement toolbar settings</summary><div class="scisims-section-body toolbar-settings"><label for="iconTheme">Icons</label><select id="iconTheme" aria-label="Icon style"><option value="colour">Colour</option><option value="mono">Monochrome</option></select><label for="position">Icons</label><select id="position"><option value="bottom">Bottom</option><option value="top">Top</option><option value="left">Left</option><option value="right">Right</option></select></div></details></header>
-<div id="versionNotes" hidden role="region" aria-label="Recent changes"><strong>Presentation Player v1.9 — 10 December 2026</strong><ul><li>Collapsed the optional icon and toolbar position settings; presentation and fullscreen controls stay visible.</li><li>Added support for public PowerPoint file links and Microsoft 365 embed links.</li><li>Added Colour / Monochrome icons using the original artwork.</li><li>Added a version panel with recent updates.</li><li>Kept keyboard docking shortcuts, compact toolbar and fullscreen behaviour.</li></ul><small>PowerPoint embedding depends on Microsoft sharing permissions. Local .pptx files require an accessible link; private files may need Microsoft authentication.</small></div>
-<div id="hoverPanel" role="tooltip"></div><main id="fs"><div class="viewer"><iframe id="slides" title="Embedded Google Slides presentation" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe><div class="notice">Use the navigation provided by Google Slides inside the player. If an organisation blocks embedding, choose <b>Open in Google Slides</b> instead. <a href="https://support.google.com/docs/answer/183965" target="_blank" rel="noopener">Embedding guidance</a></div></div>
+<header><a data-teacher-guide="1.1.0" href="../../TeacherSims/guides/teachersims-presentationplayer.html" target="_blank" rel="noopener" style="display:inline-block;flex-shrink:0;margin:8px;padding:9px 14px;border:1px solid #076d70;border-radius:8px;background:#fff;color:#075c60;font:600 15px/1.4 system-ui,sans-serif;text-decoration:underline" aria-label="Teacher guide for SciSims Presentation Player (opens in a new tab)">Teacher guide</a><h1>🔬 SciSims Presentation Player</h1><label for="source">Presentation URL</label><input id="source" aria-label="Presentation URL" placeholder="Google Slides, PowerPoint or Canva link"><button id="load">Open slides</button><button id="external">Open original ↗</button><button id="fullHeader">Fullscreen</button><button id="versionButton" type="button" aria-expanded="false" aria-controls="versionNotes">v2.0 <span aria-hidden="true">▾</span></button><details class="scisims-section" data-scisims-section="toolbar-settings"><summary>Engagement toolbar settings</summary><div class="scisims-section-body toolbar-settings"><label for="iconTheme">Icons</label><select id="iconTheme" aria-label="Icon style"><option value="colour">Colour</option><option value="mono">Monochrome</option></select><label for="position">Icons</label><select id="position"><option value="bottom">Bottom</option><option value="top">Top</option><option value="left">Left</option><option value="right">Right</option></select></div></details></header>
+<div id="versionNotes" hidden role="region" aria-label="Recent changes"><strong>Presentation Player v2.0 — 14 December 2026</strong><ul><li>Added Canva presentation embedding using full design or embed links.</li><li>Automatically detects Google Slides, PowerPoint and Canva; the external link adapts to the source.</li><li>Shareable player URLs now support all three platforms.</li><li>Collapsed the optional icon and toolbar position settings; presentation and fullscreen controls stay visible.</li><li>Added support for public PowerPoint file links and Microsoft 365 embed links.</li><li>Added Colour / Monochrome icons using the original artwork.</li><li>Added a version panel with recent updates.</li><li>Kept keyboard docking shortcuts, compact toolbar and fullscreen behaviour.</li></ul><small>Canva and PowerPoint embedding depends on sharing permissions. Canva: use Share → Embed and copy the full embed link. Only publish content suitable for public viewing. Local .pptx files require an accessible link.</small></div>
+<div id="hoverPanel" role="tooltip"></div><main id="fs"><div class="viewer"><iframe id="slides" title="Embedded presentation" allow="autoplay; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe><div class="notice">Use the presentation’s own navigation. If embedding is blocked, use <b>Open original</b> or check sharing permissions. <a href="https://www.canva.com/help/embed-designs/" target="_blank" rel="noopener">Canva embedding</a> · <a href="https://support.google.com/docs/answer/183965" target="_blank" rel="noopener">Google Slides embedding</a></div></div>
 <section class="tools" id="tools"><h2>Student Engagement Norms</h2><div class="dock-inner"><div id="icons" class="icons"></div><div class="dock-arrows" aria-label="Move engagement toolbar"><button type="button" data-dock="left" title="Move icons left" aria-label="Move icons left">←</button><button type="button" data-dock="top" title="Move icons to top" aria-label="Move icons to top">↑</button><button type="button" data-dock="bottom" title="Move icons to bottom" aria-label="Move icons to bottom">↓</button><button type="button" data-dock="right" title="Move icons right" aria-label="Move icons right">→</button></div></div><div id="pinned" class="pinned" role="status" aria-live="polite"></div>
 <div class="controls"><button id="clear" title="Close the pinned explanation">Dismiss explanation</button><button id="full">Fullscreen</button><small>Slide navigation is handled by Google's embedded presentation controls.</small></div></section></main>
 <script>
@@ -145,22 +145,38 @@ const norms=[
 ['▣','Whiteboards','Write or draw your response on your mini-whiteboard. Show it when requested so the teacher can check understanding.'],
 ['▤','Complete Sentences','Respond in a complete sentence that communicates your reasoning and uses appropriate subject vocabulary.']];
 let original=initial;let selected=-1;const $=id=>document.getElementById(id);
-function parseSlides(url){const m=url.match(/(?:docs\.google\.com\/presentation\/d\/|\/d\/)([A-Za-z0-9_-]{20,})/);return m?m[1]:null}
+function resolvePresentation(raw){
+  let u;try{u=new URL(raw)}catch{return null;}
+  if(u.protocol!=='https:' || u.username || u.password)return null;
+  const host=u.hostname.toLowerCase();
+  const google=host==='docs.google.com' && u.pathname.match(/^\/presentation\/d\/(e\/)?([A-Za-z0-9_-]{20,})(?:\/|$)/);
+  if(google){
+    const id=google[2], published=Boolean(google[1]);
+    return {platform:'Google Slides',src:'https://docs.google.com/presentation/d/'+(published?'e/':'')+id+'/embed?start=false&loop=false&delayms=3000',original:raw,deck:published?null:id};
+  }
+  if(host==='canva.com'||host==='www.canva.com'){
+    const m=u.pathname.match(/^\/design\/([A-Za-z0-9_-]+(?:\/[A-Za-z0-9_-]+)?)\/(?:view|edit|watch|present)\/?$/);
+    if(!m)return null;
+    const view='https://www.canva.com/design/'+m[1]+'/view';
+    return {platform:'Canva',src:view+'?embed',original:view};
+  }
+  if(host==='view.officeapps.live.com' && u.pathname==='/op/embed.aspx' && u.searchParams.has('src'))return {platform:'PowerPoint',src:raw,original:raw};
+  if(/(?:^|\.)(?:office\.com|officeapps\.live\.com|sharepoint\.com|onedrive\.live\.com|1drv\.ms|microsoft365\.com|cloud\.microsoft)$/.test(host) && /embed/i.test(u.pathname+'?'+u.searchParams.toString()))return {platform:'PowerPoint',src:raw,original:raw};
+  if(/\.pptx?$/i.test(u.pathname))return {platform:'PowerPoint',src:'https://view.officeapps.live.com/op/embed.aspx?src='+encodeURIComponent(raw),original:raw};
+  return null;
+}
 function openSlides(){
   const raw=$('source').value.trim();
-  if(!raw){alert('Paste a Google Slides link or a publicly viewable PowerPoint link.');return;}
-  let u;try{u=new URL(raw)}catch{alert('Enter a complete https:// link.');return;}
-  if(u.protocol!=='https:'){alert('Only HTTPS presentation links are supported.');return;}
-  const id=parseSlides(raw);
-  let src;
-  if(id){src='https://docs.google.com/presentation/d/'+id+'/embed?start=false&loop=false&delayms=3000';}
-  else if(/(?:^|\.)view\.officeapps\.live\.com$/.test(u.hostname) && u.pathname.startsWith('/op/embed.aspx') && u.searchParams.has('src')){src=raw;}
-  else if(/(?:^|\.)office\.com$|(?:^|\.)officeapps\.live\.com$|(?:^|\.)sharepoint\.com$|(?:^|\.)onedrive\.live\.com$|(?:^|\.)1drv\.ms$/.test(u.hostname) && /embed|embed\.aspx/i.test(raw)){src=raw;}
-  else if(/\.pptx?(?:$|[?#])/i.test(u.pathname) || /\.pptx?(?:$|[?#])/i.test(raw)){src='https://view.officeapps.live.com/op/embed.aspx?src='+encodeURIComponent(raw);}
-  else{alert('For PowerPoint, use a publicly accessible .pptx URL or the Embed link from PowerPoint for the web. Regular private sharing links may not embed.');return;}
-  original=raw;$('slides').src=src;
-  if(id)location.hash='deck='+encodeURIComponent(id);
-  localStorage.setItem('scisims-player-last-url',raw);
+  if(!raw){alert('Paste a Google Slides, PowerPoint or Canva presentation link.');return;}
+  const p=resolvePresentation(raw);
+  if(!p){alert('Use a full HTTPS Google Slides URL, public PowerPoint file or embed URL, or Canva design/embed URL. For Canva short links, open the link in your browser first and copy the full design URL.');return;}
+  original=p.original;
+  $('slides').title='Embedded '+p.platform+' presentation';
+  $('slides').src=p.src;
+  $('external').textContent='Open in '+p.platform+' ↗';
+  const hash=p.deck?'deck='+encodeURIComponent(p.deck):'source='+encodeURIComponent(p.original);
+  if(location.hash.slice(1)!==hash)history.replaceState(null,'','#'+hash);
+  localStorage.setItem('scisims-player-last-url',p.original);
 }
 $('source').value=initial;$('load').onclick=openSlides;$('source').addEventListener('keydown',e=>{if(e.key==='Enter')openSlides()});$('external').onclick=()=>window.open(original,'_blank','noopener,noreferrer');
 const wrap=$('icons');norms.forEach((n,i)=>{const b=document.createElement('button');b.className='norm';b.type='button';b.setAttribute('aria-label',n[1]+': '+n[2]);b.setAttribute('aria-pressed','false');const icon=document.createElement('span');icon.className='symbol';icon.textContent=n[0];const tip=document.createElement('span');tip.className='tooltip';tip.innerHTML='<strong></strong><span></span>';tip.querySelector('strong').textContent=n[1];tip.querySelector('span').textContent=n[2];b.append(icon,tip);b.onmouseenter=()=>{const p=$('hoverPanel');p.replaceChildren();const heading=document.createElement('strong');heading.textContent=n[1];const desc=document.createElement('span');desc.textContent=n[2];p.append(heading,desc);p.classList.add('show')};b.onmouseleave=()=>{$('hoverPanel').classList.remove('show')};b.onblur=()=>{$('hoverPanel').classList.remove('show')};b.onclick=()=>{selected=selected===i?-1:i;update()};wrap.append(b)});
@@ -193,9 +209,12 @@ document.addEventListener('keydown',e=>{
   }
 });
 
-const h=location.hash.match(/deck=([A-Za-z0-9_-]+)/);
-if(h)$('source').value='https://docs.google.com/presentation/d/'+h[1]+'/edit';
-else if(localStorage.getItem('scisims-player-last-url'))$('source').value=localStorage.getItem('scisims-player-last-url');
+const params=new URLSearchParams(location.hash.slice(1));
+const deck=params.get('deck'), sharedSource=params.get('source');
+if(deck && /^[A-Za-z0-9_-]{20,}$/.test(deck))$('source').value='https://docs.google.com/presentation/d/'+deck+'/edit';
+else if(sharedSource && resolvePresentation(sharedSource))$('source').value=sharedSource;
+else if(localStorage.getItem('scisims-player-last-url') && resolvePresentation(localStorage.getItem('scisims-player-last-url')))$('source').value=localStorage.getItem('scisims-player-last-url');
+window.addEventListener('hashchange',()=>{const p=new URLSearchParams(location.hash.slice(1)),d=p.get('deck'),src=p.get('source');const raw=d&&/^[A-Za-z0-9_-]{20,}$/.test(d)?'https://docs.google.com/presentation/d/'+d+'/edit':src;if(raw&&resolvePresentation(raw)){$('source').value=raw;openSlides();}});
 $('iconTheme').value=localStorage.getItem('scisims-player-icon-theme')==='mono'?'mono':'colour';
 function setIconTheme(){document.body.classList.toggle('icon-monochrome',$('iconTheme').value==='mono');localStorage.setItem('scisims-player-icon-theme',$('iconTheme').value);}
 $('iconTheme').addEventListener('change',setIconTheme);setIconTheme();
