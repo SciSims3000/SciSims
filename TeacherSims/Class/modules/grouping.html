@@ -10,7 +10,7 @@ window.SciSimsModuleStorage={getItem:key=>window.SciSimsClassHost.storageGet(doc
 <script src="../../shared/scisims-class-list.js"></script>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <link rel="icon" type="image/png" href="../../favicon.png">
+  <link rel="icon" type="image/png" href="../../../favicon.png">
 <meta name="description" content="Create balanced classroom groups with attendance, grouping rules, pairing history, locks and optional student roles.">
   <title>Random Group Maker | TeacherSims</title>
   <style>
@@ -783,12 +783,13 @@ window.SciSimsModuleStorage={getItem:key=>window.SciSimsClassHost.storageGet(doc
       .lock-button { display: none !important; }
     }
   </style>
-  <link rel="stylesheet" href="../../shared/scisims-nav.css">
-  <script defer src="../../shared/scisims-nav.js"></script>
+  <link rel="stylesheet" href="../../../shared/scisims-nav.css">
+  <script defer src="../../../shared/scisims-nav.js"></script>
 <script defer src="../../shared/scisims-legacy-class.js"></script>
 </head>
 <body>
   <div id="scisimsSiteNav" class="scisims-simulation-nav"></div>
+  <script>if (window.self !== window.top) document.getElementById("scisimsSiteNav").remove();</script>
   <main class="app-shell">
     <nav class="topbar" aria-label="Page controls">
       <button class="icon-button" id="themeButton" type="button" aria-label="Switch to dark mode">🌙 <span>Dark mode</span></button>

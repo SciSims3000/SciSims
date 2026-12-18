@@ -4922,6 +4922,13 @@ window.SCISIMS_STAGE45 = {
     }
   ],
   "sharedTools": [
+    {
+      "id": "games-revisionhub",
+      "title": "Revision Games Hub",
+      "path": "Games/RevisionHub/",
+      "description": "Choose Year 7, 8, 9 or 10, select a science module and switch between six revision game modes while keeping the same curriculum bank.",
+      "type": "Revision Game"
+    },
 {
   "title": "SciJigsaw",
   "path": "Games/SciJigsaw/",

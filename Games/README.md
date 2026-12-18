@@ -1,6 +1,6 @@
 # Science Games hub
 
-The hub covers 64 playable entries in the SciSims repository: classroom challenges, exploration and arcade games, junior and senior revision, and separate Brain breaks and Archived games filters. The Stage 6 subject editions of Connections, Word Match, Chain Reaction and Jeopardy each have their own link. The unified Revision Hub is retained alongside the earlier standalone rounds; they use different banks or play experiences.
+The hub covers 66 playable entries in the SciSims repository: classroom challenges, exploration and arcade games, junior and senior revision, and separate Brain breaks and Archived games filters. The Stage 6 subject editions of Connections, Word Match, Chain Reaction and Jeopardy each have their own link. The unified Revision Hub is retained alongside the earlier standalone rounds; they use different banks or play experiences.
 
 The source of truth for this hub is `catalogue.mjs`. It was seeded from the main catalogue’s game-labelled items, the standalone entries and course variants under `Games/`, and game-led activities under the subject, BrainBreak and TeacherSims directories. Do not add planners, marking tools, free-form concept canvases, meditation scenes or practical investigation simulations just because they are stored beside games. Keep descriptions in Australian English and use existing canonical paths.
 

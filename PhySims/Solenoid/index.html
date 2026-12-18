@@ -222,7 +222,7 @@ function drawGraph(){const s=state(),zoom=$('graphView').value==='data'&&records
 $('read').onclick=()=>{const s=state();latest=slope(s)*s.I+s.background+(Math.random()*2-1)*s.variation;repeats.push(latest);say(`Reading ${repeats.length} collected at ${f(s.I,1)} A.`);render();};$('clear').onclick=()=>{repeats=[];latest=null;say('Unrecorded repeats cleared.');render();};$('record').onclick=()=>{if(repeats.length<3)return;const s=state(),r={I:s.I,...stats(repeats),raw:[...repeats]},i=records.findIndex(r=>r.I===s.I);if(i>=0)records[i]=r;else records.push(r);records.sort((a,b)=>a.I-b.I);locked=true;repeats=[];say((i>=0?'Replaced':'Recorded')+' mean at '+f(s.I,1)+' A.');render();};$('csv').onclick=()=>{if(!records.length)return;const s=state(),rows=[['current_A','repeat','field_mT','mean_field_mT','sd_field_mT','turns','length_m','radius_m','sensor_mode','background_mT','variation_mT','model_coil_field_mT']];records.forEach(r=>r.raw.forEach((v,i)=>rows.push([r.I,i+1,v,r.mean,r.sd,s.N,s.L,R,s.mode,s.background,s.variation,slope(s)*r.I])));const blob=new Blob([rows.map(r=>r.join(',')).join('\r\n')],{type:'text/csv;charset=utf-8'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='solenoid-field-current.csv';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);};render();})();
 </script><script>
 if (location.protocol === 'file:' || !location.pathname.includes('/PhySims/')) {
-/* SciSims shared site navigation | Version 1.1.0 */
+/* SciSims offline site navigation | Links synced to Version 1.3.0 */
 (() => {
   'use strict';
 
@@ -241,6 +241,8 @@ if (location.protocol === 'file:' || !location.pathname.includes('/PhySims/')) {
     {label:'Stage 5', file:'Stage5index.html'},
     {label:'Stage 6', file:'Stage6index.html'},
     {label:'Teacher Tools', file:'TeacherToolsindex.html'},
+    {label:'Class', file:'TeacherSims/Class/'},
+    {label:'MG3K', file:'../MG3K/'},
     {label:'More', file:'Moreindex.html'}
   ];
 
@@ -254,13 +256,19 @@ if (location.protocol === 'file:' || !location.pathname.includes('/PhySims/')) {
 
   const homeHref = new URL('index.html', siteRoot).href;
   const links = items.map(item => {
-    const active = item.file.toLowerCase() === activeFile;
+    const target = new URL(item.file, siteRoot);
+    const canonical = path => path.toLowerCase().replace(/index[.]html$/, '').replace(/[/]$/, '');
+    const current = canonical(currentPath);
+    const destination = canonical(target.pathname);
+    const active = current === destination ||
+      (item.file.endsWith('/') && current.startsWith(destination + '/')) ||
+      (currentFile === 'hscindex.html' && item.file.toLowerCase() === activeFile);
     return `<a class="scisims-nav-link" href="${new URL(item.file, siteRoot).href}"${active ? ' aria-current="page"' : ''}>${item.label}</a>`;
   }).join('');
 
   nav.innerHTML = `
     <div class="scisims-nav-inner">
-      <a class="scisims-nav-brand" href="${homeHref}"${activeFile === 'index.html' ? ' aria-current="page"' : ''}>
+      <a class="scisims-nav-brand" href="${homeHref}"${new URL(window.location.href).pathname.replace(/index\.html$/, '').replace(/\/$/, '') === siteRoot.pathname.replace(/\/$/, '') ? ' aria-current="page"' : ''}>
         <svg class="scisims-nav-mark" viewBox="0 0 40 40" aria-hidden="true" focusable="false">
           <circle cx="20" cy="20" r="3.4"></circle>
           <ellipse cx="20" cy="20" rx="16" ry="6.5"></ellipse>
@@ -301,7 +309,7 @@ if (location.protocol === 'file:' || !location.pathname.includes('/PhySims/')) {
   document.head.appendChild(style);
   const shared = document.createElement('script');
   shared.src = '../../shared/scisims-nav.js';
-  shared.onerror = () => {/* SciSims shared site navigation | Version 1.1.0 */
+  shared.onerror = () => {/* SciSims offline site navigation | Links synced to Version 1.3.0 */
 (() => {
   'use strict';
 
@@ -320,6 +328,8 @@ if (location.protocol === 'file:' || !location.pathname.includes('/PhySims/')) {
     {label:'Stage 5', file:'Stage5index.html'},
     {label:'Stage 6', file:'Stage6index.html'},
     {label:'Teacher Tools', file:'TeacherToolsindex.html'},
+    {label:'Class', file:'TeacherSims/Class/'},
+    {label:'MG3K', file:'../MG3K/'},
     {label:'More', file:'Moreindex.html'}
   ];
 
@@ -333,13 +343,19 @@ if (location.protocol === 'file:' || !location.pathname.includes('/PhySims/')) {
 
   const homeHref = new URL('index.html', siteRoot).href;
   const links = items.map(item => {
-    const active = item.file.toLowerCase() === activeFile;
+    const target = new URL(item.file, siteRoot);
+    const canonical = path => path.toLowerCase().replace(/index[.]html$/, '').replace(/[/]$/, '');
+    const current = canonical(currentPath);
+    const destination = canonical(target.pathname);
+    const active = current === destination ||
+      (item.file.endsWith('/') && current.startsWith(destination + '/')) ||
+      (currentFile === 'hscindex.html' && item.file.toLowerCase() === activeFile);
     return `<a class="scisims-nav-link" href="${new URL(item.file, siteRoot).href}"${active ? ' aria-current="page"' : ''}>${item.label}</a>`;
   }).join('');
 
   nav.innerHTML = `
     <div class="scisims-nav-inner">
-      <a class="scisims-nav-brand" href="${homeHref}"${activeFile === 'index.html' ? ' aria-current="page"' : ''}>
+      <a class="scisims-nav-brand" href="${homeHref}"${new URL(window.location.href).pathname.replace(/index\.html$/, '').replace(/\/$/, '') === siteRoot.pathname.replace(/\/$/, '') ? ' aria-current="page"' : ''}>
         <svg class="scisims-nav-mark" viewBox="0 0 40 40" aria-hidden="true" focusable="false">
           <circle cx="20" cy="20" r="3.4"></circle>
           <ellipse cx="20" cy="20" rx="16" ry="6.5"></ellipse>
