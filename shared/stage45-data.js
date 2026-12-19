@@ -4926,7 +4926,7 @@ window.SCISIMS_STAGE45 = {
       "id": "math-timestableturbo",
       "title": "Times Table Turbo",
       "path": "Math/TimesTableTurbo/",
-      "description": "Build rapid and accurate recall of the 1–12 times tables through six game modes, timed challenges, personal bests and a recall-speed grid. Practise individually or use as a classroom numeracy warm-up.",
+      "description": "Build rapid, accurate recall of the 1–12 times tables through seven modes, timed or untimed practice, personal-best races, adaptive retries, mastery tracking and comparable-round fluency charts.",
       "type": "Game",
       "tags": [
         "Maths",

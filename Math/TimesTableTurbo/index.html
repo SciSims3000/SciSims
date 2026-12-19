@@ -17,6 +17,79 @@ header{display:flex;align-items:center;justify-content:space-between;gap:16px;pa
 @media(max-width:850px){.wrap{padding:0 15px}.layout{grid-template-columns:minmax(235px,275px) minmax(0,1fr);gap:12px}.settings{padding:14px}.arena-content{padding:20px 12px}.toolbar{gap:5px}.iconbtn{padding:9px;font-size:12px}.mode{gap:5px;font-size:12px;padding:9px 7px}.summary{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:650px){header{padding:14px 0;flex-wrap:wrap}.brand{gap:9px}.logo{width:42px;height:42px;font-size:25px}.toolbar{margin-left:auto}.layout{grid-template-columns:1fr}.settings{order:2}.arena{min-height:0}.arena-content{min-height:345px;padding:20px 12px}.mode{padding:10px;font-size:14px}.tablegrid{grid-template-columns:repeat(6,1fr)}.scoreboard .stat{min-height:68px;padding:10px 5px}.stat span{font-size:10px}.stat strong{font-size:26px}.question{font-size:clamp(43px,11vw,77px)}.answer{height:66px;font-size:38px}.submit{min-width:83px;font-size:16px;padding:6px 12px}.progress{padding:14px}.progress-head{flex-wrap:wrap}.recommend{align-items:stretch;flex-direction:column}.under{padding:9px 11px;font-size:11px}.footer{flex-wrap:wrap}.ready-title{font-size:42px}.ready-help{font-size:14px}.result-score{font-size:55px}.result-measures{gap:5px}.measure{padding:7px;font-size:12px}.measure strong{font-size:19px}.tabs{margin-bottom:12px}.progress .summary{gap:8px}.brand small{font-size:12px}}
 html.scisims-fullscreen .arena{scroll-margin-top:0}@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
+
+/* v1.1: compact setup and dedicated play focus */
+.wrap{max-width:1400px}
+header{padding:12px 0 10px}
+.brand .logo{height:43px;width:43px;font-size:27px}
+.tabs{margin-bottom:13px}
+.tabs .tab{padding:9px 17px}
+.layout{grid-template-columns:minmax(288px,350px) minmax(0,1fr);gap:16px}
+.settings{padding:15px}
+.settings h2{font-size:18px;margin:0 0 8px}
+.labelrow{margin:9px 0 5px}
+.modes{gap:5px;grid-template-columns:repeat(2,minmax(0,1fr))}
+.mode{min-height:36px;padding:6px 8px;gap:5px;font-size:13px}
+.mode .glyph{font-size:16px;min-width:18px}
+.mode-desc{min-height:30px;margin:7px 0 0;font-size:12px;line-height:1.25}
+.tablegrid{grid-template-columns:repeat(6,minmax(0,1fr));gap:5px}
+.tablebtn,.seg button{padding:5px 0;font-size:13px}
+.presets{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px;margin-top:6px}
+.preset{border:1px solid var(--line);border-radius:8px;background:var(--sub);font-size:11px;padding:5px 1px;font-weight:750}
+.preset[aria-pressed=true]{border-color:var(--mint);color:var(--mint)}
+.check-seg{grid-template-columns:1fr 1fr}
+.settings .setting-info{font-size:11px;line-height:1.25;margin:5px 0 0;min-height:27px}
+.start{margin-top:10px;padding:10px 14px;font-size:15px}
+.arena{min-height:500px}
+.arena-content{min-height:385px;padding:18px}
+.scoreboard{grid-template-columns:repeat(5,minmax(0,1fr))}
+.stat{min-height:74px;padding:10px 6px}
+.stat strong{font-size:clamp(24px,3vw,38px)}
+.pace-stat strong{color:var(--cyan)}
+.ready-title{font-size:clamp(34px,5vw,62px)}
+.ready-help{margin-bottom:18px}
+.ready-best{margin-top:12px}
+.under{padding:10px 14px}
+.footer{padding:14px 0}
+body.student-focus #scisimsSiteNav{display:none!important}
+body.student-focus{padding-top:0!important}
+body.student-focus .wrap{max-width:1120px}
+body.student-focus #playLayout{grid-template-columns:minmax(0,1fr)}
+body.student-focus .settings{display:none}
+body.student-focus .arena{min-height:clamp(440px,calc(100dvh - 150px),770px)}
+body.student-focus .arena-content{min-height:340px}
+body.student-focus .question{font-size:clamp(56px,12vw,144px);margin:5px 0 18px}
+body.student-focus .entry{max-width:440px}
+body.student-focus .brand small{display:none}
+body.student-focus .footer{display:none}
+body.student-focus .tabs{margin-bottom:9px}
+body.student-focus .stat strong{font-size:clamp(27px,4.3vw,45px)}
+body.student-focus .arena{scroll-margin-top:0}
+.result-comparison{margin:6px 0;color:var(--cyan);font-size:14px;font-weight:700}
+.feedback.streak-flash{color:var(--gold);animation:pop .25s ease-out}
+@keyframes pop{from{transform:scale(.88)}to{transform:scale(1)}}
+.cell-unassessed{background:#263952;color:#b8cbe3}
+.cell-retained{background:#225c91;color:#e2f2ff}
+.trend-section{margin-top:23px}
+.trend-section h3{font-size:18px;margin:0}
+#trendSelect{max-width:100%;padding:8px 12px;color:var(--ink);border:1px solid var(--line);border-radius:9px;background:var(--sub)}
+.trend-charts{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.chart-card{border:1px solid var(--line);border-radius:13px;background:#14243b;padding:12px 14px;overflow:auto}
+.chart-card h4{margin:0 0 6px;font-size:15px}
+.chart-caption{color:var(--muted);font-size:12px;margin:0 0 8px}
+.chart-bars{height:155px;display:flex;align-items:stretch;gap:6px;min-width:0;border-bottom:1px solid var(--line)}
+.chart-column{display:flex;flex:1 0 28px;min-width:0;flex-direction:column;justify-content:flex-end;align-items:center;gap:2px}
+.chart-track{position:relative;width:100%;height:110px;display:flex;align-items:flex-end;justify-content:center}
+.chart-track .value-bar{position:relative;width:clamp(12px,70%,35px);min-height:2px;border-radius:5px 5px 0 0;background:var(--mint)}
+.chart-accuracy .value-bar{background:var(--cyan)}
+.chart-track .benchmark{position:absolute;left:0;right:0;bottom:90%;border-top:1px dashed var(--gold);z-index:1}
+.chart-top{font-size:11px;font-weight:800;color:var(--ink)}
+.chart-run{font-size:10px;color:var(--muted);white-space:nowrap}
+.history .history-quality{font-size:12px;color:var(--muted)}
+@media(min-width:851px) and (max-height:820px){.settings{padding:12px}.settings h2{margin-bottom:4px}.labelrow{margin:7px 0 4px}.mode{min-height:32px}.mode-desc{min-height:26px;font-size:11px}.settings .setting-info{min-height:22px}.start{margin-top:8px}.arena-content{min-height:345px}.arena{min-height:455px}}
+@media(max-width:850px){.layout{grid-template-columns:minmax(240px,300px) minmax(0,1fr)}.stat span{font-size:10px}.stat strong{font-size:24px}.mode{font-size:12px}.chart-bars{min-width:220px}}
+@media(max-width:650px){.layout{grid-template-columns:1fr;gap:12px}.settings{order:0}.arena{order:1;min-height:0}.arena-content{min-height:320px;padding:16px 10px}.mode{min-height:39px}.stat strong{font-size:23px}.stat span{font-size:9px;letter-spacing:.015em}.stat{min-height:58px;padding:8px 2px}.trend-charts{grid-template-columns:1fr}.question{font-size:clamp(42px,11vw,76px)}.brand .logo{width:37px;height:37px;font-size:23px}.brand h1{font-size:23px}.brand small{font-size:11px}.toolbar .iconbtn{font-size:11px;padding:8px}.tabs .tab{padding:8px 12px}.presets .preset{font-size:12px}.settings .setting-info{min-height:0}.ready-title{font-size:39px}body.student-focus .arena{min-height:0}body.student-focus .arena-content{min-height:320px}body.student-focus .question{font-size:clamp(42px,12vw,76px)}body.student-focus .stat strong{font-size:23px}.result-actions button{padding:10px}.chart-bars{min-width:0}}
+@media(prefers-reduced-motion:reduce){.feedback.streak-flash{animation:none}}
 </style>
 </head>
 <body>
@@ -29,7 +102,7 @@ html.scisims-fullscreen .arena{scroll-margin-top:0}@media(prefers-reduced-motion
 <nav class="tabs" aria-label="Game sections"><button class="tab active" id="playTab" aria-selected="true">Play</button><button class="tab" id="progressTab" aria-selected="false">My progress</button></nav>
 <main>
 <section id="play">
-<div class="layout">
+<div class="layout" id="playLayout">
  <aside class="panel settings" id="settings">
   <h2>Set your challenge</h2>
   <div class="labelrow"><strong>Game mode</strong></div>
@@ -37,8 +110,10 @@ html.scisims-fullscreen .arena{scroll-margin-top:0}@media(prefers-reduced-motion
   <p class="mode-desc" id="modeDesc"></p>
   <div class="labelrow"><strong>Times tables</strong><button id="allTables" class="textbtn">Select all</button></div>
   <div class="tablegrid" id="tables" aria-label="Select times tables"></div>
-  <p class="setting-info">Multiply by numbers 1–12.</p>
-  <div id="durationSetting"><div class="labelrow"><strong>Round length</strong></div><div class="seg" id="durations" aria-label="Round length"></div></div>
+  <div class="presets" id="presets" aria-label="Choose a table set"></div>
+  <div class="labelrow"><strong>Answer checking</strong></div>
+  <div class="seg check-seg" id="entryChoices"></div><p class="setting-info" id="entryInfo"></p>
+  <div id="durationSetting"><div class="labelrow"><strong id="durationLabel">Round length</strong></div><div class="seg" id="durations" aria-label="Round length"></div></div>
   <button class="primary start" id="startBtn">Start round</button>
  </aside>
  <section class="panel arena" aria-label="Game area">
@@ -46,11 +121,12 @@ html.scisims-fullscreen .arena{scroll-margin-top:0}@media(prefers-reduced-motion
    <div class="stat time" id="timeStat"><span id="timeLabel">Time left</span><strong id="timeValue">60</strong></div>
    <div class="stat"><span>Correct</span><strong id="scoreValue">0</strong></div>
    <div class="stat"><span>Accuracy</span><strong id="accuracyValue">—</strong></div>
+   <div class="stat pace-stat"><span>Correct / min</span><strong id="paceValue">—</strong></div>
    <div class="stat"><span id="streakLabel">Streak</span><strong id="streakValue">0</strong></div>
   </div>
   <div class="timertrack" aria-hidden="true"><div id="timerBar" class="timerbar"></div></div>
   <div class="arena-content">
-   <div id="ready" class="stage"><div class="round-label" id="readyLabel">Sprint</div><h2 class="ready-title">Ready to race?</h2><p class="ready-help" id="readyHelp">Get as many products correct as you can before time runs out.</p><div class="demo" aria-hidden="true">7 × 8 = <em>?</em></div><button id="readyStart" class="primary">Let's go!</button><p class="ready-best" id="readyBest"></p></div>
+   <div id="ready" class="stage"><div class="round-label" id="readyLabel">Sprint</div><h2 class="ready-title">Ready to race?</h2><p class="ready-help" id="readyHelp">Get as many products correct as you can before time runs out.</p><div class="demo" id="demo" aria-hidden="true">7 × 8 = <em>?</em></div><button id="readyStart" class="primary">Let's go!</button><p class="ready-best" id="readyBest"></p></div>
    <div id="countStage" class="stage" hidden><div class="round-label">Get ready</div><div class="countdown" id="count">3</div></div>
    <div id="gameStage" class="stage" hidden>
     <div class="round-label" id="gameLabel"></div>
@@ -58,17 +134,17 @@ html.scisims-fullscreen .arena{scroll-margin-top:0}@media(prefers-reduced-motion
     <form id="answerForm" class="entry" autocomplete="off"><label class="sr-only" for="answer">Your answer</label><input type="text" id="answer" class="answer" inputmode="numeric" pattern="[0-9]*" maxlength="3" placeholder="?" autocomplete="off" enterkeyhint="go" spellcheck="false"><button type="submit" class="primary submit" id="submitBtn">Enter</button></form>
     <div class="feedback" id="feedback" role="status"></div>
     <div id="race" class="race" hidden><span id="raceText"></span><div class="race-meter"><span id="raceBar"></span></div></div>
-    <p class="hint">Correct answers submit automatically. Press <span class="key">Enter</span> to check an answer.</p>
+    <p class="hint" id="inputHint">Type your answer and press <span class="key">Enter</span>.</p>
     <div class="gametools"><button class="softbtn" id="skipBtn">Skip</button><button class="softbtn" id="pauseBtn">Pause</button><button class="softbtn" id="endBtn">End round</button></div>
    </div>
-   <div id="paused" class="stage" hidden><div class="round-label">Paused</div><h2 class="ready-title">Take a breath.</h2><p class="ready-help">Your timer is paused.</p><button class="primary" id="resumeBtn">Resume round</button><div style="margin-top:14px"><button class="softbtn" id="endPaused">End round</button></div></div>
+   <div id="paused" class="stage" hidden><div class="round-label">Paused</div><h2 class="ready-title">Take a breath.</h2><p class="ready-help" id="pauseHelp">Your timer is paused.</p><button class="primary" id="resumeBtn">Resume round</button><div style="margin-top:14px"><button class="softbtn" id="endPaused">End round</button></div></div>
    <div id="results" class="stage" hidden>
     <div class="round-label" id="resultMode"></div><h2 class="result-heading" id="resultHeading">Round complete!</h2>
     <strong id="resultScore" class="result-score">0</strong><div>correct answers</div>
     <div class="best-notice" id="bestNotice"></div>
     <div class="result-measures"><div class="measure"><strong id="resultAccuracy">—</strong>Accuracy</div><div class="measure"><strong id="resultRate">—</strong>Correct / min</div><div class="measure"><strong id="resultAvg">—</strong>Avg. correct time</div></div>
-    <p class="setting-info" id="resultDetail"></p>
-    <div class="result-actions" style="margin-top:17px"><button class="primary" id="replayBtn">Play again</button><button class="softbtn" id="showProgress">View my progress</button></div>
+    <p class="setting-info" id="resultDetail"></p><p class="result-comparison" id="resultComparison"></p>
+    <div class="result-actions" style="margin-top:17px"><button class="primary" id="replayBtn">Play again</button><button class="softbtn" id="showProgress">View my progress</button><button class="softbtn" id="changeChallenge">Change challenge</button></div>
    </div>
   </div>
   <div class="under"><span><strong id="roundSetup">All tables · 60 s</strong></span><span id="statusText" class="status-chip">Ready</span></div>
@@ -76,118 +152,370 @@ html.scisims-fullscreen .arena{scroll-margin-top:0}@media(prefers-reduced-motion
 </div>
 </section>
 <section class="panel progress" id="progress" hidden>
- <div class="progress-head"><h2>Your multiplication recall</h2><div><button class="softbtn" id="sessionGrid" aria-pressed="false">Last round</button> <button class="softbtn" id="totalGrid" aria-pressed="true">All practice</button></div></div>
+ <div class="progress-head"><h2>Your multiplication recall</h2><div><button class="softbtn" id="sessionGrid" aria-pressed="false">Last round</button> <button class="softbtn" id="totalGrid" aria-pressed="true">Recall tracker</button> <button class="softbtn" id="earlierGrid" aria-pressed="false" hidden>Earlier practice</button></div></div>
  <div class="summary"><div class="measure"><strong id="summaryFacts">0 / 144</strong>Facts practised</div><div class="measure"><strong id="summaryCorrect">0</strong>Correct answers</div><div class="measure"><strong id="summaryAccuracy">—</strong>Accuracy</div><div class="measure"><strong id="summarySpeed">—</strong>Avg. correct time</div></div>
  <p id="gridIntro" class="setting-info" style="margin:0 0 8px">Each cell shows the average time for correct answers. Choose a cell to see its accuracy and attempts.</p>
  <div class="grid-wrap"><table id="heatmap" class="heatmap" aria-label="Multiplication recall speed grid"></table></div>
- <div class="legend"><span><i class="swatch cell-none"></i>Not practised</span><span><i class="swatch cell-fast"></i>≤2 s</span><span><i class="swatch cell-building"></i>2–4 s</span><span><i class="swatch cell-slow"></i>&gt;4 s</span><span><i class="swatch cell-miss"></i>Below 80% accuracy</span></div>
+ <div class="legend" id="legend"></div>
  <div class="grid-detail" id="gridDetail" role="status">Select a fact to explore its performance.</div>
  <div class="recommend"><div><strong id="recommendTitle">Build your recall</strong><p id="recommendText">Complete a round to get a personalised practice suggestion.</p></div><button class="primary" id="practiseBtn">Practise next</button></div>
+ <section class="trend-section" aria-labelledby="trendTitle">
+ <div class="progress-head"><h3 id="trendTitle">Your fluency over time</h3><label class="sr-only" for="trendSelect">Compare a challenge</label><select id="trendSelect" aria-label="Compare a challenge"></select></div>
+ <p class="setting-info" id="trendNote"></p>
+ <div class="trend-charts" id="trendCharts"></div>
+ </section>
  <div class="history"><div class="progress-head"><h3>Recent rounds</h3><button id="resetHistory" class="textbtn">Clear saved progress</button></div><div class="grid-wrap" id="history"></div></div>
 </section>
 </main>
-<footer class="footer"><span>Times Table Turbo · v1.0 · SciSims</span><span id="saveNote">Progress is saved on this device. No login needed.</span></footer>
+<footer class="footer"><span>Times Table Turbo · v1.1 · SciSims</span><span id="saveNote">Progress is saved on this device. No login needed.</span></footer>
 </div>
 <script>
 'use strict';
 const $=id=>document.getElementById(id);
 const MODES={
- sprint:{name:'Sprint',glyph:'⚡',desc:'Score as many correct answers as possible before the round ends.',help:'Get as many products correct as you can before time runs out.'},
- turbo:{name:'Turbo',glyph:'ϟ',desc:'Each question gets faster: 10 seconds down to 2 seconds.',help:'Beat the question timer as it speeds up with every correct answer.'},
- best:{name:'Personal best',glyph:'★',desc:'Race against your best Sprint round with the same tables and time.',help:'Keep ahead of your personal best Sprint pace. Accuracy still matters.'},
- survival:{name:'Survival',glyph:'♥',desc:'You have 3 lives and 6 seconds per question. How far can you go?',help:'Answer within 6 seconds. Every incorrect answer or skip costs one life.'},
- mastery:{name:'Mastery',glyph:'◆',desc:'Practise slower and less accurate facts more often.',help:'Build fluency by revisiting the facts you find most challenging.'},
- reverse:{name:'Reverse',glyph:'↔',desc:'Find the missing factor instead of the product.',help:'Work backwards from the product to the missing number.'}
+ sprint:{name:'Sprint',glyph:'⚡',desc:'Answer as many facts correctly as you can before time runs out.',help:'Race the clock while keeping your answers accurate.'},
+ turbo:{name:'Turbo',glyph:'ϟ',desc:'Each correct answer shortens the question limit: 10 s down to 2 s.',help:'Beat the shrinking question timer.'},
+ best:{name:'Personal best',short:'PB race',glyph:'★',desc:'Race against your best eligible Sprint round.',help:'Keep ahead of your best Sprint pace. Every answer counts.'},
+ survival:{name:'Survival',glyph:'♥',desc:'Three lives and six seconds per question.',help:'Answer within six seconds. Incorrect answers and skips cost a life.'},
+ mastery:{name:'Mastery',glyph:'◆',desc:'Review weaker facts, then revisit misses after a few other questions.',help:'Build consistent, accurate recall by practising your weaker facts.'},
+ reverse:{name:'Reverse',glyph:'↔',desc:'Find the missing factor rather than the product.',help:'Work backwards from the product to the missing factor.'},
+ practice:{name:'Practice',glyph:'∞',desc:'No time limit. Choose a number of questions and learn at your pace.',help:'Build confidence and accuracy before racing the clock.'}
 };
+const PRESETS=[{name:'Easy',tables:[1,2,5,10]},{name:'Developing',tables:[3,4,6,11]},{name:'Challenging',tables:[7,8,9,12]},{name:'Mixed',tables:Array.from({length:12},(_,i)=>i+1)}];
 const STORAGE='scisims.timesTableTurbo.v1';
-function readStore(){try{let raw=JSON.parse(localStorage.getItem(STORAGE)||'null');if(raw&&typeof raw==='object'&&raw.facts&&raw.bests&&Array.isArray(raw.history))return raw;}catch{}return {facts:{},bests:{},history:[],lastFacts:{},sound:true};}
-let saved=readStore(),mode='sprint',selected=new Set(Array.from({length:12},(_,i)=>i+1)),duration=60,phase='ready',session=null,question=null,bag=[],lastKey='',countdown=null,pausedFrom=null,gridScope='total',recommendation=[],audio=null,frame=0,autoTimer=0;
+const REQUIRED_ACCURACY=.90, RECENT_LIMIT=8;
+function fresh(sound=true){return {schema:2,facts:{},earlierFacts:{},earlierBests:{},bests:{},history:[],lastFacts:{},lastMode:'',lastMeta:{},sound};}
+function readStore(){
+ try{
+  let raw=JSON.parse(localStorage.getItem(STORAGE)||'null');
+  if(!raw||!raw.facts||!Array.isArray(raw.history))return fresh();
+  if(raw.schema===2)return {...fresh(),...raw};
+  // v1.0 used correct-only automatic checking. Retain its records, but
+  // start independently measured mastery and personal bests in v1.1.
+  return {...fresh(raw.sound!==false),earlierFacts:raw.facts,earlierBests:raw.bests||{},history:raw.history.map(r=>({...r,legacy:true})),lastFacts:raw.lastFacts||{},lastMode:raw.lastMode||'',lastMeta:{legacy:true}};
+ }catch{return fresh();}
+}
+let saved=readStore(),mode='sprint',entryMode='enter',selected=new Set(PRESETS[3].tables),duration=60,practiceLength=24,phase='ready',session=null,question=null,bag=[],lastKey='',countdown=null,pausedFrom=null,gridScope='total',recommendation=[],recommendedFacts=[],audio=null,frame=0,autoTimer=0,trendKey='';
 const now=()=>performance.now();
-const fmtSec=(ms)=>ms==null?'—':(ms/1000).toFixed(1)+' s';
+const fmtSec=ms=>ms==null?'—':(ms/1000).toFixed(1)+' s';
 const pct=(a,c)=>a?Math.round(100*c/a)+'%':'—';
 const isActive=()=>['playing','feedback','countdown','paused'].includes(phase);
+const isUntimed=()=>mode==='practice';
+const separateMode=m=>m==='best'?'sprint':m;
+const tableList=arr=>arr.length===12?'All tables':arr.map(n=>n+'×').join(', ');
+const sortedTables=()=>[...selected].sort((a,b)=>a-b);
+const roundDate=()=>new Date().toLocaleDateString('en-AU');
+const pace=(c,ms)=>ms>=1000?c*60000/ms:null;
 function save(){try{localStorage.setItem(STORAGE,JSON.stringify(saved));$('saveNote').textContent='Progress is saved on this device. No login needed.';}catch{$('saveNote').textContent='Local storage is unavailable. Progress lasts for this page only.';}}
-function tone(ok){if(!saved.sound)return;try{audio=audio||new (window.AudioContext||window.webkitAudioContext)();if(audio.state==='suspended')audio.resume().catch(()=>{});const t=audio.currentTime;for(let [i,f] of (ok?[660,880]:[150,115]).entries()){let o=audio.createOscillator(),g=audio.createGain();o.type=ok?'sine':'triangle';o.frequency.value=f;g.gain.setValueAtTime(.0001,t+i*.07);g.gain.exponentialRampToValueAtTime(.09,t+i*.07+.015);g.gain.exponentialRampToValueAtTime(.0001,t+i*.07+.11);o.connect(g);g.connect(audio.destination);o.start(t+i*.07);o.stop(t+i*.07+.12);}}catch{}}
+function tone(ok){if(!saved.sound)return;try{audio=audio||new (window.AudioContext||window.webkitAudioContext)();if(audio.state==='suspended')audio.resume().catch(()=>{});const t=audio.currentTime;for(let [i,f] of (ok?[660,880]:[150,115]).entries()){let o=audio.createOscillator(),g=audio.createGain();o.type=ok?'sine':'triangle';o.frequency.value=f;g.gain.setValueAtTime(.0001,t+i*.06);g.gain.exponentialRampToValueAtTime(.085,t+i*.06+.015);g.gain.exponentialRampToValueAtTime(.0001,t+i*.06+.11);o.connect(g);g.connect(audio.destination);o.start(t+i*.06);o.stop(t+i*.06+.12);}}catch{}}
 function updateSound(){$('sound').textContent=saved.sound?'♪ Sound on':'♪ Sound off';$('sound').setAttribute('aria-pressed',String(!!saved.sound));}
-function bestKey(){return [mode==='best'?'sprint':mode,mode==='survival'?'lives':duration,[...selected].sort((a,b)=>a-b).join(',')].join('|');}
+function challengeKey(m,d,arr,len=practiceLength){return [separateMode(m),m==='survival'?'lives':m==='practice'?len+'q':d,arr.join(',')].join('|');}
+function bestKey(){return challengeKey(mode,duration,sortedTables());}
+function comparable(r){return r&&r.version===2&&r.entry==='enter'&&r.completed&&!r.paused&&!['practice','mastery'].includes(r.mode);}
+function recKey(r){return challengeKey(r.mode,r.duration,r.tables,r.length);}
+function pbMode(){return !['practice','mastery'].includes(mode);}
+function toggleFocus(){document.body.classList.toggle('student-focus',isActive());}
+function selectMode(key){if(isActive())return;mode=key;if(mode==='best')entryMode='enter';renderSettings();showReady();}
+function btn(parent,label,cls,pressed,action,ariaLabel){let b=document.createElement('button');b.type='button';b.textContent=label;b.className=cls;b.setAttribute('aria-pressed',String(pressed));if(ariaLabel)b.setAttribute('aria-label',ariaLabel);b.disabled=isActive();b.onclick=action;parent.append(b);return b;}
 function renderSettings(){
- $('modes').replaceChildren();for(const [key,v] of Object.entries(MODES)){let b=document.createElement('button');b.className='mode';b.type='button';b.setAttribute('aria-pressed',String(mode===key));b.innerHTML='<span class="glyph" aria-hidden="true">'+v.glyph+'</span><span>'+v.name+'</span>';b.disabled=isActive();b.onclick=()=>{mode=key;renderSettings();showReady();};$('modes').append(b);}
+ toggleFocus();
+ $('modes').replaceChildren();
+ for(const [key,v] of Object.entries(MODES)){
+  let b=btn($('modes'),'', 'mode',mode===key,()=>selectMode(key),v.name);
+  b.innerHTML='<span class="glyph" aria-hidden="true">'+v.glyph+'</span><span>'+(v.short||v.name)+'</span>';
+ }
  $('modeDesc').textContent=MODES[mode].desc;
- $('tables').replaceChildren();for(let i=1;i<=12;i++){let b=document.createElement('button');b.className='tablebtn';b.textContent=i+'×';b.setAttribute('aria-label',i+' times table');b.setAttribute('aria-pressed',String(selected.has(i)));b.disabled=isActive();b.onclick=()=>{if(selected.has(i))selected.delete(i);else selected.add(i);renderSettings();showReady();};$('tables').append(b);}
- $('allTables').textContent=selected.size===12?'Clear all':'Select all';$('allTables').disabled=isActive();$('allTables').onclick=()=>{selected=selected.size===12?new Set():new Set(Array.from({length:12},(_,i)=>i+1));renderSettings();showReady();};
- $('durationSetting').hidden=mode==='survival';$('durations').replaceChildren();for(let d of [30,60,90]){let b=document.createElement('button');b.textContent=d+' s';b.setAttribute('aria-pressed',String(duration===d));b.disabled=isActive();b.onclick=()=>{duration=d;renderSettings();showReady();};$('durations').append(b);}
- $('startBtn').disabled=isActive()||!selected.size;$('readyStart').disabled=!selected.size;$('roundSetup').textContent=(!selected.size?'No tables selected':selected.size===12?'All tables':[...selected].sort((a,b)=>a-b).map(n=>n+'×').join(', '))+' · '+(mode==='survival'?'3 lives':duration+' s');
+ $('tables').replaceChildren();
+ for(let i=1;i<=12;i++)btn($('tables'),i+'×','tablebtn',selected.has(i),()=>{selected.has(i)?selected.delete(i):selected.add(i);renderSettings();showReady();},i+' times table');
+ $('allTables').textContent=selected.size===12?'Clear all':'Select all';
+ $('allTables').disabled=isActive();$('allTables').onclick=()=>{selected=selected.size===12?new Set():new Set(PRESETS[3].tables);renderSettings();showReady();};
+ $('presets').replaceChildren();for(let p of PRESETS)btn($('presets'),p.name,'preset',p.tables.length===selected.size&&p.tables.every(x=>selected.has(x)),()=>{selected=new Set(p.tables);renderSettings();showReady();});
+ $('entryChoices').replaceChildren();
+ for(let [id,label] of [['enter','Enter'],['auto','Auto-check']]){
+  const b=btn($('entryChoices'),label,'',entryMode===id,()=>{entryMode=id;renderSettings();showReady();});
+  if(mode==='best'&&id==='auto')b.disabled=true;
+ }
+ $('entryInfo').textContent=entryMode==='enter'?'Submit with Enter. Counts towards measured recall and eligible records.':'Correct answers auto-submit. Practice only; not counted towards measured mastery or personal bests.';
+ $('durationSetting').hidden=mode==='survival';$('durationLabel').textContent=isUntimed()?'Questions':'Round length';
+ $('durations').replaceChildren();for(let d of isUntimed()?[12,24,36]:[30,60,90])btn($('durations'),d+(isUntimed()?'':' s'),'',(isUntimed()?practiceLength:duration)===d,()=>{if(isUntimed())practiceLength=d;else duration=d;renderSettings();showReady();});
+ $('startBtn').disabled=isActive()||!selected.size;$('readyStart').disabled=!selected.size;
+ $('roundSetup').textContent=(selected.size?tableList(sortedTables()):'No tables selected')+' · '+(mode==='survival'?'3 lives':isUntimed()?practiceLength+' questions':duration+' s')+' · '+(entryMode==='enter'?'Enter':'Auto-check');
 }
 function stage(id){for(const s of ['ready','countStage','gameStage','paused','results'])$(s).hidden=s!==id;}
 function setStatus(s){$('statusText').textContent=s;}
-function statReset(){$('timeLabel').textContent=mode==='survival'?'Question time':'Time left';$('timeValue').textContent=mode==='survival'?'6':duration;$('scoreValue').textContent='0';$('accuracyValue').textContent='—';$('streakLabel').textContent=mode==='survival'?'Lives':'Streak';$('streakValue').textContent=mode==='survival'?'3':'0';$('timerBar').style.width='100%';$('timerBar').classList.remove('urgent');$('timeStat').classList.remove('urgent');}
-function showReady(){if(isActive())return;phase='ready';session=null;question=null;statReset();stage('ready');$('readyLabel').textContent=MODES[mode].name;$('readyHelp').textContent=selected.size?MODES[mode].help:'Choose at least one times table to begin.';let b=saved.bests[bestKey()];$('readyBest').textContent=b?'Personal best for this challenge: '+b.correct+' correct ('+pct(b.attempts,b.correct)+')':mode==='best'?'Play your first round to set a personal best.':'Your best score is saved for each challenge.';setStatus('Ready');}
-function showTab(tab){if(tab==='progress'&&isActive()&&phase!=='paused')pause();$('play').hidden=tab!=='play';$('progress').hidden=tab!=='progress';for(const [id,sel] of [['playTab',tab==='play'],['progressTab',tab==='progress']]){$(id).classList.toggle('active',sel);$(id).setAttribute('aria-selected',sel);}if(tab==='progress')renderProgress();}
-function pool(){return [...selected].flatMap(a=>Array.from({length:12},(_,i)=>({a,b:i+1,key:a+'x'+(i+1)})));}
+function statReset(){
+ $('timeLabel').textContent=mode==='survival'?'Question time':isUntimed()?'Questions left':'Time left';
+ $('timeValue').textContent=mode==='survival'?'6':isUntimed()?practiceLength:duration;
+ $('scoreValue').textContent='0';$('accuracyValue').textContent='—';$('paceValue').textContent='—';
+ $('streakLabel').textContent=mode==='survival'?'Lives':'Streak';$('streakValue').textContent=mode==='survival'?'3':'0';
+ $('timerBar').style.width='100%';$('timerBar').classList.remove('urgent');$('timeStat').classList.remove('urgent');
+}
+function showReady(){
+ if(isActive())return;phase='ready';session=null;question=null;toggleFocus();statReset();stage('ready');
+ $('readyLabel').textContent=MODES[mode].name;
+ $('readyHelp').textContent=selected.size?MODES[mode].help:'Choose at least one times table to begin.';
+ $('demo').innerHTML=mode==='reverse'?'7 × <em>?</em> = 56':'7 × 8 = <em>?</em>';
+ let b=saved.bests[bestKey()],old=saved.earlierBests[bestKey()];
+ $('readyBest').textContent=entryMode==='auto'?'Auto-check practice · results are not used for mastery or records.':!pbMode()?'No personal-best pressure. Focus on accurate recall.':b?'Personal best: '+b.correct+' correct ('+pct(b.attempts,b.correct)+')':old?'Earlier record: '+old.correct+' correct. New measured records start with Enter.':'Set a personal best with at least 90% accuracy and no pauses.';
+ setStatus('Ready');
+}
+function showTab(tab){
+ if(tab==='progress'&&isActive()&&phase!=='paused')pause();
+ $('play').hidden=tab!=='play';$('progress').hidden=tab!=='progress';
+ for(const [id,sel] of [['playTab',tab==='play'],['progressTab',tab==='progress']]){$(id).classList.toggle('active',sel);$(id).setAttribute('aria-selected',String(sel));}
+ if(tab==='progress')renderProgress();
+}
+function pool(){return sortedTables().flatMap(a=>Array.from({length:12},(_,i)=>({a,b:i+1,key:a+'x'+(i+1)})));}
 function shuffled(a){a=[...a];for(let i=a.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
-function masteryWeight(q){let f=saved.facts[q.key],s=session.facts[q.key];if(!f&&!s)return 4;let a=(f?.a||0)+(s?.a||0),c=(f?.c||0)+(s?.c||0),ms=(f?.ms||0)+(s?.ms||0);return 1+5*(1-c/a)+Math.min(4,c?ms/c/1000:4)+(s?.a?0:1);}
+function getRecent(f){return Array.isArray(f?.recent)?f.recent:[];}
+function recentStats(recent){let n=recent.length,c=recent.filter(x=>x.ok).length,ms=recent.reduce((s,x)=>s+(x.ok?x.ms:0),0);return {n,c,avg:c?ms/c:null,days:new Set(recent.map(x=>x.day)).size};}
+function masteryWeight(q){
+ const recent=[...getRecent(saved.facts[q.key]),...getRecent(session.facts[q.key])].slice(-RECENT_LIMIT);
+ const r=recentStats(recent);if(!r.n)return 4.5;
+ return 1+7*(1-r.c/r.n)+Math.min(4,r.avg==null?4:r.avg/1000)+(r.n<3?2:0);
+}
 function nextFact(){
- if(mode==='mastery'){let p=pool().filter(q=>q.key!==lastKey);if(!p.length)p=pool();let sum=p.reduce((n,q)=>n+masteryWeight(q),0),r=Math.random()*sum;for(let q of p){r-=masteryWeight(q);if(r<=0)return q;}return p[p.length-1];}
- if(!bag.length){bag=shuffled(pool());if(bag.length>1&&bag[bag.length-1].key===lastKey)[bag[0],bag[bag.length-1]]=[bag[bag.length-1],bag[0]];}return bag.pop();
+ const eligible=pool().filter(q=>q.key!==lastKey);
+ if(mode==='mastery'||mode==='practice'){
+  const due=eligible.filter(q=>session.retries[q.key]!=null&&session.retries[q.key]<=session.attempts);
+  if(due.length){due.sort((a,b)=>session.retries[a.key]-session.retries[b.key]);delete session.retries[due[0].key];return due[0];}
+  if(mode==='mastery'){
+   const p=eligible.length?eligible:pool(),weights=p.map(masteryWeight);
+   // Rotate towards less recently seen facts as well as weak facts.
+   let sum=weights.reduce((a,b)=>a+b,0),r=Math.random()*sum;for(let i=0;i<p.length;i++){r-=weights[i];if(r<=0)return p[i];}return p[p.length-1];
+  }
+ }
+ if(!bag.length){bag=shuffled(pool());if(bag.length>1&&bag[bag.length-1].key===lastKey)[bag[0],bag[bag.length-1]]=[bag[bag.length-1],bag[0]];}
+ // A due retry may have been selected out of the bag, so prevent an immediate duplicate.
+ if(bag.length>1&&bag[bag.length-1].key===lastKey)[bag[0],bag[bag.length-1]]=[bag[bag.length-1],bag[0]];
+ if(bag.length===1&&bag[0].key===lastKey)bag=shuffled(pool().filter(q=>q.key!==lastKey));
+ return bag.pop();
 }
 function start(){
  if(isActive()||!selected.size)return;cancelAnimationFrame(frame);clearTimeout(autoTimer);
  if(saved.sound){try{audio=audio||new (window.AudioContext||window.webkitAudioContext)();audio.resume().catch(()=>{});}catch{}}
- session={mode,duration,key:bestKey(),tables:[...selected].sort((a,b)=>a-b),correct:0,attempts:0,streak:0,bestStreak:0,lives:3,totalMs:0,facts:{},elapsed:0,started:0,deadline:0,pausedAt:0,prior:saved.bests[bestKey()]||null};
- phase='countdown';bag=[];lastKey='';question=null;countdown={end:now()+3000};$('count').textContent='3';renderSettings();statReset();showTab('play');stage('countStage');setStatus('Get ready');if(innerWidth<=650)document.querySelector('.arena').scrollIntoView({block:'start',behavior:'instant'});frame=requestAnimationFrame(tick);
+ let key=bestKey();session={mode,entry:entryMode,duration,length:practiceLength,key,tables:sortedTables(),correct:0,attempts:0,streak:0,bestStreak:0,lives:3,totalMs:0,facts:{},retries:{},elapsed:0,started:0,deadline:Infinity,pausedAt:0,paused:false,unanswered:0,prior:saved.bests[key]||null,lastComparable:saved.history.find(r=>comparable(r)&&recKey(r)===key)||null,finished:false,day:roundDate(),roundId:Date.now()+'-'+Math.random().toString(36).slice(2,8)};
+ phase='countdown';bag=[];lastKey='';question=null;countdown={end:now()+3000};$('count').textContent='3';renderSettings();statReset();showTab('play');stage('countStage');setStatus('Get ready');
+ if(window.scrollTo)window.scrollTo({top:0,behavior:'instant'});
+ frame=requestAnimationFrame(tick);
 }
-function begin(){session.started=now();session.deadline=mode==='survival'?Infinity:session.started+duration*1000;newQuestion();}
+function begin(){session.started=now();session.deadline=mode==='survival'||isUntimed()?Infinity:session.started+duration*1000;newQuestion();}
 function limit(){return mode==='turbo'?Math.max(2000,10000-session.correct*500):mode==='survival'?6000:Infinity;}
-function newQuestion(){if(!session)return;if(now()>=session.deadline||session.lives<=0){finish(true);return;}let q=nextFact();lastKey=q.key;let reverse=mode==='reverse';question={...q,answer:reverse?q.b:q.a*q.b,started:now(),limit:limit(),closed:false};question.deadline=question.started+question.limit;phase='playing';stage('gameStage');$('gameLabel').textContent=reverse?'Find the missing factor':mode==='turbo'?'Question limit: '+(question.limit/1000).toFixed(1)+' s':mode==='survival'?'Keep your lives':'Multiply';$('question').innerHTML=reverse?q.a+' <span class="operator">×</span> <span class="blank">?</span> <span class="operator">=</span> '+(q.a*q.b):q.a+' <span class="operator">×</span> '+q.b+' <span class="operator">=</span> <span class="blank">?</span>';$('feedback').textContent='';$('feedback').className='feedback';$('answer').disabled=false;$('submitBtn').disabled=false;$('skipBtn').disabled=false;$('answer').value='';$('answer').focus({preventScroll:true});setStatus('Playing');updateStats(now());}
-function record(key,correct,ms){let f=session.facts[key]||(session.facts[key]={a:0,c:0,ms:0});f.a++;session.attempts++;if(correct){f.c++;f.ms+=ms;session.correct++;session.totalMs+=ms;session.streak++;session.bestStreak=Math.max(session.bestStreak,session.streak);}else{session.streak=0;if(mode==='survival')session.lives--;}}
+function exhausted(t){return t>=session.deadline||session.lives<=0||isUntimed()&&session.attempts>=session.length;}
+function newQuestion(carry=null){
+ if(!session||session.finished)return;if(exhausted(now())){finish(true);return;}
+ let q=nextFact();lastKey=q.key;let reverse=mode==='reverse';question={...q,answer:reverse?q.b:q.a*q.b,started:now(),limit:limit(),closed:false};question.deadline=question.started+question.limit;
+ phase='playing';stage('gameStage');$('gameLabel').textContent=reverse?'Find the missing factor':isUntimed()?'Practise at your own pace':mode==='survival'?'Keep your lives':'Multiply';
+ $('question').innerHTML=reverse?q.a+' <span class="operator">×</span> <span class="blank">?</span> <span class="operator">=</span> '+(q.a*q.b):q.a+' <span class="operator">×</span> '+q.b+' <span class="operator">=</span> <span class="blank">?</span>';
+ $('feedback').className=carry?'feedback good'+(carry.milestone?' streak-flash':''):'feedback';$('feedback').textContent=carry?carry.text:'';
+ $('inputHint').innerHTML=entryMode==='enter'?'Type your answer and press <span class="key">Enter</span> to submit.':'Correct answers auto-check. Press <span class="key">Enter</span> to submit another answer.';
+ $('answer').disabled=false;$('submitBtn').disabled=false;$('skipBtn').disabled=false;$('answer').value='';$('answer').focus({preventScroll:true});setStatus('Playing');updateStats(now());
+}
+function record(key,correct,ms){
+ let f=session.facts[key]||(session.facts[key]={a:0,c:0,ms:0,recent:[]});
+ f.a++;session.attempts++;f.recent.push({ok:correct,ms:correct?ms:0,day:session.day,round:session.roundId});f.recent=f.recent.slice(-RECENT_LIMIT);
+ if(correct){f.c++;f.ms+=ms;session.correct++;session.totalMs+=ms;session.streak++;session.bestStreak=Math.max(session.bestStreak,session.streak);}
+ else{session.streak=0;if(mode==='survival')session.lives--;}
+ if(['mastery','practice'].includes(mode)&&(!correct||ms>4000))session.retries[key]=session.attempts+3;
+}
 function answer(kind='submit'){
- if(phase!=='playing'||!question||question.closed)return;let t=now();if(t>=session.deadline){finish(true);return;}if(t>=question.deadline)kind='timeout';let raw=$('answer').value.trim();if(kind==='submit'&&!raw)return;clearTimeout(autoTimer);question.closed=true;
- let correct=kind==='submit'&&Number(raw)===question.answer,ms=Math.max(0,t-question.started);record(question.key,correct,ms);phase='feedback';$('answer').disabled=true;$('submitBtn').disabled=true;$('skipBtn').disabled=true;
- $('feedback').className='feedback '+(correct?'good':'bad');$('feedback').textContent=correct?'✓ Correct!  '+fmtSec(ms):((kind==='timeout'?'Time’s up.':kind==='skip'?'Skipped.':'Not quite.')+' Answer: '+question.answer);
- tone(correct);session.nextAt=t+(correct?260:900);updateStats(t);
+ if(phase!=='playing'||!question||question.closed)return;
+ let t=now();if(t>=session.deadline){session.unanswered=1;finish(true);return;}if(t>=question.deadline)kind='timeout';
+ let raw=$('answer').value.trim();if(kind==='submit'&&!raw)return;clearTimeout(autoTimer);question.closed=true;
+ let correct=kind==='submit'&&Number(raw)===question.answer;
+ let ms=Math.max(0,t-question.started);record(question.key,correct,ms);tone(correct);
+ if(correct){
+  const milestone=session.streak>0&&session.streak%5===0;
+  updateStats(t);
+  if(exhausted(t)){finish(true);return;}
+  // No artificial delay between correct questions: the student can type immediately.
+  newQuestion({text:'✓ Correct! '+fmtSec(ms)+(milestone?' · '+session.streak+' in a row!':''),milestone});
+ }else{
+  phase='feedback';$('answer').disabled=true;$('submitBtn').disabled=true;$('skipBtn').disabled=true;
+  $('feedback').className='feedback bad';$('feedback').textContent=(kind==='timeout'?'Time’s up.':kind==='skip'?'Skipped.':'Not quite.')+' Answer: '+question.answer;
+  session.nextAt=t+820;updateStats(t);
+ }
 }
 function updateStats(t){
- if(!session)return;let remaining=mode==='survival'?Math.max(0,phase==='feedback'?0:question?.deadline-t):Math.max(0,session.deadline-t);
- if(mode==='survival'){if(!Number.isFinite(remaining))remaining=6000;$('timeLabel').textContent='Question time';}else $('timeLabel').textContent='Time left';
- $('timeValue').textContent=Math.ceil(remaining/1000);$('timeStat').classList.toggle('urgent',remaining<=5000&&mode!=='survival'||remaining<=2000&&mode==='survival');
- let portion=mode==='survival'?remaining/6000:remaining/(duration*1000);if(mode==='turbo'&&question&&phase==='playing'){let qleft=Math.max(0,question.deadline-t);portion=qleft/question.limit;$('gameLabel').textContent='Question time: '+(qleft/1000).toFixed(1)+' s';}
- $('timerBar').style.width=(Math.max(0,Math.min(1,portion))*100)+'%';$('timerBar').classList.toggle('urgent',portion<.18);$('scoreValue').textContent=session.correct;$('accuracyValue').textContent=pct(session.attempts,session.correct);$('streakLabel').textContent=mode==='survival'?'Lives':'Streak';$('streakValue').textContent=mode==='survival'?session.lives:session.streak;
- $('race').hidden=mode!=='best';if(mode==='best'){let prior=session.prior;if(!prior){$('raceText').textContent='Setting your first personal best';$('raceBar').style.width='0%';}else{let elapsed=Math.min(duration*1000,Math.max(0,t-session.started));let pace=prior.correct*elapsed/(duration*1000);let diff=session.correct-Math.floor(pace);$('raceText').textContent=diff>=0?'+'+diff+' vs best pace':diff+' vs best pace';$('raceBar').style.width=Math.min(100,100*session.correct/Math.max(1,prior.correct))+'%';}}
+ if(!session)return;
+ let elapsed=session.started?Math.max(0,t-session.started):0;
+ let remaining=mode==='survival'?Math.max(0,phase==='feedback'?0:question?.deadline-t):isUntimed()?Math.max(0,session.length-session.attempts):Math.max(0,session.deadline-t);
+ if(!Number.isFinite(remaining))remaining=mode==='survival'?6000:0;
+ $('timeLabel').textContent=mode==='survival'?'Question time':isUntimed()?'Questions left':'Time left';
+ $('timeValue').textContent=isUntimed()?remaining:Math.ceil(remaining/1000);
+ $('timeStat').classList.toggle('urgent',!isUntimed()&&(mode==='survival'?remaining<=2000:remaining<=5000));
+ let portion=isUntimed()?remaining/session.length:mode==='survival'?remaining/6000:remaining/(duration*1000);
+ if(mode==='turbo'&&question&&phase==='playing'){let qleft=Math.max(0,question.deadline-t);portion=qleft/question.limit;$('gameLabel').textContent='Question time: '+(qleft/1000).toFixed(1)+' s';}
+ $('timerBar').style.width=(Math.max(0,Math.min(1,portion))*100)+'%';$('timerBar').classList.toggle('urgent',!isUntimed()&&portion<.18);
+ $('scoreValue').textContent=session.correct;$('accuracyValue').textContent=pct(session.attempts,session.correct);
+ $('paceValue').textContent=isUntimed()||elapsed<3000?'—':pace(session.correct,elapsed).toFixed(1);
+ $('streakLabel').textContent=mode==='survival'?'Lives':'Streak';$('streakValue').textContent=mode==='survival'?session.lives:session.streak;
+ $('race').hidden=mode!=='best';
+ if(mode==='best'){
+  let prior=session.prior;if(!prior){$('raceText').textContent='Set your first eligible personal best';$('raceBar').style.width='0%';}
+  else{let ghost=prior.correct*Math.min(duration*1000,elapsed)/(duration*1000),diff=session.correct-Math.floor(ghost);$('raceText').textContent=(diff>=0?'+':'')+diff+' vs best pace · target '+prior.correct;$('raceBar').style.width=Math.min(100,100*session.correct/Math.max(1,prior.correct))+'%';}
+ }
 }
-function tick(t){if(phase==='countdown'){let n=Math.ceil((countdown.end-t)/1000);if(n<=0)begin();else $('count').textContent=n;}else if(phase==='playing'){if(t>=session.deadline){finish(true);return;}if(t>=question.deadline)answer('timeout');else updateStats(t);}else if(phase==='feedback'){if(t>=session.deadline||session.lives<=0&&t>=session.nextAt){finish(true);return;}if(t>=session.nextAt)newQuestion();else updateStats(t);}if(['countdown','playing','feedback'].includes(phase))frame=requestAnimationFrame(tick);}
-function pause(){if(!['playing','feedback','countdown'].includes(phase))return;clearTimeout(autoTimer);cancelAnimationFrame(frame);pausedFrom=phase;session.pausedAt=now();phase='paused';stage('paused');setStatus('Paused');}
-function resume(){if(phase!=='paused')return;let dt=now()-session.pausedAt;phase=pausedFrom;if(phase==='countdown'){countdown.end+=dt;stage('countStage');}else{session.started+=dt;session.deadline+=dt;if(question){question.started+=dt;question.deadline+=dt;}if(phase==='feedback')session.nextAt+=dt;stage('gameStage');if(phase==='playing'){$('answer').focus({preventScroll:true});$('answer').dispatchEvent(new Event('input'));}}setStatus('Playing');frame=requestAnimationFrame(tick);}
-function mergeFacts(target,source){for(let [k,v] of Object.entries(source)){let d=target[k]||(target[k]={a:0,c:0,ms:0});d.a+=v.a;d.c+=v.c;d.ms+=v.ms;}}
-function finish(completed){if(!session||phase==='results')return;let wasPaused=phase==='paused',t=wasPaused?session.pausedAt:now();clearTimeout(autoTimer);cancelAnimationFrame(frame);let elapsed=session.started?Math.max(0,t-session.started):0;if(mode!=='survival')elapsed=Math.min(elapsed,duration*1000);session.elapsed=elapsed;let old=saved.bests[session.key],pb=completed&&session.correct>0&&(!old||session.correct>old.correct||session.correct===old.correct&&session.attempts<old.attempts);
- let rec={mode:session.mode,tables:session.tables,duration:session.duration,correct:session.correct,attempts:session.attempts,avg:session.correct?session.totalMs/session.correct:null,elapsed,streak:session.bestStreak,completed,date:new Date().toISOString()};
- if(session.attempts){if(mode!=='reverse')mergeFacts(saved.facts,session.facts);saved.lastFacts=session.facts;saved.lastMode=mode;saved.history=[rec,...saved.history].slice(0,60);if(pb)saved.bests[session.key]=rec;save();}
- phase='results';stage('results');renderSettings();$('resultMode').textContent=MODES[mode].name;$('resultHeading').textContent=completed?'Round complete!':'Practice complete!';$('resultScore').textContent=session.correct;$('resultAccuracy').textContent=pct(session.attempts,session.correct);$('resultRate').textContent=elapsed>=1000?(session.correct*60000/elapsed).toFixed(1):'—';$('resultAvg').textContent=fmtSec(rec.avg);$('bestNotice').textContent=pb?'★ New personal best!':completed&&old?'Personal best: '+old.correct+' correct':completed?'Keep practising to build your recall.':'Ended early · not eligible for a personal best';$('resultDetail').textContent=session.attempts+' attempts · longest streak '+session.bestStreak+' · '+Math.round(elapsed/1000)+' s';setStatus(completed?'Complete':'Ended');if(completed&&mode!=='survival'){$('timeValue').textContent='0';$('timerBar').style.width='0%';}
+function tick(t){
+ if(phase==='countdown'){let n=Math.ceil((countdown.end-t)/1000);if(n<=0)begin();else $('count').textContent=n;}
+ else if(phase==='playing'){
+  if(t>=session.deadline){session.unanswered=1;finish(true);return;}
+  if(t>=question.deadline)answer('timeout');else updateStats(t);
+ }else if(phase==='feedback'){
+  if(t>=session.deadline){finish(true);return;}
+  if(t>=session.nextAt)newQuestion();else updateStats(t);
+ }
+ if(['countdown','playing','feedback'].includes(phase))frame=requestAnimationFrame(tick);
 }
-function endRound(){if(!isActive())return;if(phase==='countdown'||phase==='paused'&&pausedFrom==='countdown'){cancelAnimationFrame(frame);phase='ready';renderSettings();showReady();return;}finish(false);}
-function cachedFact(key){return (gridScope==='last'?saved.lastFacts:saved.facts)?.[key];}
+function pause(){
+ if(!['playing','feedback','countdown'].includes(phase))return;
+ clearTimeout(autoTimer);cancelAnimationFrame(frame);pausedFrom=phase;session.pausedAt=now();
+ if(phase!=='countdown')session.paused=true;
+ phase='paused';stage('paused');$('pauseHelp').textContent=pbMode()?'Your timer is paused. This round remains useful practice, but a pause during play excludes it from personal bests.':'Your timer is paused.';
+ setStatus('Paused');
+}
+function resume(){
+ if(phase!=='paused')return;let dt=now()-session.pausedAt;phase=pausedFrom;
+ if(phase==='countdown'){countdown.end+=dt;stage('countStage');setStatus('Get ready');}
+ else{session.started+=dt;session.deadline+=dt;if(question){question.started+=dt;question.deadline+=dt;}if(phase==='feedback')session.nextAt+=dt;stage('gameStage');if(phase==='playing'){$('answer').focus({preventScroll:true});$('answer').dispatchEvent(new Event('input'));}setStatus('Playing');}
+ frame=requestAnimationFrame(tick);
+}
+function mergeFacts(target,source){
+ for(let [k,v] of Object.entries(source)){let d=target[k]||(target[k]={a:0,c:0,ms:0,recent:[]});d.a+=v.a;d.c+=v.c;d.ms+=v.ms;d.recent=[...getRecent(d),...getRecent(v)].slice(-RECENT_LIMIT);}
+}
+function qualifies(r){return comparable(r)&&r.correct>0&&r.attempts>0&&r.correct/r.attempts>=REQUIRED_ACCURACY;}
+function isBetter(r,b){return !b||r.correct>b.correct||(r.correct===b.correct&&(r.correct/r.attempts>b.correct/b.attempts||(r.correct/r.attempts===b.correct/b.attempts&&r.avg<b.avg)));}
+function finish(completed){
+ if(!session||session.finished)return;session.finished=true;
+ let t=phase==='paused'?session.pausedAt:now();clearTimeout(autoTimer);cancelAnimationFrame(frame);
+ let elapsed=session.started?Math.max(0,t-session.started):0;if(mode!=='survival'&&!isUntimed())elapsed=Math.min(elapsed,duration*1000);session.elapsed=elapsed;
+ let rec={version:2,mode:session.mode,entry:session.entry,tables:session.tables,duration:session.duration,length:session.length,correct:session.correct,attempts:session.attempts,avg:session.correct?session.totalMs/session.correct:null,elapsed,streak:session.bestStreak,completed,paused:session.paused,unanswered:session.unanswered,date:new Date().toISOString()};
+ let old=saved.bests[session.key],eligible=qualifies(rec),pb=eligible&&isBetter(rec,old);
+ rec.eligible=eligible;rec.personalBest=pb;
+ // A pause may let a student recall an already-presented fact off the clock.
+ // Keep the round visible, but do not include it in measured mastery.
+ let measured=rec.entry==='enter'&&!rec.paused&&rec.mode!=='reverse';
+ if(session.attempts){
+  if(measured)mergeFacts(saved.facts,session.facts);
+  saved.lastFacts=session.facts;saved.lastMode=mode;saved.lastMeta={legacy:false,measured,entry:rec.entry,paused:rec.paused};
+  saved.history=[rec,...saved.history].slice(0,100);
+  if(pb)saved.bests[session.key]=rec;save();
+ }
+ phase='results';stage('results');renderSettings();
+ $('resultMode').textContent=MODES[mode].name;$('resultHeading').textContent=completed?'Round complete!':'Practice complete!';$('resultScore').textContent=session.correct;
+ $('resultAccuracy').textContent=pct(session.attempts,session.correct);$('resultRate').textContent=isUntimed()?'—':pace(session.correct,elapsed)==null?'—':pace(session.correct,elapsed).toFixed(1);$('resultAvg').textContent=fmtSec(rec.avg);
+ $('bestNotice').textContent=pb?'★ New personal best!':!pbMode()?'Focus on accurate recall.':!completed?'Ended early · not eligible for a personal best':rec.entry!=='enter'?'Auto-check practice · no personal best':rec.paused?'Paused practice · no personal best':!eligible?'Aim for 90% accuracy to qualify for a personal best.':old?'Personal best: '+old.correct+' correct':'Keep practising.';
+ $('resultDetail').textContent=session.attempts+' attempts · longest streak '+session.bestStreak+' · '+Math.round(elapsed/1000)+' s'+(session.unanswered?' · final question not submitted':'');
+ let prev=session.lastComparable,rate=pace(rec.correct,elapsed),prevRate=prev?pace(prev.correct,prev.elapsed):null;
+ if(comparable(rec)&&prev&&rate!=null&&prevRate!=null){let diff=rate-prevRate,acc=100*(rec.correct/Math.max(1,rec.attempts)-prev.correct/Math.max(1,prev.attempts));$('resultComparison').textContent=(diff>=0?'+':'')+diff.toFixed(1)+' correct/min · '+(acc>=0?'+':'')+Math.round(acc)+' percentage points vs previous comparable round';}
+ else $('resultComparison').textContent=measured?'Measured recall updated.':rec.entry==='auto'||rec.paused?'Saved as practice only.':mode==='reverse'?'Missing-factor results saved separately.':'';
+ setStatus(completed?'Complete':'Ended');
+ $('scoreValue').textContent=rec.correct;$('accuracyValue').textContent=pct(rec.attempts,rec.correct);$('paceValue').textContent=rate==null||isUntimed()?'—':rate.toFixed(1);
+ if(completed){$('timeValue').textContent='0';$('timerBar').style.width='0%';}
+}
+function endRound(){
+ if(!isActive())return;
+ if(phase==='countdown'||phase==='paused'&&pausedFrom==='countdown'){cancelAnimationFrame(frame);phase='ready';renderSettings();showReady();return;}
+ finish(false);
+}
+function classify(f,measured){
+ if(!f)return {cls:'none',label:'Not practised',avg:null,n:0,c:0,days:0};
+ if(!measured)return {cls:'unassessed',label:'Practice only',avg:f.c?f.ms/f.c:null,n:f.a,c:f.c,days:0};
+ let r=recentStats(getRecent(f));if(!r.n)return {cls:'none',label:'Not yet measured',avg:null,...r};
+ let cls,label,acc=r.c/r.n;
+ if(acc<.8){cls='miss';label='Frequently incorrect';}
+ else if(r.avg!=null&&r.avg>4000){cls='slow';label='Accurate but slow';}
+ else if(r.n>=5&&acc>=.9&&r.avg!=null&&r.avg<=2000&&r.days>=2){cls='retained';label='Retained across days';}
+ else if(r.n>=3&&acc>=.9&&r.avg!=null&&r.avg<=2000){cls='fast';label='Consistently fast';}
+ else{cls='building';label='Developing recall';}
+ return {cls,label,...r};
+}
+function makeLegend(measured){
+ const items=measured?[['none','Not practised'],['miss','Below 80% accuracy'],['slow','Slow: >4 s'],['building','Developing'],['fast','Fast: 3+ trials'],['retained','Retained: 5+ trials, 2+ days']]:[['none','Not practised'],['unassessed','Practice data (not mastery)']];
+ $('legend').replaceChildren();for(let [cls,label] of items){let item=document.createElement('span'),swatch=document.createElement('i');swatch.className='swatch cell-'+cls;item.append(swatch,document.createTextNode(label));$('legend').append(item);}
+}
+function tryLabel(r){return MODES[r.mode]?.name||r.mode||'Practice';}
+function trendGroups(){
+ let groups=new Map();for(let r of saved.history){if(!comparable(r))continue;let key=recKey(r);if(!groups.has(key))groups.set(key,{label:(separateMode(r.mode)==='sprint'?'Sprint / PB':tryLabel(r))+' · '+tableList(r.tables)+' · '+(r.mode==='survival'?'3 lives':r.duration+' s'),rows:[]});groups.get(key).rows.push(r);}
+ return groups;
+}
+function renderTrend(){
+ const groups=trendGroups(),sel=$('trendSelect');sel.replaceChildren();
+ if(!groups.size){sel.hidden=true;$('trendNote').textContent='Complete two comparable measured rounds to chart your progress. Paused, auto-check and adaptive rounds are not compared.';$('trendCharts').replaceChildren();return;}
+ sel.hidden=false;if(!groups.has(trendKey))trendKey=groups.keys().next().value;
+ for(let [key,g] of groups){let opt=document.createElement('option');opt.value=key;opt.textContent=g.label;sel.append(opt);}sel.value=trendKey;
+ let rows=groups.get(trendKey).rows.slice(0,10).reverse(),first=rows[0],last=rows[rows.length-1];
+ let firstP=pace(first.correct,first.elapsed),lastP=pace(last.correct,last.elapsed);
+ $('trendNote').textContent=rows.length===1?'One comparable round recorded. Repeat this challenge to see a trend.':rows.length+' comparable rounds · '+(lastP-firstP>=0?'+':'')+(lastP-firstP).toFixed(1)+' correct/min · '+(100*(last.correct/Math.max(1,last.attempts)-first.correct/Math.max(1,first.attempts))>=0?'+':'')+Math.round(100*(last.correct/Math.max(1,last.attempts)-first.correct/Math.max(1,first.attempts)))+' percentage points accuracy since first shown round';
+ $('trendCharts').replaceChildren();
+ for(let kind of ['speed','accuracy']){
+  let vals=rows.map(r=>kind==='speed'?pace(r.correct,r.elapsed)||0:r.attempts?100*r.correct/r.attempts:0);
+  let max=kind==='accuracy'?100:Math.max(10,Math.ceil(Math.max(...vals)/10)*10);
+  let card=document.createElement('div');card.className='chart-card'+(kind==='accuracy'?' chart-accuracy':'');
+  let title=document.createElement('h4');title.textContent=kind==='speed'?'Correct answers per minute':'Accuracy (%)';card.append(title);
+  let caption=document.createElement('p');caption.className='chart-caption';caption.textContent=kind==='accuracy'?'Scale 0–100% · dashed line: 90% record target':'Scale 0–'+max+' correct/min';card.append(caption);
+  let chart=document.createElement('div');chart.className='chart-bars';chart.setAttribute('role','img');chart.setAttribute('aria-label',title.textContent+': '+vals.map((v,i)=>'round '+(i+1)+', '+v.toFixed(1)).join('; '));
+  vals.forEach((v,i)=>{let col=document.createElement('div'),track=document.createElement('div'),bar=document.createElement('div'),label=document.createElement('span'),run=document.createElement('span');col.className='chart-column';track.className='chart-track';bar.className='value-bar';bar.style.height=Math.max(1,v/max*100)+'%';label.className='chart-top';label.textContent=kind==='speed'?v.toFixed(1):Math.round(v)+'%';run.className='chart-run';run.textContent='R'+(i+1);col.title=(rows[i].date?new Date(rows[i].date).toLocaleDateString('en-AU'):'')+' · '+label.textContent;if(kind==='accuracy'){let bm=document.createElement('div');bm.className='benchmark';track.append(bm);}track.append(bar);col.append(label,track,run);chart.append(col);});card.append(chart);$('trendCharts').append(card);
+ }
+}
 function renderProgress(){
- let data=(gridScope==='last'?saved.lastFacts:saved.facts)||{},vals=Object.values(data),attempts=vals.reduce((s,f)=>s+f.a,0),correct=vals.reduce((s,f)=>s+f.c,0),ms=vals.reduce((s,f)=>s+f.ms,0);
- $('sessionGrid').setAttribute('aria-pressed',String(gridScope==='last'));$('totalGrid').setAttribute('aria-pressed',String(gridScope==='total'));for(const id of ['sessionGrid','totalGrid'])$(id).style.borderColor=$(id).getAttribute('aria-pressed')==='true'?'var(--mint)':'var(--line)';
- $('gridIntro').textContent=gridScope==='last'&&saved.lastMode==='reverse'?'Last round: missing-factor recall (not included in the product recall totals). Choose a cell for details.':'Each cell shows the average time for correct product answers. Choose a cell to see its accuracy and attempts.';$('summaryFacts').textContent=vals.length+' / 144';$('summaryCorrect').textContent=correct;$('summaryAccuracy').textContent=pct(attempts,correct);$('summarySpeed').textContent=fmtSec(correct?ms/correct:null);
+ const earlier=Object.keys(saved.earlierFacts||{}).length>0;$('earlierGrid').hidden=!earlier;
+ if(gridScope==='earlier'&&!earlier)gridScope='total';
+ let data=gridScope==='last'?saved.lastFacts:gridScope==='earlier'?saved.earlierFacts:saved.facts;
+ data=data||{};
+ let measured=gridScope==='total'||gridScope==='last'&&saved.lastMeta?.measured===true;
+ let vals=Object.values(data),attempts=vals.reduce((s,f)=>s+f.a,0),correct=vals.reduce((s,f)=>s+f.c,0),ms=vals.reduce((s,f)=>s+f.ms,0);
+ for(const [id,scope] of [['sessionGrid','last'],['totalGrid','total'],['earlierGrid','earlier']]){$(id).setAttribute('aria-pressed',String(gridScope===scope));$(id).style.borderColor=gridScope===scope?'var(--mint)':'var(--line)';}
+ $('summaryFacts').textContent=vals.length+' / 144';$('summaryCorrect').textContent=correct;$('summaryAccuracy').textContent=pct(attempts,correct);$('summarySpeed').textContent=fmtSec(correct?ms/correct:null);
+ $('gridIntro').textContent=measured?'Colours use the latest 8 measured attempts per fact. Green requires 3+ attempts, at least 90% accuracy and an average of 2 s or less. Blue additionally requires 5+ attempts across at least 2 days.':'Earlier, auto-check, paused or missing-factor practice is shown separately. It does not count towards measured multiplication mastery.';
+ makeLegend(measured);
  let table=$('heatmap');table.replaceChildren();let head=document.createElement('tr');for(let i=0;i<=12;i++){let th=document.createElement('th');th.scope='col';th.textContent=i||'×';head.append(th);}table.append(head);
- for(let a=1;a<=12;a++){let tr=document.createElement('tr'),th=document.createElement('th');th.scope='row';th.textContent=a;tr.append(th);for(let b=1;b<=12;b++){let td=document.createElement('td'),btn=document.createElement('button'),f=data[a+'x'+b],avg=f?.c?f.ms/f.c:null;let cls=!f?'none':f.c/f.a<.8?'miss':avg<=2000?'fast':avg<=4000?'building':'slow';btn.className='cell-'+cls;btn.textContent=!f?'·':avg===null?'×':(avg/1000).toFixed(1);let detail=(gridScope==='last'&&saved.lastMode==='reverse'?a+' × ? = '+a*b+' (answer '+b+')':a+' × '+b+' = '+a*b)+' · '+(f?f.c+' of '+f.a+' correct ('+pct(f.a,f.c)+') · average correct time '+fmtSec(avg):'Not practised yet');btn.title=detail;btn.setAttribute('aria-label',detail);btn.onclick=()=>{$('gridDetail').textContent=detail;};td.append(btn);tr.append(td);}table.append(tr);}
- $('gridDetail').textContent='Select a fact to explore its performance.';
- let ranks=[];for(let a=1;a<=12;a++){let fs=Array.from({length:12},(_,i)=>data[a+'x'+(i+1)]).filter(Boolean);if(!fs.length)continue;let aCount=fs.reduce((s,f)=>s+f.a,0),cCount=fs.reduce((s,f)=>s+f.c,0),time=fs.reduce((s,f)=>s+f.ms,0);ranks.push({a,score:8*(1-cCount/aCount)+(cCount?time/cCount/1000:5)});}ranks.sort((a,b)=>b.score-a.score);recommendation=ranks.slice(0,2).map(r=>r.a);
- $('recommendTitle').textContent=recommendation.length?'Recommended focus: '+recommendation.map(x=>x+'×').join(' and '):'Build your recall';$('recommendText').textContent=recommendation.length?'Based on your least accurate and slower practised tables. Try another round in Mastery mode.':'Complete a round to get a personalised practice suggestion.';$('practiseBtn').disabled=isActive();
- let h=$('history');h.replaceChildren();if(!saved.history.length){let p=document.createElement('p');p.className='empty';p.textContent='No completed practice rounds yet.';h.append(p);}else{let t=document.createElement('table');t.innerHTML='<thead><tr><th>Mode</th><th>Tables</th><th>Correct</th><th>Accuracy</th><th>Correct / min</th><th>Avg. time</th></tr></thead>';let body=document.createElement('tbody');for(let r of saved.history.slice(0,10)){let tr=document.createElement('tr');for(let v of [MODES[r.mode]?.name+(r.completed?'':' (early)'),r.tables.length===12?'All':r.tables.join(', '),r.correct,pct(r.attempts,r.correct),r.elapsed>=1000?(r.correct*60000/r.elapsed).toFixed(1):'—',fmtSec(r.avg)]){let td=document.createElement('td');td.textContent=v;tr.append(td);}body.append(tr);}t.append(body);h.append(t);}
+ for(let a=1;a<=12;a++){
+  let tr=document.createElement('tr'),th=document.createElement('th');th.scope='row';th.textContent=a;tr.append(th);
+  for(let b=1;b<=12;b++){
+   let td=document.createElement('td'),button=document.createElement('button'),f=data[a+'x'+b],status=classify(f,measured);
+   button.className='cell-'+status.cls;button.textContent=!f?'·':status.avg===null?'×':(status.avg/1000).toFixed(1);
+   let expression=gridScope==='last'&&saved.lastMode==='reverse'?a+' × ? = '+a*b+' (answer '+b+')':a+' × '+b+' = '+a*b;
+   let detail=expression+' · '+status.label+(f?' · '+status.c+' of '+status.n+' correct ('+pct(status.n,status.c)+') · avg '+fmtSec(status.avg)+(measured?' · '+status.days+' practice day'+(status.days===1?'':'s'):''):'');
+   button.title=detail;button.setAttribute('aria-label',detail);button.onclick=()=>{$('gridDetail').textContent=detail;};td.append(button);tr.append(td);
+  }table.append(tr);
+ }
+ $('gridDetail').textContent='Select a fact for its accuracy, recall time and evidence.';
+ // Use measured totals even when the student is viewing older or automatic rounds.
+ let ranks=Object.entries(saved.facts).map(([key,f])=>{let r=recentStats(getRecent(f));return {key,r,weight:r.n?8*(1-r.c/r.n)+(r.avg==null?6:r.avg/1000)+(r.n<3?1:0):0};}).filter(x=>x.r.n);
+ ranks.sort((a,b)=>b.weight-a.weight);recommendedFacts=ranks.filter(x=>x.r.c/x.r.n<.9||x.r.avg>2000||x.r.n<3).slice(0,4);
+ recommendation=[...new Set(recommendedFacts.map(r=>Number(r.key.split('x')[0])))].slice(0,3);
+ $('recommendTitle').textContent=recommendation.length?'Practise these facts':'Build your recall';
+ $('recommendText').textContent=recommendation.length?recommendedFacts.map(r=>r.key.replace('x',' × ')).join(', ')+' · Mastery mode will prioritise weaker facts.':vals.length?'Keep practising different tables to collect more evidence.':'Complete a measured round using Enter to get a personalised recommendation.';
+ $('practiseBtn').disabled=isActive();renderTrend();
+ let h=$('history');h.replaceChildren();
+ if(!saved.history.length){let p=document.createElement('p');p.className='empty';p.textContent='No practice rounds yet.';h.append(p);}
+ else{
+  let t=document.createElement('table');t.innerHTML='<thead><tr><th>Mode</th><th>Tables</th><th>Correct</th><th>Accuracy</th><th>Correct / min</th><th>Avg. time</th><th>Record type</th></tr></thead>';
+  let body=document.createElement('tbody');for(let r of saved.history.slice(0,12)){
+   let tr=document.createElement('tr'),p=pace(r.correct,r.elapsed);
+   let type=r.legacy?'Earlier v1.0':r.personalBest?'★ Personal best':r.entry==='auto'?'Auto-check':r.paused?'Paused practice':r.mode==='reverse'?'Missing-factor':!r.completed?'Ended early':'Measured';
+   for(let v of [tryLabel(r),tableList(r.tables||[]),r.correct,pct(r.attempts,r.correct),r.mode==='practice'||p==null?'—':p.toFixed(1),fmtSec(r.avg),type]){let td=document.createElement('td');td.textContent=v;tr.append(td);}body.append(tr);
+  }t.append(body);h.append(t);
+ }
 }
-$('answer').addEventListener('input',()=>{if(phase!=='playing')return;let el=$('answer');el.value=el.value.replace(/[^0-9]/g,'').slice(0,3);clearTimeout(autoTimer);if(el.value&&Number(el.value)===question.answer){const q=question;autoTimer=setTimeout(()=>{if(phase==='playing'&&question===q&&Number(el.value)===q.answer)answer();},65);}});
+$('answer').addEventListener('input',()=>{
+ if(phase!=='playing')return;let el=$('answer');el.value=el.value.replace(/[^0-9]/g,'').slice(0,3);clearTimeout(autoTimer);
+ if(entryMode==='auto'&&el.value&&Number(el.value)===question.answer){const q=question;autoTimer=setTimeout(()=>{if(phase==='playing'&&question===q&&Number(el.value)===q.answer)answer();},200);}
+});
 $('answerForm').addEventListener('submit',e=>{e.preventDefault();answer();});
 $('skipBtn').onclick=()=>answer('skip');$('startBtn').onclick=start;$('readyStart').onclick=start;$('replayBtn').onclick=start;$('pauseBtn').onclick=pause;$('resumeBtn').onclick=resume;$('endBtn').onclick=endRound;$('endPaused').onclick=endRound;
-$('playTab').onclick=()=>showTab('play');$('progressTab').onclick=()=>showTab('progress');$('showProgress').onclick=()=>{gridScope='last';showTab('progress');};$('sessionGrid').onclick=()=>{gridScope='last';renderProgress();};$('totalGrid').onclick=()=>{gridScope='total';renderProgress();};
-$('practiseBtn').onclick=()=>{if(isActive())return;mode='mastery';if(recommendation.length)selected=new Set(recommendation);renderSettings();showReady();showTab('play');};
-$('resetHistory').onclick=()=>{if(isActive()){alert('End your current round before clearing progress.');return;}if(confirm('Clear all saved practice and personal bests on this device?')){saved={facts:{},bests:{},history:[],lastFacts:{},sound:saved.sound};save();renderProgress();showReady();}};
+$('changeChallenge').onclick=()=>{showReady();showTab('play');};
+$('playTab').onclick=()=>showTab('play');$('progressTab').onclick=()=>showTab('progress');$('showProgress').onclick=()=>{gridScope='last';showTab('progress');};$('sessionGrid').onclick=()=>{gridScope='last';renderProgress();};$('totalGrid').onclick=()=>{gridScope='total';renderProgress();};$('earlierGrid').onclick=()=>{gridScope='earlier';renderProgress();};
+$('trendSelect').onchange=()=>{trendKey=$('trendSelect').value;renderTrend();};
+$('practiseBtn').onclick=()=>{if(isActive())return;mode='mastery';entryMode='enter';if(recommendation.length)selected=new Set(recommendation);renderSettings();showReady();showTab('play');};
+$('resetHistory').onclick=()=>{if(isActive()){alert('End your current round before clearing progress.');return;}if(confirm('Clear all saved practice, earlier results and personal bests on this device?')){saved=fresh(saved.sound);gridScope='total';trendKey='';save();renderProgress();showReady();}};
 $('sound').onclick=()=>{saved.sound=!saved.sound;updateSound();save();if(saved.sound)tone(true);};
-$('fullscreen').onclick=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else if(document.documentElement.requestFullscreen)await document.documentElement.requestFullscreen();else alert('Full screen is not available in this browser.');}catch{alert('Full screen is not available in this preview. Open the HTML file in a browser.');}};
+$('fullscreen').onclick=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else if(document.documentElement.requestFullscreen)await document.documentElement.requestFullscreen();else alert('Full screen is not available in this browser.');}catch{alert('Full screen is not available in this preview. Open the game in a browser.');}};
 document.addEventListener('fullscreenchange',()=>$('fullscreen').textContent=document.fullscreenElement?'⛶ Exit full screen':'⛶ Full screen');
-document.addEventListener('keydown',e=>{if(e.key==='Escape'&&phase==='playing')pause();});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&['playing','feedback'].includes(phase))pause();});
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&['playing','feedback','countdown'].includes(phase))pause();});
-updateSound();renderSettings();showReady();
+updateSound();renderSettings();showReady();save();
 </script>
 </body>
 </html>
