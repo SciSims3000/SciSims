@@ -4923,6 +4923,24 @@ window.SCISIMS_STAGE45 = {
   ],
   "sharedTools": [
     {
+      "id": "math-timestableturbo",
+      "title": "Times Table Turbo",
+      "path": "Math/TimesTableTurbo/",
+      "description": "Build rapid and accurate recall of the 1–12 times tables through six game modes, timed challenges, personal bests and a recall-speed grid. Practise individually or use as a classroom numeracy warm-up.",
+      "type": "Game",
+      "tags": [
+        "Maths",
+        "Numeracy",
+        "Multiplication",
+        "Arithmetic",
+        "Fluency",
+        "Times tables"
+      ],
+      "workingScientifically": [],
+      "depthStudy": false,
+      "mappings": []
+    },
+    {
       "id": "games-revisionhub",
       "title": "Revision Games Hub",
       "path": "Games/RevisionHub/",
