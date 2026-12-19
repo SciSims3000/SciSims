@@ -148,6 +148,128 @@ window.SCISIMS_STAGE45 = {
   ],
   "resources": [
 {
+  "title": "Moon Phase Laboratory",
+  "description": "Change the Moon’s orbital position, compare the view from space and from Earth, and record the illuminated fraction across the lunar cycle.",
+  "path": "EarthSims/MoonPhaseLab/",
+  "tags": [
+    "Year 7",
+    "Stage 4",
+    "Observing the Universe",
+    "Moon phases",
+    "Sun–Earth–Moon",
+    "Observation"
+  ],
+  "type": "Simulation",
+  "id": "earthsims-moonphaselab",
+  "workingScientifically": [
+    "Observing",
+    "Questioning and predicting",
+    "Conducting investigations",
+    "Processing data and information",
+    "Analysing data and information",
+    "Communicating"
+  ],
+  "depthStudy": true,
+  "mappings": [
+    {
+      "module": "7.1",
+      "relevance": "Core"
+    }
+  ]
+},
+{
+  "title": "Eclipse Laboratory",
+  "description": "Investigate solar and lunar eclipse alignment, orbital inclination and the effect of Moon distance on apparent size and shadow geometry.",
+  "path": "EarthSims/EclipseLab/",
+  "tags": [
+    "Year 7",
+    "Stage 4",
+    "Observing the Universe",
+    "Solar eclipse",
+    "Lunar eclipse",
+    "Orbital inclination"
+  ],
+  "type": "Simulation",
+  "id": "earthsims-eclipselab",
+  "workingScientifically": [
+    "Observing",
+    "Questioning and predicting",
+    "Conducting investigations",
+    "Processing data and information",
+    "Analysing data and information",
+    "Communicating"
+  ],
+  "depthStudy": true,
+  "mappings": [
+    {
+      "module": "7.1",
+      "relevance": "Core"
+    }
+  ]
+},
+{
+  "title": "Scale of the Solar System",
+  "description": "Build a consistent scale model using planet diameters and mean orbital distances; compare linear and logarithmic distance plots.",
+  "path": "EarthSims/SolarSystemScale/",
+  "tags": [
+    "Year 7",
+    "Stage 4",
+    "Observing the Universe",
+    "Solar System",
+    "Scale",
+    "Astronomical units",
+    "Measurement"
+  ],
+  "type": "Simulation",
+  "id": "earthsims-solarsystemscale",
+  "workingScientifically": [
+    "Observing",
+    "Questioning and predicting",
+    "Conducting investigations",
+    "Processing data and information",
+    "Analysing data and information",
+    "Communicating"
+  ],
+  "depthStudy": true,
+  "mappings": [
+    {
+      "module": "7.1",
+      "relevance": "Supporting"
+    }
+  ]
+},
+{
+  "title": "Light-Year Explorer",
+  "description": "Compare astronomical distances and light travel times, simulate a time-compressed light pulse and investigate lookback time.",
+  "path": "EarthSims/LightYearExplorer/",
+  "tags": [
+    "Year 7",
+    "Stage 4",
+    "Observing the Universe",
+    "Light-years",
+    "Astronomical units",
+    "Speed of light",
+    "Lookback time"
+  ],
+  "type": "Simulation",
+  "id": "earthsims-lightyearexplorer",
+  "workingScientifically": [
+    "Observing",
+    "Questioning and predicting",
+    "Conducting investigations",
+    "Processing data and information",
+    "Analysing data and information",
+    "Communicating"
+  ],
+  "depthStudy": true,
+  "mappings": [
+    {
+      "module": "7.1",
+      "relevance": "Supporting"
+    }
+  ]
+},
+{
   "id": "knowledge-through-time",
   "title": "Knowledge through Time",
   "path": "WorkingScientifically/KnowledgeThroughTime/",
