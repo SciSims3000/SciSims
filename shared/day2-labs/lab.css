@@ -24,3 +24,10 @@ details{margin:14px 0}summary{cursor:pointer;color:var(--accent);font-weight:650
 
 .predicting .sections{display:none}
 [hidden]{display:none!important}.control .row{margin-top:8px}.control button{width:auto}.model-heading button:disabled{opacity:.5}.row button{margin:2px 0}body[data-lab=galaxy] #guessBox{margin-top:14px;padding:10px;background:var(--panel2);border-radius:8px}.visual .description{line-height:1.45}.guide li{margin-bottom:12px}.guide h2+h3{margin-top:10px}
+/* v1.1 comparison and evidence controls */
+body[data-lab=stellar] .stats,body[data-lab=bio] .stats{grid-template-columns:repeat(3,minmax(0,1fr))}
+body[data-lab=stellar] .stat,body[data-lab=bio] .stat{padding:7px 9px}
+body[data-lab=stellar] .stat strong,body[data-lab=bio] .stat strong{font-size:clamp(.85rem,1.22vw,1.12rem)}
+.reference{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin-top:10px}.presentation .reference,.predicting .reference{display:none}
+#guessBox textarea{min-height:65px;margin:8px 0}
+@media(max-width:450px){body[data-lab=stellar] .stats,body[data-lab=bio] .stats{grid-template-columns:1fr 1fr}}
