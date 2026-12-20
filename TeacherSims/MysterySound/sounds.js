@@ -16,7 +16,8 @@ const SOUNDS = [
     "source": "https://commons.wikimedia.org/wiki/File:LaughingKookaburra.ogg",
     "ogg": "https://upload.wikimedia.org/wikipedia/commons/c/ca/LaughingKookaburra.ogg",
     "mp3": "https://upload.wikimedia.org/wikipedia/commons/transcoded/c/ca/LaughingKookaburra.ogg/LaughingKookaburra.ogg.mp3",
-    "difficulty": "standard"
+    "difficulty": "standard",
+    "previewStart": 0
   },
   {
     "id": 2,
@@ -35,7 +36,8 @@ const SOUNDS = [
     "source": "https://commons.wikimedia.org/wiki/File:Thunder.ogg",
     "ogg": "https://upload.wikimedia.org/wikipedia/commons/9/93/Thunder.ogg",
     "mp3": "https://upload.wikimedia.org/wikipedia/commons/transcoded/9/93/Thunder.ogg/Thunder.ogg.mp3",
-    "difficulty": "standard"
+    "difficulty": "standard",
+    "previewStart": 0
   },
   {
     "id": 3,
@@ -54,7 +56,8 @@ const SOUNDS = [
     "source": "https://commons.wikimedia.org/wiki/File:Geiger_counter.ogg",
     "ogg": "https://upload.wikimedia.org/wikipedia/commons/b/b8/Geiger_counter.ogg",
     "mp3": "https://upload.wikimedia.org/wikipedia/commons/transcoded/b/b8/Geiger_counter.ogg/Geiger_counter.ogg.mp3",
-    "difficulty": "challenge"
+    "difficulty": "challenge",
+    "previewStart": 0
   },
   {
     "id": 4,
@@ -73,7 +76,8 @@ const SOUNDS = [
     "source": "https://commons.wikimedia.org/wiki/File:HROgg.ogg",
     "ogg": "https://upload.wikimedia.org/wikipedia/commons/7/72/HROgg.ogg",
     "mp3": "https://upload.wikimedia.org/wikipedia/commons/transcoded/7/72/HROgg.ogg/HROgg.ogg.mp3",
-    "difficulty": "standard"
+    "difficulty": "standard",
+    "previewStart": 0
   },
   {
     "id": 5,
@@ -92,7 +96,8 @@ const SOUNDS = [
     "source": "https://commons.wikimedia.org/wiki/File:Crinia_signifera_july08.ogg",
     "ogg": "https://upload.wikimedia.org/wikipedia/commons/7/71/Crinia_signifera_july08.ogg",
     "mp3": "https://upload.wikimedia.org/wikipedia/commons/transcoded/7/71/Crinia_signifera_july08.ogg/Crinia_signifera_july08.ogg.mp3",
-    "difficulty": "challenge"
+    "difficulty": "challenge",
+    "previewStart": 0
   },
   {
     "id": 6,
@@ -111,7 +116,8 @@ const SOUNDS = [
     "source": "https://commons.wikimedia.org/wiki/File:Cicada_sound.ogg",
     "ogg": "https://upload.wikimedia.org/wikipedia/commons/d/d5/Cicada_sound.ogg",
     "mp3": "https://upload.wikimedia.org/wikipedia/commons/transcoded/d/d5/Cicada_sound.ogg/Cicada_sound.ogg.mp3",
-    "difficulty": "challenge"
+    "difficulty": "challenge",
+    "previewStart": 0
   },
   {
     "id": 7,
@@ -130,7 +136,8 @@ const SOUNDS = [
     "source": "https://commons.wikimedia.org/wiki/File:Rain.ogg",
     "ogg": "https://upload.wikimedia.org/wikipedia/commons/3/3d/Rain.ogg",
     "mp3": "https://upload.wikimedia.org/wikipedia/commons/transcoded/3/3d/Rain.ogg/Rain.ogg.mp3",
-    "difficulty": "standard"
+    "difficulty": "standard",
+    "previewStart": 0
   },
   {
     "id": 8,
@@ -149,7 +156,8 @@ const SOUNDS = [
     "source": "https://commons.wikimedia.org/wiki/File:Water_drops_dripping.ogg",
     "ogg": "https://upload.wikimedia.org/wikipedia/commons/1/1c/Water_drops_dripping.ogg",
     "mp3": "https://upload.wikimedia.org/wikipedia/commons/transcoded/1/1c/Water_drops_dripping.ogg/Water_drops_dripping.ogg.mp3",
-    "difficulty": "standard"
+    "difficulty": "standard",
+    "previewStart": 0
   },
   {
     "id": 9,
@@ -168,7 +176,8 @@ const SOUNDS = [
     "source": "https://commons.wikimedia.org/wiki/File:WWS_Steamlocomotive.ogg",
     "ogg": "https://upload.wikimedia.org/wikipedia/commons/2/22/WWS_Steamlocomotive.ogg",
     "mp3": "https://upload.wikimedia.org/wikipedia/commons/transcoded/2/22/WWS_Steamlocomotive.ogg/WWS_Steamlocomotive.ogg.mp3",
-    "difficulty": "challenge"
+    "difficulty": "challenge",
+    "previewStart": 0
   },
   {
     "id": 10,
@@ -187,7 +196,8 @@ const SOUNDS = [
     "source": "https://commons.wikimedia.org/wiki/File:WWS_Whistlingkettle.ogg",
     "ogg": "https://upload.wikimedia.org/wikipedia/commons/8/8f/WWS_Whistlingkettle.ogg",
     "mp3": "https://upload.wikimedia.org/wikipedia/commons/transcoded/8/8f/WWS_Whistlingkettle.ogg/WWS_Whistlingkettle.ogg.mp3",
-    "difficulty": "standard"
+    "difficulty": "standard",
+    "previewStart": 48
   },
   {
     "id": 11,
@@ -206,7 +216,8 @@ const SOUNDS = [
     ],
     "source": "https://commons.wikimedia.org/wiki/File:Eastern_Whipbird.ogg",
     "ogg": "https://upload.wikimedia.org/wikipedia/commons/e/ef/Eastern_Whipbird.ogg",
-    "mp3": "https://upload.wikimedia.org/wikipedia/commons/transcoded/e/ef/Eastern_Whipbird.ogg/Eastern_Whipbird.ogg.mp3"
+    "mp3": "https://upload.wikimedia.org/wikipedia/commons/transcoded/e/ef/Eastern_Whipbird.ogg/Eastern_Whipbird.ogg.mp3",
+    "previewStart": 7
   },
   {
     "id": 12,
@@ -225,7 +236,8 @@ const SOUNDS = [
     ],
     "source": "https://commons.wikimedia.org/wiki/File:Yellow-tailed_Black_Cockatoos.ogg",
     "ogg": "https://upload.wikimedia.org/wikipedia/commons/4/40/Yellow-tailed_Black_Cockatoos.ogg",
-    "mp3": "https://upload.wikimedia.org/wikipedia/commons/transcoded/4/40/Yellow-tailed_Black_Cockatoos.ogg/Yellow-tailed_Black_Cockatoos.ogg.mp3"
+    "mp3": "https://upload.wikimedia.org/wikipedia/commons/transcoded/4/40/Yellow-tailed_Black_Cockatoos.ogg/Yellow-tailed_Black_Cockatoos.ogg.mp3",
+    "previewStart": 0
   },
   {
     "id": 13,
@@ -244,7 +256,8 @@ const SOUNDS = [
     ],
     "source": "https://commons.wikimedia.org/wiki/File:Magpiesong.ogg",
     "ogg": "https://upload.wikimedia.org/wikipedia/commons/1/19/Magpiesong.ogg",
-    "mp3": "https://upload.wikimedia.org/wikipedia/commons/transcoded/1/19/Magpiesong.ogg/Magpiesong.ogg.mp3"
+    "mp3": "https://upload.wikimedia.org/wikipedia/commons/transcoded/1/19/Magpiesong.ogg/Magpiesong.ogg.mp3",
+    "previewStart": 0
   },
   {
     "id": 14,
@@ -263,7 +276,8 @@ const SOUNDS = [
     ],
     "source": "https://commons.wikimedia.org/wiki/File:Australian_Ringneck_Parrot.ogg",
     "ogg": "https://upload.wikimedia.org/wikipedia/commons/2/28/Australian_Ringneck_Parrot.ogg",
-    "mp3": "https://upload.wikimedia.org/wikipedia/commons/transcoded/2/28/Australian_Ringneck_Parrot.ogg/Australian_Ringneck_Parrot.ogg.mp3"
+    "mp3": "https://upload.wikimedia.org/wikipedia/commons/transcoded/2/28/Australian_Ringneck_Parrot.ogg/Australian_Ringneck_Parrot.ogg.mp3",
+    "previewStart": 0
   },
   {
     "id": 15,
@@ -282,7 +296,8 @@ const SOUNDS = [
     ],
     "source": "https://commons.wikimedia.org/wiki/File:Man_coughing.ogg",
     "ogg": "https://upload.wikimedia.org/wikipedia/commons/c/cc/Man_coughing.ogg",
-    "mp3": "https://upload.wikimedia.org/wikipedia/commons/transcoded/c/cc/Man_coughing.ogg/Man_coughing.ogg.mp3"
+    "mp3": "https://upload.wikimedia.org/wikipedia/commons/transcoded/c/cc/Man_coughing.ogg/Man_coughing.ogg.mp3",
+    "previewStart": 0
   },
   {
     "id": 16,
@@ -301,7 +316,8 @@ const SOUNDS = [
     ],
     "source": "https://commons.wikimedia.org/wiki/File:Sneezing.ogg",
     "ogg": "https://upload.wikimedia.org/wikipedia/commons/d/d0/Sneezing.ogg",
-    "mp3": "https://upload.wikimedia.org/wikipedia/commons/transcoded/d/d0/Sneezing.ogg/Sneezing.ogg.mp3"
+    "mp3": "https://upload.wikimedia.org/wikipedia/commons/transcoded/d/d0/Sneezing.ogg/Sneezing.ogg.mp3",
+    "previewStart": 0
   },
   {
     "id": 17,
@@ -320,7 +336,8 @@ const SOUNDS = [
     ],
     "source": "https://commons.wikimedia.org/wiki/File:Heavy_breathing_3.ogg",
     "ogg": "https://upload.wikimedia.org/wikipedia/commons/4/4b/Heavy_breathing_3.ogg",
-    "mp3": "https://upload.wikimedia.org/wikipedia/commons/transcoded/4/4b/Heavy_breathing_3.ogg/Heavy_breathing_3.ogg.mp3"
+    "mp3": "https://upload.wikimedia.org/wikipedia/commons/transcoded/4/4b/Heavy_breathing_3.ogg/Heavy_breathing_3.ogg.mp3",
+    "previewStart": 0
   },
   {
     "id": 18,
@@ -339,7 +356,8 @@ const SOUNDS = [
     ],
     "source": "https://commons.wikimedia.org/wiki/File:Wind_in_Swedish_pine_forest_at_25_mps.ogg",
     "ogg": "https://upload.wikimedia.org/wikipedia/commons/f/f3/Wind_in_Swedish_pine_forest_at_25_mps.ogg",
-    "mp3": "https://upload.wikimedia.org/wikipedia/commons/transcoded/f/f3/Wind_in_Swedish_pine_forest_at_25_mps.ogg/Wind_in_Swedish_pine_forest_at_25_mps.ogg.mp3"
+    "mp3": "https://upload.wikimedia.org/wikipedia/commons/transcoded/f/f3/Wind_in_Swedish_pine_forest_at_25_mps.ogg/Wind_in_Swedish_pine_forest_at_25_mps.ogg.mp3",
+    "previewStart": 0
   },
   {
     "id": 19,
@@ -358,7 +376,8 @@ const SOUNDS = [
     ],
     "source": "https://commons.wikimedia.org/wiki/File:Water_on_Rocks.ogg",
     "ogg": "https://upload.wikimedia.org/wikipedia/commons/8/8a/Water_on_Rocks.ogg",
-    "mp3": "https://upload.wikimedia.org/wikipedia/commons/transcoded/8/8a/Water_on_Rocks.ogg/Water_on_Rocks.ogg.mp3"
+    "mp3": "https://upload.wikimedia.org/wikipedia/commons/transcoded/8/8a/Water_on_Rocks.ogg/Water_on_Rocks.ogg.mp3",
+    "previewStart": 0
   },
   {
     "id": 20,
@@ -377,7 +396,8 @@ const SOUNDS = [
     ],
     "source": "https://commons.wikimedia.org/wiki/File:Fire_Crackle.wav",
     "ogg": "https://upload.wikimedia.org/wikipedia/commons/3/32/Fire_Crackle.wav",
-    "mp3": null
+    "mp3": null,
+    "previewStart": 0
   },
   {
     "id": 21,
@@ -396,7 +416,8 @@ const SOUNDS = [
     ],
     "source": "https://commons.wikimedia.org/wiki/File:Tuning-fork-440Hz.ogg",
     "ogg": "https://upload.wikimedia.org/wikipedia/commons/7/70/Tuning-fork-440Hz.ogg",
-    "mp3": "https://upload.wikimedia.org/wikipedia/commons/transcoded/7/70/Tuning-fork-440Hz.ogg/Tuning-fork-440Hz.ogg.mp3"
+    "mp3": "https://upload.wikimedia.org/wikipedia/commons/transcoded/7/70/Tuning-fork-440Hz.ogg/Tuning-fork-440Hz.ogg.mp3",
+    "previewStart": 0
   },
   {
     "id": 22,
@@ -415,7 +436,8 @@ const SOUNDS = [
     ],
     "source": "https://commons.wikimedia.org/wiki/File:Akkuschrauber_%E2%80%93_Cordless_Screwdriver.ogg",
     "ogg": "https://upload.wikimedia.org/wikipedia/commons/f/fa/Akkuschrauber_%E2%80%93_Cordless_Screwdriver.ogg",
-    "mp3": "https://upload.wikimedia.org/wikipedia/commons/transcoded/f/fa/Akkuschrauber_%E2%80%93_Cordless_Screwdriver.ogg/Akkuschrauber_%E2%80%93_Cordless_Screwdriver.ogg.mp3"
+    "mp3": "https://upload.wikimedia.org/wikipedia/commons/transcoded/f/fa/Akkuschrauber_%E2%80%93_Cordless_Screwdriver.ogg/Akkuschrauber_%E2%80%93_Cordless_Screwdriver.ogg.mp3",
+    "previewStart": 0
   },
   {
     "id": 23,
@@ -434,7 +456,8 @@ const SOUNDS = [
     ],
     "source": "https://commons.wikimedia.org/wiki/File:Tick2.ogg",
     "ogg": "https://upload.wikimedia.org/wikipedia/commons/f/fa/Tick2.ogg",
-    "mp3": "https://upload.wikimedia.org/wikipedia/commons/transcoded/f/fa/Tick2.ogg/Tick2.ogg.mp3"
+    "mp3": "https://upload.wikimedia.org/wikipedia/commons/transcoded/f/fa/Tick2.ogg/Tick2.ogg.mp3",
+    "previewStart": 0
   },
   {
     "id": 24,
@@ -453,7 +476,8 @@ const SOUNDS = [
     ],
     "source": "https://commons.wikimedia.org/wiki/File:Smith-Corona_Prestige_Auto_12_typing.ogg",
     "ogg": "https://upload.wikimedia.org/wikipedia/commons/d/d7/Smith-Corona_Prestige_Auto_12_typing.ogg",
-    "mp3": "https://upload.wikimedia.org/wikipedia/commons/transcoded/d/d7/Smith-Corona_Prestige_Auto_12_typing.ogg/Smith-Corona_Prestige_Auto_12_typing.ogg.mp3"
+    "mp3": "https://upload.wikimedia.org/wikipedia/commons/transcoded/d/d7/Smith-Corona_Prestige_Auto_12_typing.ogg/Smith-Corona_Prestige_Auto_12_typing.ogg.mp3",
+    "previewStart": 0
   },
   {
     "id": 25,
@@ -472,6 +496,7 @@ const SOUNDS = [
     ],
     "source": "https://commons.wikimedia.org/wiki/File:Ding_Dong_Bicycle_Bell_A.ogg",
     "ogg": "https://upload.wikimedia.org/wikipedia/commons/f/f7/Ding_Dong_Bicycle_Bell_A.ogg",
-    "mp3": "https://upload.wikimedia.org/wikipedia/commons/transcoded/f/f7/Ding_Dong_Bicycle_Bell_A.ogg/Ding_Dong_Bicycle_Bell_A.ogg.mp3"
+    "mp3": "https://upload.wikimedia.org/wikipedia/commons/transcoded/f/f7/Ding_Dong_Bicycle_Bell_A.ogg/Ding_Dong_Bicycle_Bell_A.ogg.mp3",
+    "previewStart": 0
   }
 ];
