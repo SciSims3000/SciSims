@@ -148,6 +148,154 @@ window.SCISIMS_STAGE45 = {
   ],
   "resources": [
 {
+  "title": "Stellar Life Cycle",
+  "description": "Explore stellar mass, evolutionary pathways, main-sequence lifetime and possible remnants.",
+  "path": "EarthSims/StellarLifeCycle/",
+  "tags": [
+    "Year 7",
+    "Stage 4",
+    "Observing the Universe",
+    "Stars",
+    "Stellar evolution",
+    "Mass",
+    "Lifetime"
+  ],
+  "type": "Simulation",
+  "id": "earthsims-stellarlifecycle",
+  "workingScientifically": [
+    "Observing",
+    "Questioning and predicting",
+    "Conducting investigations",
+    "Processing data and information",
+    "Analysing data and information",
+    "Communicating"
+  ],
+  "depthStudy": true,
+  "mappings": [
+    {
+      "module": "7.1",
+      "relevance": "Core"
+    },
+    {
+      "module": "10.4",
+      "relevance": "Supporting"
+    }
+  ]
+},
+{
+  "title": "Galaxy Explorer",
+  "description": "Classify synthetic galaxy morphologies, investigate viewing angle and apparent size, and test a mystery classification.",
+  "path": "EarthSims/GalaxyExplorer/",
+  "tags": [
+    "Year 7",
+    "Stage 4",
+    "Observing the Universe",
+    "Galaxies",
+    "Morphology",
+    "Angular size",
+    "Scientific observation"
+  ],
+  "type": "Simulation",
+  "id": "earthsims-galaxyexplorer",
+  "workingScientifically": [
+    "Observing",
+    "Questioning and predicting",
+    "Conducting investigations",
+    "Processing data and information",
+    "Analysing data and information",
+    "Communicating"
+  ],
+  "depthStudy": true,
+  "mappings": [
+    {
+      "module": "7.1",
+      "relevance": "Core"
+    },
+    {
+      "module": "10.4",
+      "relevance": "Supporting"
+    }
+  ]
+},
+{
+  "title": "Plate Tectonics Laboratory",
+  "description": "Compare four plate-boundary scenarios, investigate relative speed and displacement, and connect motion to geological features.",
+  "path": "EarthSims/PlateTectonicsLab/",
+  "tags": [
+    "Year 8",
+    "Stage 4",
+    "Change",
+    "Plate tectonics",
+    "Geology",
+    "Earthquakes",
+    "Convergence",
+    "Divergence",
+    "Transform boundaries"
+  ],
+  "type": "Simulation",
+  "id": "earthsims-platetectonicslab",
+  "workingScientifically": [
+    "Observing",
+    "Questioning and predicting",
+    "Conducting investigations",
+    "Processing data and information",
+    "Analysing data and information",
+    "Communicating"
+  ],
+  "depthStudy": true,
+  "mappings": [
+    {
+      "module": "8.3",
+      "relevance": "Core"
+    },
+    {
+      "module": "10.4",
+      "relevance": "Supporting"
+    }
+  ]
+},
+{
+  "title": "Photosynthesis & Respiration",
+  "description": "Investigate light, CO₂ and temperature effects on gross photosynthesis, aerobic respiration and net oxygen exchange.",
+  "path": "BioSims/PhotosynthesisRespiration/",
+  "tags": [
+    "Year 8",
+    "Stage 4",
+    "Living systems",
+    "Photosynthesis",
+    "Respiration",
+    "Chloroplasts",
+    "Mitochondria",
+    "Limiting factors"
+  ],
+  "type": "Simulation",
+  "id": "biosims-photosynthesisrespiration",
+  "workingScientifically": [
+    "Observing",
+    "Questioning and predicting",
+    "Conducting investigations",
+    "Processing data and information",
+    "Analysing data and information",
+    "Communicating"
+  ],
+  "depthStudy": true,
+  "mappings": [
+    {
+      "module": "8.1",
+      "relevance": "Core"
+    },
+    {
+      "module": "10.2",
+      "relevance": "Supporting"
+    },
+    {
+      "module": "10.4",
+      "relevance": "Supporting"
+    }
+  ]
+},
+
+{
   "title": "Moon Phase Laboratory",
   "description": "Change the Moon’s orbital position, compare the view from space and from Earth, and record the illuminated fraction across the lunar cycle.",
   "path": "EarthSims/MoonPhaseLab/",
