@@ -27,5 +27,6 @@ const earthquakes=[
 ['South of Fiji','2024-03-08',5.3,596.4,'us7000m486','Oceanic subduction region'],
 ['Fiji','2024-08-24',5,624,'us7000n983','Oceanic subduction region']
 ];
-const api={hrPath,trial,earthquakes,stellar,galaxy,tectonic,bio,bioAt,compensation,depthProfile,csv,galaxies,boundaryInfo};if(typeof module!=='undefined'&&module.exports)module.exports=api;else root.Day2=api;
+function repeatStats(values){const v=values.filter(Number.isFinite);return v.length?{n:v.length,mean:v.reduce((a,b)=>a+b,0)/v.length,min:Math.min(...v),max:Math.max(...v),range:Math.max(...v)-Math.min(...v)}:{n:0,mean:null,min:null,max:null,range:null}}
+const api={repeatStats,hrPath,trial,earthquakes,stellar,galaxy,tectonic,bio,bioAt,compensation,depthProfile,csv,galaxies,boundaryInfo};if(typeof module!=='undefined'&&module.exports)module.exports=api;else root.Day2=api;
 })(globalThis);
