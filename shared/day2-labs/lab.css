@@ -31,3 +31,23 @@ body[data-lab=stellar] .stat strong,body[data-lab=bio] .stat strong{font-size:cl
 .reference{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin-top:10px}.presentation .reference,.predicting .reference{display:none}
 #guessBox textarea{min-height:65px;margin:8px 0}
 @media(max-width:450px){body[data-lab=stellar] .stats,body[data-lab=bio] .stats{grid-template-columns:1fr 1fr}}
+
+/* v1.2 evidence panels */
+.lab-extension{margin-top:12px;padding:14px;border:1px solid var(--line);border-radius:12px;background:var(--panel2)}
+.lab-extension label{display:block;margin:8px 0 5px}
+.reference img{display:block;max-width:100%;width:100%;max-height:340px;object-fit:contain;background:#080e1b;border-radius:10px}
+.reference p{margin:0}.reference img[hidden]{display:none}
+.apparatus-row{display:grid;grid-template-columns:160px 1fr;gap:16px;align-items:center}
+#trialApparatus{height:154px;position:relative;background:#0a1e30;border-radius:12px;overflow:hidden}
+#trialLamp{position:absolute;left:12px;top:14px;width:36px;height:36px;border-radius:50%;background:#ffe5a0;box-shadow:0 0 32px 14px #ffda6580}
+.water-tank{position:absolute;left:50px;top:25px;width:94px;height:115px;border:2px solid #8bb8cf;border-top:0;border-radius:0 0 12px 12px;background:linear-gradient(transparent 14%,#327b9d80 14%)}
+.tube{position:absolute;left:33px;top:4px;width:24px;height:55px;border:2px solid #9bcce2;border-radius:12px 12px 0 0;overflow:hidden;background:#316a8a}
+#trialGas{background:#def5f7;position:absolute;bottom:0;width:100%;height:50%;transition:height .2s}
+.funnel{position:absolute;left:19px;top:57px;width:52px;height:26px;background:#bde6f740;clip-path:polygon(30% 0,70% 0,100% 100%,0 100%)}
+.plant{position:absolute;bottom:8px;left:45px;height:38px;width:4px;background:#75cf82}
+.plant i{height:9px;width:20px;display:block;position:relative;background:#72ce89;border-radius:90% 0;margin-top:-1px;transform:rotate(-25deg)}
+.plant i:nth-child(even){left:-17px;transform:rotate(25deg)}
+.predicting .lab-extension,.predicting .map-reference,.presentation .lab-extension,.presentation .map-reference{display:none}
+@media(max-width:500px){.apparatus-row{grid-template-columns:1fr}#trialApparatus{max-width:160px}.canvaswrap{overflow:auto}.canvaswrap canvas{min-width:570px}.presentation .canvaswrap canvas{min-width:0}}
+
+.plate-map{display:block;max-width:100%;height:auto;border-radius:9px;margin-top:10px}#trialGas{top:0;bottom:auto}
