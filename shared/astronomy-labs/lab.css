@@ -5,3 +5,21 @@
 /* v1.1: projected classroom layout and readable feedback */
 main{padding-top:14px}.top{margin-bottom:12px}.top h1{font-size:clamp(1.7rem,3vw,2.6rem)}.subtitle{margin:5px 0}.layout{grid-template-columns:minmax(255px,285px) minmax(0,1fr)}.card{padding:13px}.control{padding:9px 0}.control input[type=range]{margin:7px 0}.control select,.control input[type=number]{padding:7px 10px}.canvaswrap canvas{height:min(43vh,400px);max-height:400px;object-fit:contain}.stat{padding:9px}.stat strong{font-size:clamp(.95rem,1.45vw,1.25rem)}.stat span{font-size:.78rem}.description{font-size:.9rem;margin-top:8px}.investigation-steps{padding-left:20px;line-height:1.5}.investigation-steps li{margin:.4rem 0}.related{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}.related a{padding:7px 10px;border:1px solid var(--line);border-radius:8px;text-decoration:none}.selected-answer{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent)}.tablewrap td{white-space:nowrap}.tablewrap td:last-child{white-space:normal;min-width:140px}.feedback{line-height:1.45}.presentation .sections,.presentation .related,.presentation footer,.presentation .subtitle,.presentation .description,.presentation .kicker,.presentation .top a{display:none}.presentation main{max-width:none;padding:12px;height:100vh;overflow:hidden}.presentation .top{margin-bottom:8px;align-items:center}.presentation .top h1{font-size:clamp(1.4rem,2.3vw,2rem)}.presentation .layout{height:calc(100vh - 68px);grid-template-columns:minmax(225px,265px) minmax(0,1fr);align-items:stretch}.presentation .layout>aside{overflow:auto}.presentation .visual{display:flex;flex-direction:column;min-height:0}.presentation .canvaswrap{flex:1;min-height:0;display:flex;align-items:center;justify-content:center}.presentation .canvaswrap canvas{height:100%;max-height:100%;width:100%;object-fit:contain}.presentation .stats{flex:none}.presentation .control{padding:7px 0}.presentation .control .small{display:none}
 @media(max-width:850px){.layout,.presentation .layout{grid-template-columns:1fr}.canvaswrap canvas{height:auto;max-height:none}.presentation main{height:auto;overflow:auto}.presentation .layout{height:auto}.presentation .canvaswrap canvas{height:auto;max-height:55vh}.presentation .layout>aside{overflow:visible}.presentation .top{flex-direction:row;align-items:center}.presentation .visual{grid-row:1}}
+/* v1.2 – expand the scientific visualisation and make predictions actionable */
+.canvaswrap canvas{height:auto;max-height:none;width:100%;object-fit:contain}
+.model-heading{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:12px}
+.model-heading h2{margin:0}
+.model-heading button{padding:7px 11px;background:var(--button)}
+.light .model-heading button{background:var(--panel2)}
+.prediction-panel{padding:clamp(16px,3vw,35px);min-height:240px;border:1px solid var(--line);border-radius:12px;background:var(--panel2)}
+.prediction-panel[hidden]{display:none}
+.prediction-panel p{line-height:1.5}
+.prediction-panel label{display:block;margin-bottom:7px}
+.prediction-panel textarea{min-height:100px}
+.predicting .canvaswrap,.predicting .stats,.predicting .description{display:none}
+button:disabled,input:disabled,select:disabled{opacity:.55;cursor:not-allowed}
+details{margin:14px 0}summary{cursor:pointer;color:var(--accent);font-weight:650}
+@media(min-width:1450px){main{max-width:1660px}.layout{grid-template-columns:minmax(270px,310px) minmax(0,1fr)}}
+@media(max-width:850px){.model-heading{flex-wrap:wrap}.presentation .canvaswrap canvas{max-height:60vh}.prediction-panel{min-height:0}}
+
+.predicting .sections{display:none}
