@@ -696,7 +696,7 @@ window.SCISIMS_STAGE45 = {
   "id": "chemsims-separationchallenge",
   "title": "Separation Challenge",
   "path": "ChemSims/SeparationChallenge/",
-  "description": "Recover mixture components, visualise dissolved solute and crystals, and compare mass conservation, cooling and evaporation using solubility data.",
+  "description": "Recover mixture components and compare the crystal recovery, remaining water and dissolved mass from cooling versus evaporation.",
   "type": "Simulation",
   "tags": [
     "Separation",
@@ -1019,7 +1019,7 @@ window.SCISIMS_STAGE45 = {
   "id": "particle-detective",
   "title": "Particle Detective",
   "path": "TeacherSims/ParticleDetective/",
-  "description": "Solve 24 particle-model cases; compare collision-aware states side-by-side, track a tracer and investigate heating and cooling water.",
+  "description": "Solve 24 particle-model cases; compare collision-aware states, track a tracer and explore how phases coexist at the melting and boiling boundaries of water.",
   "type": "Revision Game",
   "tags": [
     "Years 7–10",
@@ -1408,10 +1408,10 @@ window.SCISIMS_STAGE45 = {
 },
 {
   "title": "Interactive Periodic Table",
-  "description": "Explore element properties, electron shell diagrams and evaluated NIST ionisation energies; explain predictions across periods and down groups, including periodic exceptions.",
+  "description": "Explore element properties, electron shells, valence orbital occupancy and evaluated NIST ionisation energies through prediction and evidence challenges.",
   "path": "ChemSims/PeriodicTable/SciSims-3000-Periodic-Table-v1.2.html",
   "type": "Simulation",
-  "version": "1.5",
+  "version": "1.6",
   "tags": [
     "Periodic table",
     "Elements",
@@ -1598,7 +1598,7 @@ window.SCISIMS_STAGE45 = {
   "id": "earthsims-solarsystemshowdown",
   "title": "Solar System Model Showdown",
   "path": "EarthSims/SolarSystemShowdown/",
-  "description": "Compare historic orbital models, retrograde motion and Venus phases; collect progressive telescope observations and estimate Galilean moon periods at different sampling intervals.",
+  "description": "Compare historic orbital models, retrograde motion and Venus phases; measure orbital periods with progressive telescope observations, zoomed graphs and time markers.",
   "type": "Simulation",
   "tags": [
     "Year 7",
@@ -4384,7 +4384,7 @@ window.SCISIMS_STAGE45 = {
       "id": "biosims-predprey",
       "title": "Predator–Prey Population Simulator",
       "path": "BioSims/PredPrey/",
-      "description": "Explore the original spatial predator–prey model and a four-population food web with controlled drought, invasive herbivore and predator-removal experiments.",
+      "description": "Explore the original spatial predator–prey model, then compare controlled food-web disturbances with event markers and population differences.",
       "type": "Simulation",
       "tags": [
         "Ecology",
@@ -5051,7 +5051,7 @@ window.SCISIMS_STAGE45 = {
       "id": "invsci-temprate",
       "title": "Temperature and Reaction Rate Simulator",
       "path": "InvSci/TempRate/",
-      "description": "Investigate temperature, concentration, catalysts and surface area, with cube subdivision, illustrative collisions, activation-energy profiles and control graphs.",
+      "description": "Investigate temperature, concentration, catalysts and surface area, with independent single-variable controls, collision models and activation-energy profiles.",
       "type": "Simulation",
       "tags": [
         "Reaction rate",
@@ -5455,7 +5455,7 @@ window.SCISIMS_STAGE45 = {
 {
   "title": "Particle Detective",
   "path": "TeacherSims/ParticleDetective/",
-  "description": "Solve 24 particle-model cases and run controlled investigations of gas pressure, speed and atom composition. Record evidence before making claims.",
+  "description": "Solve 24 particle-model cases; compare collision-aware states, track a tracer and explore how phases coexist at the melting and boiling boundaries of water.",
   "type": "Revision Game"
 },
 {
