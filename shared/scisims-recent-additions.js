@@ -3,6 +3,7 @@
    The home catalogue supplies display names and takes the 10 newest.
    See docs/recent-simulation-additions.md for the evidence and inclusion rule. */
 window.SCISIMS_RECENT_ADDITIONS = Object.freeze({
+  'TeacherSims/MysterySound/': { addedAt:'2026-12-20T11:15:52Z', firstCommit:'171e02b' },
   'EarthSims/MoonPhaseLab/': { addedAt:'2026-12-19T23:59:25Z', firstCommit:'a7ebc1e' },
   'EarthSims/EclipseLab/': { addedAt:'2026-12-19T23:59:25Z', firstCommit:'a7ebc1e' },
   'EarthSims/SolarSystemScale/': { addedAt:'2026-12-19T23:59:25Z', firstCommit:'a7ebc1e' },
