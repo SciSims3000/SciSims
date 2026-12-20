@@ -1177,6 +1177,36 @@ window.SCISIMS_STAGE45 = {
       ]
     },
     {
+      "id": "teachersims-mysterysound",
+      "title": "Mystery Sounds",
+      "path": "TeacherSims/MysterySound/",
+      "description": "Listen to authentic recordings and use evidence to distinguish observations from inferences. Includes a sound-wave discussion and optional clues and choices.",
+      "type": "Teacher tool",
+      "tags": [
+        "Sound",
+        "Observation",
+        "Inference",
+        "Waves",
+        "Formative assessment"
+      ],
+      "workingScientifically": [
+        "Observing",
+        "Analysing data and information",
+        "Communicating"
+      ],
+      "depthStudy": false,
+      "mappings": [
+        {
+          "module": "7.1",
+          "relevance": "Supporting"
+        },
+        {
+          "module": "10.3",
+          "relevance": "Supporting"
+        }
+      ]
+    },
+    {
       "id": "teachersims-truthorlie",
       "title": "Truth or Lie",
       "path": "TeacherSims/TruthOrLie/",
