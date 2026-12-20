@@ -696,7 +696,7 @@ window.SCISIMS_STAGE45 = {
   "id": "chemsims-separationchallenge",
   "title": "Separation Challenge",
   "path": "ChemSims/SeparationChallenge/",
-  "description": "Recover mixture components with separation techniques, then investigate concentration, saturation, solubility, cooling and crystallisation with two solutes.",
+  "description": "Recover mixture components, visualise dissolved solute and crystals, and compare mass conservation, cooling and evaporation using solubility data.",
   "type": "Simulation",
   "tags": [
     "Separation",
@@ -706,7 +706,8 @@ window.SCISIMS_STAGE45 = {
     "Concentration",
     "Solubility",
     "Saturation",
-    "Crystallisation"
+    "Crystallisation",
+    "Mass conservation"
   ],
   "workingScientifically": [
     "Observing",
@@ -1018,7 +1019,7 @@ window.SCISIMS_STAGE45 = {
   "id": "particle-detective",
   "title": "Particle Detective",
   "path": "TeacherSims/ParticleDetective/",
-  "description": "Solve 24 particle-model cases and compare solid, liquid and gas particle motion at selected temperatures, with controlled investigations and evidence recording.",
+  "description": "Solve 24 particle-model cases; compare collision-aware states side-by-side, track a tracer and investigate heating and cooling water.",
   "type": "Revision Game",
   "tags": [
     "Years 7–10",
@@ -1027,7 +1028,9 @@ window.SCISIMS_STAGE45 = {
     "Scientific reasoning",
     "States of matter",
     "Particle motion",
-    "Temperature"
+    "Temperature",
+    "Changes of state",
+    "Water phases"
   ],
   "workingScientifically": [
     "Analysing data and information",
@@ -1405,10 +1408,10 @@ window.SCISIMS_STAGE45 = {
 },
 {
   "title": "Interactive Periodic Table",
-  "description": "Explore properties, configurations and evaluated NIST ionisation energy; predict and test trends across periods and down groups, including subshell and electron-pairing exceptions.",
+  "description": "Explore element properties, electron shell diagrams and evaluated NIST ionisation energies; explain predictions across periods and down groups, including periodic exceptions.",
   "path": "ChemSims/PeriodicTable/SciSims-3000-Periodic-Table-v1.2.html",
   "type": "Simulation",
-  "version": "1.4",
+  "version": "1.5",
   "tags": [
     "Periodic table",
     "Elements",
@@ -1416,7 +1419,9 @@ window.SCISIMS_STAGE45 = {
     "Atomic structure",
     "First ionisation energy",
     "Effective nuclear attraction",
-    "Shielding"
+    "Shielding",
+    "Electron shells",
+    "Periodicity"
   ],
   "id": "chemsims-interactive-periodic-table",
   "workingScientifically": [
@@ -1593,7 +1598,7 @@ window.SCISIMS_STAGE45 = {
   "id": "earthsims-solarsystemshowdown",
   "title": "Solar System Model Showdown",
   "path": "EarthSims/SolarSystemShowdown/",
-  "description": "Compare historical and modern orbital models, investigate retrograde motion and Venus phases, and collect quantitative projected Galilean moon positions at different observation intervals.",
+  "description": "Compare historic orbital models, retrograde motion and Venus phases; collect progressive telescope observations and estimate Galilean moon periods at different sampling intervals.",
   "type": "Simulation",
   "tags": [
     "Year 7",
@@ -1607,7 +1612,9 @@ window.SCISIMS_STAGE45 = {
     "Evidence",
     "Orbital period",
     "Galilean moons",
-    "Sampling"
+    "Sampling",
+    "Observation diary",
+    "Sampling aliasing"
   ],
   "workingScientifically": [
     "Observing",
@@ -4377,7 +4384,7 @@ window.SCISIMS_STAGE45 = {
       "id": "biosims-predprey",
       "title": "Predator–Prey Population Simulator",
       "path": "BioSims/PredPrey/",
-      "description": "Explore the original spatial predator–prey model and a four-population model with two competing herbivores, shared plant resources, predator preference and time-series export.",
+      "description": "Explore the original spatial predator–prey model and a four-population food web with controlled drought, invasive herbivore and predator-removal experiments.",
       "type": "Simulation",
       "tags": [
         "Ecology",
@@ -4390,7 +4397,9 @@ window.SCISIMS_STAGE45 = {
         "Data",
         "Competition",
         "Food web",
-        "Multi-species ecosystem"
+        "Multi-species ecosystem",
+        "Ecosystem disturbances",
+        "Experimental controls"
       ],
       "workingScientifically": [
         "Observing",
@@ -5042,7 +5051,7 @@ window.SCISIMS_STAGE45 = {
       "id": "invsci-temprate",
       "title": "Temperature and Reaction Rate Simulator",
       "path": "InvSci/TempRate/",
-      "description": "Investigate temperature, concentration, catalysts and surface area using collision theory, product curves, controlled comparisons and data export.",
+      "description": "Investigate temperature, concentration, catalysts and surface area, with cube subdivision, illustrative collisions, activation-energy profiles and control graphs.",
       "type": "Simulation",
       "tags": [
         "Reaction rate",
