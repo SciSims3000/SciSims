@@ -90,6 +90,7 @@ body.student-focus .arena{scroll-margin-top:0}
 @media(max-width:850px){.layout{grid-template-columns:minmax(240px,300px) minmax(0,1fr)}.stat span{font-size:10px}.stat strong{font-size:24px}.mode{font-size:12px}.chart-bars{min-width:220px}}
 @media(max-width:650px){.layout{grid-template-columns:1fr;gap:12px}.settings{order:0}.arena{order:1;min-height:0}.arena-content{min-height:320px;padding:16px 10px}.mode{min-height:39px}.stat strong{font-size:23px}.stat span{font-size:9px;letter-spacing:.015em}.stat{min-height:58px;padding:8px 2px}.trend-charts{grid-template-columns:1fr}.question{font-size:clamp(42px,11vw,76px)}.brand .logo{width:37px;height:37px;font-size:23px}.brand h1{font-size:23px}.brand small{font-size:11px}.toolbar .iconbtn{font-size:11px;padding:8px}.tabs .tab{padding:8px 12px}.presets .preset{font-size:12px}.settings .setting-info{min-height:0}.ready-title{font-size:39px}body.student-focus .arena{min-height:0}body.student-focus .arena-content{min-height:320px}body.student-focus .question{font-size:clamp(42px,12vw,76px)}body.student-focus .stat strong{font-size:23px}.result-actions button{padding:10px}.chart-bars{min-width:0}}
 @media(prefers-reduced-motion:reduce){.feedback.streak-flash{animation:none}}
+.review-panel{margin:20px 0;padding:16px;background:var(--sub);border:1px solid var(--line);border-radius:15px}.review-panel h3{margin:0;font-size:18px}.review-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.review-panel .primary{padding:10px 14px;font-size:14px}.review-panel .measure{text-align:center}.review-panel .setting-info{margin-bottom:0}
 </style>
 </head>
 <body>
@@ -159,6 +160,7 @@ body.student-focus .arena{scroll-margin-top:0}
  <div class="legend" id="legend"></div>
  <div class="grid-detail" id="gridDetail" role="status">Select a fact to explore its performance.</div>
  <div class="recommend"><div><strong id="recommendTitle">Build your recall</strong><p id="recommendText">Complete a round to get a personalised practice suggestion.</p></div><button class="primary" id="practiseBtn">Practise next</button></div>
+ <section class="review-panel" aria-labelledby="reviewTitle"><div class="progress-head"><h3 id="reviewTitle">Spaced recall checks</h3><button id="reviewBtn" class="primary">Review due facts</button></div><div class="review-stats"><div class="measure"><strong id="reviewDue">0</strong>Due now</div><div class="measure"><strong id="reviewPending">0</strong>Scheduled</div><div class="measure"><strong id="reviewDone">0</strong>Retained</div></div><p id="reviewNote" class="setting-info"></p></section>
  <section class="trend-section" aria-labelledby="trendTitle">
  <div class="progress-head"><h3 id="trendTitle">Your fluency over time</h3><label class="sr-only" for="trendSelect">Compare a challenge</label><select id="trendSelect" aria-label="Compare a challenge"></select></div>
  <p class="setting-info" id="trendNote"></p>
@@ -167,7 +169,7 @@ body.student-focus .arena{scroll-margin-top:0}
  <div class="history"><div class="progress-head"><h3>Recent rounds</h3><button id="resetHistory" class="textbtn">Clear saved progress</button></div><div class="grid-wrap" id="history"></div></div>
 </section>
 </main>
-<footer class="footer"><span>Times Table Turbo · v1.1 · SciSims</span><span id="saveNote">Progress is saved on this device. No login needed.</span></footer>
+<footer class="footer"><span>Times Table Turbo · v1.2 · SciSims</span><span id="saveNote">Progress is saved on this device. No login needed.</span></footer>
 </div>
 <script>
 'use strict';
@@ -177,14 +179,15 @@ const MODES={
  turbo:{name:'Turbo',glyph:'ϟ',desc:'Each correct answer shortens the question limit: 10 s down to 2 s.',help:'Beat the shrinking question timer.'},
  best:{name:'Personal best',short:'PB race',glyph:'★',desc:'Race against your best eligible Sprint round.',help:'Keep ahead of your best Sprint pace. Every answer counts.'},
  survival:{name:'Survival',glyph:'♥',desc:'Three lives and six seconds per question.',help:'Answer within six seconds. Incorrect answers and skips cost a life.'},
+ retention:{name:'Retention',glyph:'↻',desc:'Check facts again after 1, 3 and 7 days, without a timer.',help:'Test whether previously fluent facts are still remembered.'},
  mastery:{name:'Mastery',glyph:'◆',desc:'Review weaker facts, then revisit misses after a few other questions.',help:'Build consistent, accurate recall by practising your weaker facts.'},
  reverse:{name:'Reverse',glyph:'↔',desc:'Find the missing factor rather than the product.',help:'Work backwards from the product to the missing factor.'},
  practice:{name:'Practice',glyph:'∞',desc:'No time limit. Choose a number of questions and learn at your pace.',help:'Build confidence and accuracy before racing the clock.'}
 };
 const PRESETS=[{name:'Easy',tables:[1,2,5,10]},{name:'Developing',tables:[3,4,6,11]},{name:'Challenging',tables:[7,8,9,12]},{name:'Mixed',tables:Array.from({length:12},(_,i)=>i+1)}];
 const STORAGE='scisims.timesTableTurbo.v1';
-const REQUIRED_ACCURACY=.90, RECENT_LIMIT=8;
-function fresh(sound=true){return {schema:2,facts:{},earlierFacts:{},earlierBests:{},bests:{},history:[],lastFacts:{},lastMode:'',lastMeta:{},sound};}
+const REQUIRED_ACCURACY=.90, RECENT_LIMIT=8, DAY_MS=86400000, REVIEW_GAPS=[1,3,7];
+function fresh(sound=true){return {schema:2,facts:{},earlierFacts:{},earlierBests:{},bests:{},history:[],lastFacts:{},lastMode:'',lastMeta:{},retention:{},sound};}
 function readStore(){
  try{
   let raw=JSON.parse(localStorage.getItem(STORAGE)||'null');
@@ -200,7 +203,8 @@ const now=()=>performance.now();
 const fmtSec=ms=>ms==null?'—':(ms/1000).toFixed(1)+' s';
 const pct=(a,c)=>a?Math.round(100*c/a)+'%':'—';
 const isActive=()=>['playing','feedback','countdown','paused'].includes(phase);
-const isUntimed=()=>mode==='practice';
+const isUntimed=()=>mode==='practice'||mode==='retention';
+const roundLength=()=>mode==='retention'?dueFacts().length:practiceLength;
 const separateMode=m=>m==='best'?'sprint':m;
 const tableList=arr=>arr.length===12?'All tables':arr.map(n=>n+'×').join(', ');
 const sortedTables=()=>[...selected].sort((a,b)=>a-b);
@@ -210,12 +214,13 @@ function save(){try{localStorage.setItem(STORAGE,JSON.stringify(saved));$('saveN
 function tone(ok){if(!saved.sound)return;try{audio=audio||new (window.AudioContext||window.webkitAudioContext)();if(audio.state==='suspended')audio.resume().catch(()=>{});const t=audio.currentTime;for(let [i,f] of (ok?[660,880]:[150,115]).entries()){let o=audio.createOscillator(),g=audio.createGain();o.type=ok?'sine':'triangle';o.frequency.value=f;g.gain.setValueAtTime(.0001,t+i*.06);g.gain.exponentialRampToValueAtTime(.085,t+i*.06+.015);g.gain.exponentialRampToValueAtTime(.0001,t+i*.06+.11);o.connect(g);g.connect(audio.destination);o.start(t+i*.06);o.stop(t+i*.06+.12);}}catch{}}
 function updateSound(){$('sound').textContent=saved.sound?'♪ Sound on':'♪ Sound off';$('sound').setAttribute('aria-pressed',String(!!saved.sound));}
 function challengeKey(m,d,arr,len=practiceLength){return [separateMode(m),m==='survival'?'lives':m==='practice'?len+'q':d,arr.join(',')].join('|');}
-function bestKey(){return challengeKey(mode,duration,sortedTables());}
-function comparable(r){return r&&r.version===2&&r.entry==='enter'&&r.completed&&!r.paused&&!['practice','mastery'].includes(r.mode);}
-function recKey(r){return challengeKey(r.mode,r.duration,r.tables,r.length);}
-function pbMode(){return !['practice','mastery'].includes(mode);}
+function bestKey(){return 'balanced|'+challengeKey(mode,duration,sortedTables());}
+function previousKey(){return challengeKey(mode,duration,sortedTables());}
+function comparable(r){return r&&[2,3].includes(r.version)&&r.entry==='enter'&&r.completed&&!r.paused&&!['practice','mastery','retention'].includes(r.mode);}
+function recKey(r){return (r.version===3?'balanced|':'')+challengeKey(r.mode,r.duration,r.tables,r.length);}
+function pbMode(){return !['practice','mastery','retention'].includes(mode);}
 function toggleFocus(){document.body.classList.toggle('student-focus',isActive());}
-function selectMode(key){if(isActive())return;mode=key;if(mode==='best')entryMode='enter';renderSettings();showReady();}
+function selectMode(key){if(isActive())return;mode=key;if(['best','retention'].includes(mode))entryMode='enter';renderSettings();showReady();}
 function btn(parent,label,cls,pressed,action,ariaLabel){let b=document.createElement('button');b.type='button';b.textContent=label;b.className=cls;b.setAttribute('aria-pressed',String(pressed));if(ariaLabel)b.setAttribute('aria-label',ariaLabel);b.disabled=isActive();b.onclick=action;parent.append(b);return b;}
 function renderSettings(){
  toggleFocus();
@@ -233,19 +238,19 @@ function renderSettings(){
  $('entryChoices').replaceChildren();
  for(let [id,label] of [['enter','Enter'],['auto','Auto-check']]){
   const b=btn($('entryChoices'),label,'',entryMode===id,()=>{entryMode=id;renderSettings();showReady();});
-  if(mode==='best'&&id==='auto')b.disabled=true;
+  if(['best','retention'].includes(mode)&&id==='auto')b.disabled=true;
  }
  $('entryInfo').textContent=entryMode==='enter'?'Submit with Enter. Counts towards measured recall and eligible records.':'Correct answers auto-submit. Practice only; not counted towards measured mastery or personal bests.';
- $('durationSetting').hidden=mode==='survival';$('durationLabel').textContent=isUntimed()?'Questions':'Round length';
+ $('durationSetting').hidden=['survival','retention'].includes(mode);$('durationLabel').textContent=isUntimed()?'Questions':'Round length';
  $('durations').replaceChildren();for(let d of isUntimed()?[12,24,36]:[30,60,90])btn($('durations'),d+(isUntimed()?'':' s'),'',(isUntimed()?practiceLength:duration)===d,()=>{if(isUntimed())practiceLength=d;else duration=d;renderSettings();showReady();});
- $('startBtn').disabled=isActive()||!selected.size;$('readyStart').disabled=!selected.size;
- $('roundSetup').textContent=(selected.size?tableList(sortedTables()):'No tables selected')+' · '+(mode==='survival'?'3 lives':isUntimed()?practiceLength+' questions':duration+' s')+' · '+(entryMode==='enter'?'Enter':'Auto-check');
+ $('startBtn').disabled=isActive()||!selected.size||(mode==='retention'&&!dueFacts().length);$('readyStart').disabled=$('startBtn').disabled;
+ $('roundSetup').textContent=(selected.size?tableList(sortedTables()):'No tables selected')+' · '+(mode==='survival'?'3 lives':isUntimed()?roundLength()+' questions':duration+' s')+' · '+(entryMode==='enter'?'Enter':'Auto-check');
 }
 function stage(id){for(const s of ['ready','countStage','gameStage','paused','results'])$(s).hidden=s!==id;}
 function setStatus(s){$('statusText').textContent=s;}
 function statReset(){
  $('timeLabel').textContent=mode==='survival'?'Question time':isUntimed()?'Questions left':'Time left';
- $('timeValue').textContent=mode==='survival'?'6':isUntimed()?practiceLength:duration;
+ $('timeValue').textContent=mode==='survival'?'6':isUntimed()?roundLength():duration;
  $('scoreValue').textContent='0';$('accuracyValue').textContent='—';$('paceValue').textContent='—';
  $('streakLabel').textContent=mode==='survival'?'Lives':'Streak';$('streakValue').textContent=mode==='survival'?'3':'0';
  $('timerBar').style.width='100%';$('timerBar').classList.remove('urgent');$('timeStat').classList.remove('urgent');
@@ -255,8 +260,11 @@ function showReady(){
  $('readyLabel').textContent=MODES[mode].name;
  $('readyHelp').textContent=selected.size?MODES[mode].help:'Choose at least one times table to begin.';
  $('demo').innerHTML=mode==='reverse'?'7 × <em>?</em> = 56':'7 × 8 = <em>?</em>';
- let b=saved.bests[bestKey()],old=saved.earlierBests[bestKey()];
- $('readyBest').textContent=entryMode==='auto'?'Auto-check practice · results are not used for mastery or records.':!pbMode()?'No personal-best pressure. Focus on accurate recall.':b?'Personal best: '+b.correct+' correct ('+pct(b.attempts,b.correct)+')':old?'Earlier record: '+old.correct+' correct. New measured records start with Enter.':'Set a personal best with at least 90% accuracy and no pauses.';
+ let b=saved.bests[bestKey()],old=saved.bests[previousKey()]||saved.earlierBests[previousKey()];
+ $('readyBest').textContent=entryMode==='auto'?'Auto-check practice · results are not used for mastery or records.':!pbMode()?'No personal-best pressure. Focus on accurate recall.':b?'Personal best: '+b.correct+' correct ('+pct(b.attempts,b.correct)+')':old?'Earlier record: '+old.correct+' correct. Balanced rounds start a new record series.':'Set a personal best with at least 90% accuracy and no pauses.';
+ let target=personalTarget(bestKey());
+ if(mode==='retention'){$('readyHelp').textContent=dueFacts().length?dueFacts().length+' facts due for review. One answer per fact; no timer.':'No selected facts are due yet. Practise to build fluent recall, or return when the next check is due.';$('readyBest').textContent='Reviews occur 1, 3 and 7 days after the previous successful stage.';}
+ else if(target!=null&&entryMode==='enter'&&pbMode())$('readyBest').textContent+=' · Pace target: '+target+' correct/min at 90%+ accuracy.';
  setStatus('Ready');
 }
 function showTab(tab){
@@ -267,14 +275,23 @@ function showTab(tab){
 }
 function pool(){return sortedTables().flatMap(a=>Array.from({length:12},(_,i)=>({a,b:i+1,key:a+'x'+(i+1)})));}
 function shuffled(a){a=[...a];for(let i=a.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+// Proportionally interleave difficulty tiers so comparable rounds have a stable mix.
+function difficulty(q){const easy=[1,2,5,10],hard=[6,7,8,9,12];return easy.includes(q.a)||easy.includes(q.b)?0:hard.includes(q.a)&&hard.includes(q.b)?2:1;}
+function balancedBag(facts){const groups=[[],[],[]];for(const q of shuffled(facts))groups[difficulty(q)].push(q);const sizes=groups.map(g=>g.length),used=[0,0,0],out=[],tables={};for(let n=0;n<facts.length;n++){let tier=-1,deficit=-Infinity;for(let k=0;k<3;k++)if(groups[k].length){const d=(n+1)*sizes[k]/facts.length-used[k];if(d>deficit){deficit=d;tier=k;}}let g=groups[tier],j=0;for(let i=1;i<g.length;i++)if((tables[g[i].a]||0)<(tables[g[j].a]||0))j=i;let q=g.splice(j,1)[0];tables[q.a]=(tables[q.a]||0)+1;used[tier]++;out.push(q);}return out.reverse();}
 function getRecent(f){return Array.isArray(f?.recent)?f.recent:[];}
-function recentStats(recent){let n=recent.length,c=recent.filter(x=>x.ok).length,ms=recent.reduce((s,x)=>s+(x.ok?x.ms:0),0);return {n,c,avg:c?ms/c:null,days:new Set(recent.map(x=>x.day)).size};}
+function recentStats(recent){let n=recent.length,c=recent.filter(x=>x.ok).length,ms=recent.reduce((s,x)=>s+(x.ok?x.ms:0),0);const times=recent.filter(x=>x.ok).map(x=>x.ms).sort((a,b)=>a-b);return {n,c,avg:c?ms/c:null,median:c?(times[Math.floor((c-1)/2)]+times[Math.floor(c/2)])/2:null,quick:times.filter(ms=>ms<=3000).length,days:new Set(recent.map(x=>x.day)).size};}
+function consistent(r){return r.n>=3&&r.c/r.n>=.9&&r.median<=2000&&r.quick/r.n>=.8;}
+function dueFacts(t=Date.now()){return pool().filter(q=>{const r=saved.retention[q.key];return r&&r.stage<3&&r.due<=t;});}
+function seedReviews(t=Date.now()){for(const [key,f] of Object.entries(saved.facts))if(!saved.retention[key]&&consistent(recentStats(getRecent(f))))saved.retention[key]={stage:0,due:t+DAY_MS,last:null};}
+function applyReview(key,ok,ms,t=Date.now()){let r=saved.retention[key];if(!r||r.stage>=3||r.due>t)return;const success=ok&&ms<=3000;r.stage=success?r.stage+1:0;r.last=t;r.due=r.stage<3?t+REVIEW_GAPS[r.stage]*DAY_MS:null;}
+function personalTarget(key){const rates=saved.history.filter(r=>r.version===3&&qualifies(r)&&recKey(r)===key).slice(0,3).map(r=>pace(r.correct,r.elapsed)).filter(Number.isFinite).sort((a,b)=>a-b);if(!rates.length)return null;const median=(rates[Math.floor((rates.length-1)/2)]+rates[Math.floor(rates.length/2)])/2;return Math.max(1,Math.ceil(median*1.05));}
 function masteryWeight(q){
  const recent=[...getRecent(saved.facts[q.key]),...getRecent(session.facts[q.key])].slice(-RECENT_LIMIT);
  const r=recentStats(recent);if(!r.n)return 4.5;
  return 1+7*(1-r.c/r.n)+Math.min(4,r.avg==null?4:r.avg/1000)+(r.n<3?2:0);
 }
 function nextFact(){
+ if(mode==='retention')return bag.pop();
  const eligible=pool().filter(q=>q.key!==lastKey);
  if(mode==='mastery'||mode==='practice'){
   const due=eligible.filter(q=>session.retries[q.key]!=null&&session.retries[q.key]<=session.attempts);
@@ -285,17 +302,17 @@ function nextFact(){
    let sum=weights.reduce((a,b)=>a+b,0),r=Math.random()*sum;for(let i=0;i<p.length;i++){r-=weights[i];if(r<=0)return p[i];}return p[p.length-1];
   }
  }
- if(!bag.length){bag=shuffled(pool());if(bag.length>1&&bag[bag.length-1].key===lastKey)[bag[0],bag[bag.length-1]]=[bag[bag.length-1],bag[0]];}
+ if(!bag.length){bag=pbMode()?balancedBag(pool()):shuffled(pool());if(bag.length>1&&bag[bag.length-1].key===lastKey){const tier=difficulty(bag.at(-1)),i=bag.findIndex((q,j)=>j<bag.length-1&&difficulty(q)===tier);const k=i<0?0:i;[bag[k],bag[bag.length-1]]=[bag[bag.length-1],bag[k]];}}
  // A due retry may have been selected out of the bag, so prevent an immediate duplicate.
  if(bag.length>1&&bag[bag.length-1].key===lastKey)[bag[0],bag[bag.length-1]]=[bag[bag.length-1],bag[0]];
  if(bag.length===1&&bag[0].key===lastKey)bag=shuffled(pool().filter(q=>q.key!==lastKey));
  return bag.pop();
 }
 function start(){
- if(isActive()||!selected.size)return;cancelAnimationFrame(frame);clearTimeout(autoTimer);
+ if(isActive()||!selected.size||mode==='retention'&&!dueFacts().length)return;cancelAnimationFrame(frame);clearTimeout(autoTimer);
  if(saved.sound){try{audio=audio||new (window.AudioContext||window.webkitAudioContext)();audio.resume().catch(()=>{});}catch{}}
- let key=bestKey();session={mode,entry:entryMode,duration,length:practiceLength,key,tables:sortedTables(),correct:0,attempts:0,streak:0,bestStreak:0,lives:3,totalMs:0,facts:{},retries:{},elapsed:0,started:0,deadline:Infinity,pausedAt:0,paused:false,unanswered:0,prior:saved.bests[key]||null,lastComparable:saved.history.find(r=>comparable(r)&&recKey(r)===key)||null,finished:false,day:roundDate(),roundId:Date.now()+'-'+Math.random().toString(36).slice(2,8)};
- phase='countdown';bag=[];lastKey='';question=null;countdown={end:now()+3000};$('count').textContent='3';renderSettings();statReset();showTab('play');stage('countStage');setStatus('Get ready');
+ let key=bestKey();session={mode,entry:entryMode,duration,length:roundLength(),key,tables:sortedTables(),correct:0,attempts:0,streak:0,bestStreak:0,lives:3,totalMs:0,facts:{},retries:{},elapsed:0,started:0,deadline:Infinity,pausedAt:0,paused:false,unanswered:0,prior:saved.bests[key]||null,lastComparable:saved.history.find(r=>comparable(r)&&recKey(r)===key)||null,finished:false,target:personalTarget(key),day:roundDate(),roundId:Date.now()+'-'+Math.random().toString(36).slice(2,8)};
+ phase='countdown';bag=mode==='retention'?shuffled(dueFacts()):[];lastKey='';question=null;countdown={end:now()+3000};$('count').textContent='3';renderSettings();statReset();showTab('play');stage('countStage');setStatus('Get ready');
  if(window.scrollTo)window.scrollTo({top:0,behavior:'instant'});
  frame=requestAnimationFrame(tick);
 }
@@ -305,7 +322,7 @@ function exhausted(t){return t>=session.deadline||session.lives<=0||isUntimed()&
 function newQuestion(carry=null){
  if(!session||session.finished)return;if(exhausted(now())){finish(true);return;}
  let q=nextFact();lastKey=q.key;let reverse=mode==='reverse';question={...q,answer:reverse?q.b:q.a*q.b,started:now(),limit:limit(),closed:false};question.deadline=question.started+question.limit;
- phase='playing';stage('gameStage');$('gameLabel').textContent=reverse?'Find the missing factor':isUntimed()?'Practise at your own pace':mode==='survival'?'Keep your lives':'Multiply';
+ phase='playing';stage('gameStage');$('gameLabel').textContent=reverse?'Find the missing factor':mode==='retention'?'Retention check · no retries':isUntimed()?'Practise at your own pace':mode==='survival'?'Keep your lives':'Multiply';
  $('question').innerHTML=reverse?q.a+' <span class="operator">×</span> <span class="blank">?</span> <span class="operator">=</span> '+(q.a*q.b):q.a+' <span class="operator">×</span> '+q.b+' <span class="operator">=</span> <span class="blank">?</span>';
  $('feedback').className=carry?'feedback good'+(carry.milestone?' streak-flash':''):'feedback';$('feedback').textContent=carry?carry.text:'';
  $('inputHint').innerHTML=entryMode==='enter'?'Type your answer and press <span class="key">Enter</span> to submit.':'Correct answers auto-check. Press <span class="key">Enter</span> to submit another answer.';
@@ -389,14 +406,14 @@ function finish(completed){
  if(!session||session.finished)return;session.finished=true;
  let t=phase==='paused'?session.pausedAt:now();clearTimeout(autoTimer);cancelAnimationFrame(frame);
  let elapsed=session.started?Math.max(0,t-session.started):0;if(mode!=='survival'&&!isUntimed())elapsed=Math.min(elapsed,duration*1000);session.elapsed=elapsed;
- let rec={version:2,mode:session.mode,entry:session.entry,tables:session.tables,duration:session.duration,length:session.length,correct:session.correct,attempts:session.attempts,avg:session.correct?session.totalMs/session.correct:null,elapsed,streak:session.bestStreak,completed,paused:session.paused,unanswered:session.unanswered,date:new Date().toISOString()};
+ let rec={version:3,mode:session.mode,entry:session.entry,tables:session.tables,duration:session.duration,length:session.length,correct:session.correct,attempts:session.attempts,avg:session.correct?session.totalMs/session.correct:null,elapsed,streak:session.bestStreak,completed,paused:session.paused,unanswered:session.unanswered,date:new Date().toISOString()};
  let old=saved.bests[session.key],eligible=qualifies(rec),pb=eligible&&isBetter(rec,old);
  rec.eligible=eligible;rec.personalBest=pb;
  // A pause may let a student recall an already-presented fact off the clock.
  // Keep the round visible, but do not include it in measured mastery.
  let measured=rec.entry==='enter'&&!rec.paused&&rec.mode!=='reverse';
  if(session.attempts){
-  if(measured)mergeFacts(saved.facts,session.facts);
+  if(measured){mergeFacts(saved.facts,session.facts);if(mode==='retention'){for(const [key,f] of Object.entries(session.facts)){const r=f.recent[0];if(r)applyReview(key,r.ok,r.ms);}}seedReviews();}
   saved.lastFacts=session.facts;saved.lastMode=mode;saved.lastMeta={legacy:false,measured,entry:rec.entry,paused:rec.paused};
   saved.history=[rec,...saved.history].slice(0,100);
   if(pb)saved.bests[session.key]=rec;save();
@@ -408,7 +425,8 @@ function finish(completed){
  $('resultDetail').textContent=session.attempts+' attempts · longest streak '+session.bestStreak+' · '+Math.round(elapsed/1000)+' s'+(session.unanswered?' · final question not submitted':'');
  let prev=session.lastComparable,rate=pace(rec.correct,elapsed),prevRate=prev?pace(prev.correct,prev.elapsed):null;
  if(comparable(rec)&&prev&&rate!=null&&prevRate!=null){let diff=rate-prevRate,acc=100*(rec.correct/Math.max(1,rec.attempts)-prev.correct/Math.max(1,prev.attempts));$('resultComparison').textContent=(diff>=0?'+':'')+diff.toFixed(1)+' correct/min · '+(acc>=0?'+':'')+Math.round(acc)+' percentage points vs previous comparable round';}
- else $('resultComparison').textContent=measured?'Measured recall updated.':rec.entry==='auto'||rec.paused?'Saved as practice only.':mode==='reverse'?'Missing-factor results saved separately.':'';
+ else $('resultComparison').textContent=mode==='retention'?(measured?'Retention schedule updated. Incorrect or slow facts return in 24 hours.':'Paused review: schedule unchanged.'):measured?'Measured recall updated.':rec.entry==='auto'||rec.paused?'Saved as practice only.':mode==='reverse'?'Missing-factor results saved separately.':'';
+ if(session.target!=null&&comparable(rec)&&rate!=null)$('resultComparison').textContent+=' · Target '+session.target+' correct/min: '+(rate>=session.target&&rec.correct/rec.attempts>=REQUIRED_ACCURACY?'achieved':'keep practising')+'.';
  setStatus(completed?'Complete':'Ended');
  $('scoreValue').textContent=rec.correct;$('accuracyValue').textContent=pct(rec.attempts,rec.correct);$('paceValue').textContent=rate==null||isUntimed()?'—':rate.toFixed(1);
  if(completed){$('timeValue').textContent='0';$('timerBar').style.width='0%';}
@@ -418,25 +436,25 @@ function endRound(){
  if(phase==='countdown'||phase==='paused'&&pausedFrom==='countdown'){cancelAnimationFrame(frame);phase='ready';renderSettings();showReady();return;}
  finish(false);
 }
-function classify(f,measured){
+function classify(f,measured,key){
  if(!f)return {cls:'none',label:'Not practised',avg:null,n:0,c:0,days:0};
  if(!measured)return {cls:'unassessed',label:'Practice only',avg:f.c?f.ms/f.c:null,n:f.a,c:f.c,days:0};
  let r=recentStats(getRecent(f));if(!r.n)return {cls:'none',label:'Not yet measured',avg:null,...r};
  let cls,label,acc=r.c/r.n;
  if(acc<.8){cls='miss';label='Frequently incorrect';}
  else if(r.avg!=null&&r.avg>4000){cls='slow';label='Accurate but slow';}
- else if(r.n>=5&&acc>=.9&&r.avg!=null&&r.avg<=2000&&r.days>=2){cls='retained';label='Retained across days';}
- else if(r.n>=3&&acc>=.9&&r.avg!=null&&r.avg<=2000){cls='fast';label='Consistently fast';}
+ else if(consistent(r)&&saved.retention[key]?.stage===3){cls='retained';label='Passed 1-, 3- and 7-day reviews';}
+ else if(consistent(r)){cls='fast';label='Consistently fast';}
  else{cls='building';label='Developing recall';}
  return {cls,label,...r};
 }
 function makeLegend(measured){
- const items=measured?[['none','Not practised'],['miss','Below 80% accuracy'],['slow','Slow: >4 s'],['building','Developing'],['fast','Fast: 3+ trials'],['retained','Retained: 5+ trials, 2+ days']]:[['none','Not practised'],['unassessed','Practice data (not mastery)']];
+ const items=measured?[['none','Not practised'],['miss','Below 80% accuracy'],['slow','Slow: >4 s'],['building','Developing'],['fast','Fast: consistent recall'],['retained','Retained: 3 spaced reviews passed']]:[['none','Not practised'],['unassessed','Practice data (not mastery)']];
  $('legend').replaceChildren();for(let [cls,label] of items){let item=document.createElement('span'),swatch=document.createElement('i');swatch.className='swatch cell-'+cls;item.append(swatch,document.createTextNode(label));$('legend').append(item);}
 }
 function tryLabel(r){return MODES[r.mode]?.name||r.mode||'Practice';}
 function trendGroups(){
- let groups=new Map();for(let r of saved.history){if(!comparable(r))continue;let key=recKey(r);if(!groups.has(key))groups.set(key,{label:(separateMode(r.mode)==='sprint'?'Sprint / PB':tryLabel(r))+' · '+tableList(r.tables)+' · '+(r.mode==='survival'?'3 lives':r.duration+' s'),rows:[]});groups.get(key).rows.push(r);}
+ let groups=new Map();for(let r of saved.history){if(!comparable(r))continue;let key=recKey(r);if(!groups.has(key))groups.set(key,{label:(r.version===2?'Earlier · ':'Balanced · ')+(separateMode(r.mode)==='sprint'?'Sprint / PB':tryLabel(r))+' · '+tableList(r.tables)+' · '+(r.mode==='survival'?'3 lives':r.duration+' s'),rows:[]});groups.get(key).rows.push(r);}
  return groups;
 }
 function renderTrend(){
@@ -467,27 +485,27 @@ function renderProgress(){
  let vals=Object.values(data),attempts=vals.reduce((s,f)=>s+f.a,0),correct=vals.reduce((s,f)=>s+f.c,0),ms=vals.reduce((s,f)=>s+f.ms,0);
  for(const [id,scope] of [['sessionGrid','last'],['totalGrid','total'],['earlierGrid','earlier']]){$(id).setAttribute('aria-pressed',String(gridScope===scope));$(id).style.borderColor=gridScope===scope?'var(--mint)':'var(--line)';}
  $('summaryFacts').textContent=vals.length+' / 144';$('summaryCorrect').textContent=correct;$('summaryAccuracy').textContent=pct(attempts,correct);$('summarySpeed').textContent=fmtSec(correct?ms/correct:null);
- $('gridIntro').textContent=measured?'Colours use the latest 8 measured attempts per fact. Green requires 3+ attempts, at least 90% accuracy and an average of 2 s or less. Blue additionally requires 5+ attempts across at least 2 days.':'Earlier, auto-check, paused or missing-factor practice is shown separately. It does not count towards measured multiplication mastery.';
+ $('gridIntro').textContent=measured?'Cells show median correct time in the latest 8 measured attempts per fact. Green requires 3+ attempts, at least 90% accuracy, median correct time ≤2 s and at least 80% of attempts correct within 3 s. Blue adds successful spaced reviews after 1, 3 and 7 days.':'Earlier, auto-check, paused or missing-factor practice is shown separately. It does not count towards measured multiplication mastery.';
  makeLegend(measured);
  let table=$('heatmap');table.replaceChildren();let head=document.createElement('tr');for(let i=0;i<=12;i++){let th=document.createElement('th');th.scope='col';th.textContent=i||'×';head.append(th);}table.append(head);
  for(let a=1;a<=12;a++){
   let tr=document.createElement('tr'),th=document.createElement('th');th.scope='row';th.textContent=a;tr.append(th);
   for(let b=1;b<=12;b++){
-   let td=document.createElement('td'),button=document.createElement('button'),f=data[a+'x'+b],status=classify(f,measured);
-   button.className='cell-'+status.cls;button.textContent=!f?'·':status.avg===null?'×':(status.avg/1000).toFixed(1);
+   let td=document.createElement('td'),button=document.createElement('button'),f=data[a+'x'+b],status=classify(f,measured,a+'x'+b);
+   button.className='cell-'+status.cls;button.textContent=!f?'·':status.avg===null?'×':((measured?status.median:status.avg)/1000).toFixed(1);
    let expression=gridScope==='last'&&saved.lastMode==='reverse'?a+' × ? = '+a*b+' (answer '+b+')':a+' × '+b+' = '+a*b;
-   let detail=expression+' · '+status.label+(f?' · '+status.c+' of '+status.n+' correct ('+pct(status.n,status.c)+') · avg '+fmtSec(status.avg)+(measured?' · '+status.days+' practice day'+(status.days===1?'':'s'):''):'');
+   let detail=expression+' · '+status.label+(f?' · '+status.c+' of '+status.n+' correct ('+pct(status.n,status.c)+') · avg '+fmtSec(status.avg)+(measured?' · median '+fmtSec(status.median)+' · '+pct(status.n,status.quick)+' correct within 3 s · '+status.days+' practice day'+(status.days===1?'':'s'):''):'');
    button.title=detail;button.setAttribute('aria-label',detail);button.onclick=()=>{$('gridDetail').textContent=detail;};td.append(button);tr.append(td);
   }table.append(tr);
  }
  $('gridDetail').textContent='Select a fact for its accuracy, recall time and evidence.';
  // Use measured totals even when the student is viewing older or automatic rounds.
  let ranks=Object.entries(saved.facts).map(([key,f])=>{let r=recentStats(getRecent(f));return {key,r,weight:r.n?8*(1-r.c/r.n)+(r.avg==null?6:r.avg/1000)+(r.n<3?1:0):0};}).filter(x=>x.r.n);
- ranks.sort((a,b)=>b.weight-a.weight);recommendedFacts=ranks.filter(x=>x.r.c/x.r.n<.9||x.r.avg>2000||x.r.n<3).slice(0,4);
+ ranks.sort((a,b)=>b.weight-a.weight);recommendedFacts=ranks.filter(x=>!consistent(x.r)).slice(0,4);
  recommendation=[...new Set(recommendedFacts.map(r=>Number(r.key.split('x')[0])))].slice(0,3);
  $('recommendTitle').textContent=recommendation.length?'Practise these facts':'Build your recall';
  $('recommendText').textContent=recommendation.length?recommendedFacts.map(r=>r.key.replace('x',' × ')).join(', ')+' · Mastery mode will prioritise weaker facts.':vals.length?'Keep practising different tables to collect more evidence.':'Complete a measured round using Enter to get a personalised recommendation.';
- $('practiseBtn').disabled=isActive();renderTrend();
+ $('practiseBtn').disabled=isActive();renderReviews();renderTrend();
  let h=$('history');h.replaceChildren();
  if(!saved.history.length){let p=document.createElement('p');p.className='empty';p.textContent='No practice rounds yet.';h.append(p);}
  else{
@@ -495,7 +513,7 @@ function renderProgress(){
   let body=document.createElement('tbody');for(let r of saved.history.slice(0,12)){
    let tr=document.createElement('tr'),p=pace(r.correct,r.elapsed);
    let type=r.legacy?'Earlier v1.0':r.personalBest?'★ Personal best':r.entry==='auto'?'Auto-check':r.paused?'Paused practice':r.mode==='reverse'?'Missing-factor':!r.completed?'Ended early':'Measured';
-   for(let v of [tryLabel(r),tableList(r.tables||[]),r.correct,pct(r.attempts,r.correct),r.mode==='practice'||p==null?'—':p.toFixed(1),fmtSec(r.avg),type]){let td=document.createElement('td');td.textContent=v;tr.append(td);}body.append(tr);
+   for(let v of [tryLabel(r),tableList(r.tables||[]),r.correct,pct(r.attempts,r.correct),['practice','retention'].includes(r.mode)||p==null?'—':p.toFixed(1),fmtSec(r.avg),type]){let td=document.createElement('td');td.textContent=v;tr.append(td);}body.append(tr);
   }t.append(body);h.append(t);
  }
 }
@@ -509,13 +527,15 @@ $('changeChallenge').onclick=()=>{showReady();showTab('play');};
 $('playTab').onclick=()=>showTab('play');$('progressTab').onclick=()=>showTab('progress');$('showProgress').onclick=()=>{gridScope='last';showTab('progress');};$('sessionGrid').onclick=()=>{gridScope='last';renderProgress();};$('totalGrid').onclick=()=>{gridScope='total';renderProgress();};$('earlierGrid').onclick=()=>{gridScope='earlier';renderProgress();};
 $('trendSelect').onchange=()=>{trendKey=$('trendSelect').value;renderTrend();};
 $('practiseBtn').onclick=()=>{if(isActive())return;mode='mastery';entryMode='enter';if(recommendation.length)selected=new Set(recommendation);renderSettings();showReady();showTab('play');};
+function renderReviews(){const rows=Object.entries(saved.retention),due=rows.filter(([,r])=>r.stage<3&&r.due<=Date.now()),waiting=rows.filter(([,r])=>r.stage<3&&r.due>Date.now()),done=rows.filter(([,r])=>r.stage===3),next=waiting.length?Math.min(...waiting.map(([,r])=>r.due)):null;$('reviewDue').textContent=due.length;$('reviewPending').textContent=waiting.length;$('reviewDone').textContent=done.length;$('reviewNote').textContent=due.length?'Ready for a spaced recall check.':next?'Next review: '+new Date(next).toLocaleDateString('en-AU')+'.':'Build consistent recall to unlock scheduled reviews.';$('reviewBtn').disabled=!due.length||isActive();}
+$('reviewBtn').onclick=()=>{if(isActive())return;selected=new Set(PRESETS[3].tables);selectMode('retention');showTab('play');};
 $('resetHistory').onclick=()=>{if(isActive()){alert('End your current round before clearing progress.');return;}if(confirm('Clear all saved practice, earlier results and personal bests on this device?')){saved=fresh(saved.sound);gridScope='total';trendKey='';save();renderProgress();showReady();}};
 $('sound').onclick=()=>{saved.sound=!saved.sound;updateSound();save();if(saved.sound)tone(true);};
 $('fullscreen').onclick=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else if(document.documentElement.requestFullscreen)await document.documentElement.requestFullscreen();else alert('Full screen is not available in this browser.');}catch{alert('Full screen is not available in this preview. Open the game in a browser.');}};
 document.addEventListener('fullscreenchange',()=>$('fullscreen').textContent=document.fullscreenElement?'⛶ Exit full screen':'⛶ Full screen');
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&['playing','feedback'].includes(phase))pause();});
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&['playing','feedback','countdown'].includes(phase))pause();});
-updateSound();renderSettings();showReady();save();
+seedReviews();updateSound();renderSettings();showReady();save();
 </script>
 </body>
 </html>
