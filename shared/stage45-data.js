@@ -148,6 +148,156 @@ window.SCISIMS_STAGE45 = {
   ],
   "resources": [
 {
+  "title": "Acids, Bases and Indicators",
+  "description": "Investigate pH, indicator colour, dilution and strong acid–base neutralisation.",
+  "path": "ChemSims/AcidsBasesIndicators/",
+  "tags": [
+    "Year 10",
+    "Stage 5",
+    "Reactions",
+    "Acids",
+    "Bases",
+    "pH",
+    "Indicators",
+    "Neutralisation",
+    "Year 7",
+    "Solutions and mixtures"
+  ],
+  "type": "Simulation",
+  "id": "chemsims-acidsbasesindicators",
+  "workingScientifically": [
+    "Observing",
+    "Questioning and predicting",
+    "Conducting investigations",
+    "Processing data and information",
+    "Analysing data and information",
+    "Communicating"
+  ],
+  "depthStudy": true,
+  "mappings": [
+    {
+      "module": "10.2",
+      "relevance": "Core"
+    },
+    {
+      "module": "7.4",
+      "relevance": "Supporting"
+    }
+  ]
+},
+{
+  "title": "Energy Transfers and Sankey Diagrams",
+  "description": "Build proportional energy-flow diagrams and compare useful output, dissipated energy and overall efficiency.",
+  "path": "PhySims/EnergySankey/",
+  "tags": [
+    "Year 9",
+    "Stage 5",
+    "Energy",
+    "Efficiency",
+    "Sankey diagram",
+    "Conservation of energy"
+  ],
+  "type": "Simulation",
+  "id": "physims-energysankey",
+  "workingScientifically": [
+    "Observing",
+    "Questioning and predicting",
+    "Conducting investigations",
+    "Processing data and information",
+    "Analysing data and information",
+    "Communicating"
+  ],
+  "depthStudy": true,
+  "mappings": [
+    {
+      "module": "9.1",
+      "relevance": "Core"
+    },
+    {
+      "module": "8.3",
+      "relevance": "Supporting"
+    }
+  ]
+},
+{
+  "title": "Free-Body Diagram Builder",
+  "description": "Select external forces, check free-body diagrams and calculate the resultant force and acceleration.",
+  "path": "PhySims/FreeBodyDiagramBuilder/",
+  "tags": [
+    "Year 7",
+    "Stage 4",
+    "Forces",
+    "Year 10",
+    "Stage 5",
+    "Waves and motion",
+    "Newton’s laws",
+    "Force vectors",
+    "Acceleration"
+  ],
+  "type": "Simulation",
+  "id": "physims-freebodydiagrambuilder",
+  "workingScientifically": [
+    "Observing",
+    "Questioning and predicting",
+    "Conducting investigations",
+    "Processing data and information",
+    "Analysing data and information",
+    "Communicating"
+  ],
+  "depthStudy": true,
+  "mappings": [
+    {
+      "module": "7.2",
+      "relevance": "Core"
+    },
+    {
+      "module": "10.3",
+      "relevance": "Core"
+    }
+  ]
+},
+{
+  "title": "Virtual Chemistry Laboratory",
+  "description": "Use qualitative evidence, a blank control and multiple virtual tests to identify unknown solutions.",
+  "path": "ChemSims/VirtualChemistryLab/",
+  "tags": [
+    "Year 8",
+    "Stage 4",
+    "Change",
+    "Year 10",
+    "Stage 5",
+    "Reactions",
+    "Precipitation",
+    "Conductivity",
+    "Working scientifically"
+  ],
+  "type": "Simulation",
+  "id": "chemsims-virtualchemistrylab",
+  "workingScientifically": [
+    "Observing",
+    "Questioning and predicting",
+    "Conducting investigations",
+    "Processing data and information",
+    "Analysing data and information",
+    "Communicating"
+  ],
+  "depthStudy": true,
+  "mappings": [
+    {
+      "module": "8.3",
+      "relevance": "Core"
+    },
+    {
+      "module": "10.2",
+      "relevance": "Core"
+    },
+    {
+      "module": "10.4",
+      "relevance": "Supporting"
+    }
+  ]
+},
+{
   "title": "Stellar Life Cycle",
   "description": "Explore stellar mass, evolutionary pathways, main-sequence lifetime and possible remnants.",
   "path": "EarthSims/StellarLifeCycle/",
