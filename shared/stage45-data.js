@@ -1180,7 +1180,7 @@ window.SCISIMS_STAGE45 = {
       "id": "teachersims-mysterysound",
       "title": "Mystery Sounds",
       "path": "TeacherSims/MysterySound/",
-      "description": "Listen to authentic recordings and use evidence to distinguish observations from inferences. Includes a sound-wave discussion and optional clues and choices.",
+      "description": "Identify 25 authentic recordings across five packs and distinguish observation from inference. Optional clues, choices, timers and individual or team modes support differentiated sound-wave discussions.",
       "type": "Teacher tool",
       "tags": [
         "Sound",
