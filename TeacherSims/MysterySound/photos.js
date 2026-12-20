@@ -224,5 +224,230 @@ const REVEAL_PHOTOS = {
     "license": "CC BY-SA 4.0",
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
     "alt": "Bicycle handlebars with a bell"
+  },
+  "26": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/85/A_Beagle_looking_incredulous_with_mouth_open.jpg/500px-A_Beagle_looking_incredulous_with_mouth_open.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:A_Beagle_looking_incredulous_with_mouth_open.jpg",
+    "title": "A Beagle looking incredulous with mouth open.jpg",
+    "author": "Slyronit",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "alt": "Beagle with its mouth open"
+  },
+  "27": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/60/Domestic_cat_resting_indoors.jpg/500px-Domestic_cat_resting_indoors.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Domestic_cat_resting_indoors.jpg",
+    "title": "Domestic cat resting indoors.jpg",
+    "author": "Confidence24",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "alt": "Domestic cat resting indoors"
+  },
+  "28": {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/6f/Cob_normand_hennissant.jpg/960px-Cob_normand_hennissant.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Cob_normand_hennissant.jpg",
+    "title": "Cob normand hennissant.jpg",
+    "author": "Amélie Tsaag Valren",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "alt": "Horse neighing"
+  },
+  "29": {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/9/92/Mudchute_farm_cow.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Mudchute_farm_cow.jpg",
+    "title": "Mudchute farm cow.jpg",
+    "author": "Caroline Ford",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "alt": "Cow at Mudchute farm"
+  },
+  "30": {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/be/Sheep_farm.jpg/500px-Sheep_farm.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Sheep_farm.jpg",
+    "title": "Sheep farm.jpg",
+    "author": "Lady01v",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "alt": "Sheep on a farm"
+  },
+  "31": {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7f/Rooster_crowing_nsw.jpg/500px-Rooster_crowing_nsw.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Rooster_crowing_nsw.jpg",
+    "title": "Rooster crowing nsw.jpg",
+    "author": "Steev Selby",
+    "license": "CC BY-SA 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+    "alt": "Rooster crowing in New South Wales"
+  },
+  "32": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fc/Hands-Clapping.jpg/960px-Hands-Clapping.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Hands-Clapping.jpg",
+    "title": "Hands-Clapping.jpg",
+    "author": "Evan-Amos",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "alt": "Hands positioned to clap"
+  },
+  "33": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c8/Finger_schnippen.jpg/960px-Finger_schnippen.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Finger_schnippen.jpg",
+    "title": "Finger schnippen.jpg",
+    "author": "Zauberkiste",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "alt": "Hand demonstrating finger snapping"
+  },
+  "34": {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/5e/Queens_Community_Art_Center-_I._36-76_Roosevelt_Avenue%2C_Queens_%28NYPL_b13668355-482625%29.jpg/960px-Queens_Community_Art_Center-_I._36-76_Roosevelt_Avenue%2C_Queens_%28NYPL_b13668355-482625%29.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Queens_Community_Art_Center-_I._36-76_Roosevelt_Avenue%2C_Queens_(NYPL_b13668355-482625).jpg",
+    "title": "Queens Community Art Center- I. 36-76 Roosevelt Avenue, Queens (NYPL b13668355-482625).jpg",
+    "author": "Berenice Abbott",
+    "license": "Public domain",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "alt": "Boy with lips pursed as if whistling"
+  },
+  "35": {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/0b/Cracking_knuckles.jpg/960px-Cracking_knuckles.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Cracking_knuckles.jpg",
+    "title": "Cracking knuckles.jpg",
+    "author": "Jaysin Trevino",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+    "alt": "Hands demonstrating knuckle cracking"
+  },
+  "36": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/65/Whitewater_falls_1.jpg/500px-Whitewater_falls_1.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Whitewater_falls_1.jpg",
+    "title": "Whitewater falls 1.jpg",
+    "author": "Drmies",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "alt": "Water cascading down a waterfall"
+  },
+  "37": {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/5/52/3.5cm_hail.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:3.5cm_hail.jpg",
+    "title": "3.5cm hail.jpg",
+    "author": "Bidgee",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "alt": "Hailstone photographed in Wagga Wagga"
+  },
+  "38": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e8/Bickley_Brook%2C_Western_Australia%2C_November_2024_03.jpg/960px-Bickley_Brook%2C_Western_Australia%2C_November_2024_03.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Bickley_Brook%2C_Western_Australia%2C_November_2024_03.jpg",
+    "title": "Bickley Brook, Western Australia, November 2024 03.jpg",
+    "author": "Calistemon",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "alt": "Bickley Brook in Western Australia"
+  },
+  "39": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/16/%D0%A2%D1%80%D0%B5%D1%89%D0%B8%D0%BD%D0%B0_%D0%BD%D0%B0_%D0%BB%D1%8C%D0%B4%D1%83_%D0%91%D0%B0%D0%B9%D0%BA%D0%B0%D0%BB%D0%B0.jpg/960px-%D0%A2%D1%80%D0%B5%D1%89%D0%B8%D0%BD%D0%B0_%D0%BD%D0%B0_%D0%BB%D1%8C%D0%B4%D1%83_%D0%91%D0%B0%D0%B9%D0%BA%D0%B0%D0%BB%D0%B0.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:%D0%A2%D1%80%D0%B5%D1%89%D0%B8%D0%BD%D0%B0_%D0%BD%D0%B0_%D0%BB%D1%8C%D0%B4%D1%83_%D0%91%D0%B0%D0%B9%D0%BA%D0%B0%D0%BB%D0%B0.jpg",
+    "title": "Трещина на льду Байкала.jpg",
+    "author": "Ted.ns",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "alt": "Crack in frozen Lake Baikal"
+  },
+  "40": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/24/CH-47_Chinook.jpg/960px-CH-47_Chinook.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:CH-47_Chinook.jpg",
+    "title": "CH-47 Chinook.jpg",
+    "author": "DiverAndy1",
+    "license": "CC0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "alt": "Chinook helicopter"
+  },
+  "41": {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d5/External_33.6k_serial_dial-up_modem.jpg/960px-External_33.6k_serial_dial-up_modem.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:External_33.6k_serial_dial-up_modem.jpg",
+    "title": "External 33.6k serial dial-up modem.jpg",
+    "author": "Frunze103",
+    "license": "CC0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "alt": "External dial-up modem"
+  },
+  "42": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/20/Chainsaw_resting_on_a_gravel_surface_after_cutting_wood_in_a_backyard.jpg/960px-Chainsaw_resting_on_a_gravel_surface_after_cutting_wood_in_a_backyard.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Chainsaw_resting_on_a_gravel_surface_after_cutting_wood_in_a_backyard.jpg",
+    "title": "Chainsaw resting on a gravel surface after cutting wood in a backyard.jpg",
+    "author": "Shixart1985",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+    "alt": "Chainsaw resting on gravel"
+  },
+  "43": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b8/Canon_T50_with_28mm_lens.jpg/960px-Canon_T50_with_28mm_lens.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Canon_T50_with_28mm_lens.jpg",
+    "title": "Canon T50 with 28mm lens.jpg",
+    "author": "Lewis Collard",
+    "license": "Attribution",
+    "licenseUrl": "https://commons.wikimedia.org/wiki/File:Canon_T50_with_28mm_lens.jpg",
+    "alt": "Canon T50 film camera"
+  },
+  "44": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ed/WE500dialphone.jpg/960px-WE500dialphone.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:WE500dialphone.jpg",
+    "title": "WE500dialphone.jpg",
+    "author": "ProhibitOnions",
+    "license": "Public domain",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "alt": "Western Electric Model 500 telephone"
+  },
+  "45": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ea/Plain_door_knocker_in_Chapel_Hill.jpg/500px-Plain_door_knocker_in_Chapel_Hill.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Plain_door_knocker_in_Chapel_Hill.jpg",
+    "title": "Plain door knocker in Chapel Hill.jpg",
+    "author": "Mx. Granger",
+    "license": "CC0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "alt": "Metal door knocker"
+  },
+  "46": {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/bd/Early_Imperial_Australian_Coins.jpg/960px-Early_Imperial_Australian_Coins.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Early_Imperial_Australian_Coins.jpg",
+    "title": "Early Imperial Australian Coins.jpg",
+    "author": "Designguy84",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "alt": "Historical Australian coins"
+  },
+  "47": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/96/Person_turning_a_page_in_an_open_book_while_seated_indoors.jpg/960px-Person_turning_a_page_in_an_open_book_while_seated_indoors.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Person_turning_a_page_in_an_open_book_while_seated_indoors.jpg",
+    "title": "Person turning a page in an open book while seated indoors.jpg",
+    "author": "Shixart1985",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+    "alt": "Person turning the page of a book"
+  },
+  "48": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3f/Waschmaschine-Toplader.jpg/330px-Waschmaschine-Toplader.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Waschmaschine-Toplader.jpg",
+    "title": "Waschmaschine-Toplader.jpg",
+    "author": "Gmhofmann",
+    "license": "Public domain",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "alt": "Top-loading washing machine"
+  },
+  "49": {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3e/Scissor-for-paper.jpg/960px-Scissor-for-paper.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Scissor-for-paper.jpg",
+    "title": "Scissor-for-paper.jpg",
+    "author": "Pavel Krok",
+    "license": "CC BY-SA 2.5",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.5/",
+    "alt": "Scissors designed for paper"
+  },
+  "50": {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/0a/Flush_toilet_bowl.jpg/500px-Flush_toilet_bowl.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Flush_toilet_bowl.jpg",
+    "title": "Flush toilet bowl.jpg",
+    "author": "Dee.lite",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "alt": "Toilet bowl"
   }
 };
