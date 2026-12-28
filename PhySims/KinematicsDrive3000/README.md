@@ -1,4 +1,4 @@
-# Kinematics Drive 3000 — Leppington v3.3
+# Kinematics Drive 3000 — Leppington v3.4
 
 Offline educational driving simulation for secondary science, with a 5 × 5 km map around Leppington NSW, dry roads, no traffic, an endless test road, and eight investigation chapters.
 
@@ -9,12 +9,19 @@ Open `index.html` directly in a modern browser. No setup, account, external scri
 1. Extract this ZIP locally.
 2. Copy the contents into the chosen folder within the existing SciSims GitHub Pages source (for example, `Physics/KinematicsDrive3000/` if that matches the repository structure).
 3. Commit the files without replacing the repository's existing home page or workflow. The folder's `index.html` is the entry page. Preserve the existing Pages configuration.
-4. Once GitHub Pages has published, open that folder URL. Confirm that the version header reads 3.3.
+4. Once GitHub Pages has published, open that folder URL. Confirm that the version header reads 3.4.
 5. Test on a school-managed device: W/arrow forward, R reverse, S/arrow brake, A/D or left/right steering, pause, collisions, off-road resistance, GPS, campaign, graphs, session JSON and CSV downloads.
 
 The HTML is self-contained; it does not download the separate data files. Keep `DATA_SOURCES.md` and the two machine-readable datasets alongside the game for provenance. No external service receives student recordings. Students export their own CSV/session files and campaign progress when needed.
 
 The classroom guide and investigation sheets are accessible in the simulation. Student reflections require teacher judgement; campaign files are student-editable and are not secure assessment records.
+
+## Release 3.4 — Design your own motion
+- Graph match now includes a custom profile editor with 2–12 editable time/signed-velocity points and three examples.
+- Preview any of the four linked target graphs; check distance, displacement and final velocity predictions; export target points separately from measured samples.
+- Validate time order, explicit zero crossing, speed limits and achievable full-pedal asphalt acceleration/braking. Target duration 4–60 s.
+- Existing challenge codes now carry custom points. Retry and phase comparison require the exact same custom profile, and the recording setup records its points.
+- No changes to vehicle integration, original templates, campaign or original raw sample export.
 
 ## Release 3.3 — Graph matching debrief
 - Phase-specific, simulation-time-weighted RMSE and signed mean error for all eight target motion profiles and all four graph types.
