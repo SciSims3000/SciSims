@@ -1,4 +1,4 @@
-# Kinematics Drive 3000 — Leppington v3.2
+# Kinematics Drive 3000 — Leppington v3.3
 
 Offline educational driving simulation for secondary science, with a 5 × 5 km map around Leppington NSW, dry roads, no traffic, an endless test road, and eight investigation chapters.
 
@@ -9,12 +9,19 @@ Open `index.html` directly in a modern browser. No setup, account, external scri
 1. Extract this ZIP locally.
 2. Copy the contents into the chosen folder within the existing SciSims GitHub Pages source (for example, `Physics/KinematicsDrive3000/` if that matches the repository structure).
 3. Commit the files without replacing the repository's existing home page or workflow. The folder's `index.html` is the entry page. Preserve the existing Pages configuration.
-4. Once GitHub Pages has published, open that folder URL. Confirm that the version header reads 3.2.
+4. Once GitHub Pages has published, open that folder URL. Confirm that the version header reads 3.3.
 5. Test on a school-managed device: W/arrow forward, R reverse, S/arrow brake, A/D or left/right steering, pause, collisions, off-road resistance, GPS, campaign, graphs, session JSON and CSV downloads.
 
 The HTML is self-contained; it does not download the separate data files. Keep `DATA_SOURCES.md` and the two machine-readable datasets alongside the game for provenance. No external service receives student recordings. Students export their own CSV/session files and campaign progress when needed.
 
 The classroom guide and investigation sheets are accessible in the simulation. Student reflections require teacher judgement; campaign files are student-editable and are not secure assessment records.
+
+## Release 3.3 — Graph matching debrief
+- Phase-specific, simulation-time-weighted RMSE and signed mean error for all eight target motion profiles and all four graph types.
+- Identifies the fully measured phase with the largest RMSE; incomplete or missing periods are labelled.
+- Previous completed attempt comparison for identical graph kind, profile, peak speed and duration; one-click repeat and phase evidence CSV.
+- Optional live numerical coaching (the graph itself stays visible). All scoring, physics and original raw sample exports remain unchanged.
+- Phase comparison history is session-only. Export phase evidence before closing the simulation.
 
 ## Release 3.2 — Classroom readiness
 - Optional paused 3-second graphics check, with downloadable diagnostic JSON and an estimated clock capacity. It does not benchmark actual physics load.
