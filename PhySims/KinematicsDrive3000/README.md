@@ -1,0 +1,26 @@
+# Kinematics Drive 3000 — Leppington v3.1
+
+Offline educational driving simulation for secondary science, with a 5 × 5 km map around Leppington NSW, dry roads, no traffic, an endless test road, and eight investigation chapters.
+
+## Run locally
+Open `index.html` directly in a modern browser. No setup, account, external scripts, API key or internet connection is required for driving. WebGL 3D is preferred; the compatibility renderer also works without WebGL.
+
+## GitHub Pages deployment
+1. Extract this ZIP locally.
+2. Copy the contents into the chosen folder within the existing SciSims GitHub Pages source (for example, `Physics/KinematicsDrive3000/` if that matches the repository structure).
+3. Commit the files without replacing the repository's existing home page or workflow. The folder's `index.html` is the entry page. Preserve the existing Pages configuration.
+4. Once GitHub Pages has published, open that folder URL. Confirm that the version header reads 3.1.
+5. Test on a school-managed device: W/arrow forward, R reverse, S/arrow brake, A/D or left/right steering, pause, collisions, off-road resistance, GPS, campaign, graphs, session JSON and CSV downloads.
+
+The HTML is self-contained; it does not download the separate data files. Keep `DATA_SOURCES.md` and the two machine-readable datasets alongside the game for provenance. No external service receives student recordings. Students export their own CSV/session files and campaign progress when needed.
+
+The classroom guide and investigation sheets are accessible in the simulation. Student reflections require teacher judgement; campaign files are student-editable and are not secure assessment records.
+
+## Release 3.1
+- Revised right-hand-drive cockpit with live metric speed, distance, recording clock and pedal input.
+- Direction-aware dry-day sky and softer procedural ground and road textures.
+- 600 illustrative roadside trees, which respect road and building clearance checks and the roadside detail toggle.
+- 10 m visual reference marks along the flat endless test road.
+- Fixed 60 Hz physics and 10 Hz data recording retained; original collision geometry, navigation graph and all v3.0 campaign chapters preserved.
+
+The scene is stylised and is not a surveyed reconstruction, and the GPS is not a real-world navigation tool. Before publishing publicly, retain the attributions and review the source licence notices.
