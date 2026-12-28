@@ -1,4 +1,4 @@
-# Kinematics Drive 3000 — Leppington v3.1
+# Kinematics Drive 3000 — Leppington v3.2
 
 Offline educational driving simulation for secondary science, with a 5 × 5 km map around Leppington NSW, dry roads, no traffic, an endless test road, and eight investigation chapters.
 
@@ -9,12 +9,19 @@ Open `index.html` directly in a modern browser. No setup, account, external scri
 1. Extract this ZIP locally.
 2. Copy the contents into the chosen folder within the existing SciSims GitHub Pages source (for example, `Physics/KinematicsDrive3000/` if that matches the repository structure).
 3. Commit the files without replacing the repository's existing home page or workflow. The folder's `index.html` is the entry page. Preserve the existing Pages configuration.
-4. Once GitHub Pages has published, open that folder URL. Confirm that the version header reads 3.1.
+4. Once GitHub Pages has published, open that folder URL. Confirm that the version header reads 3.2.
 5. Test on a school-managed device: W/arrow forward, R reverse, S/arrow brake, A/D or left/right steering, pause, collisions, off-road resistance, GPS, campaign, graphs, session JSON and CSV downloads.
 
 The HTML is self-contained; it does not download the separate data files. Keep `DATA_SOURCES.md` and the two machine-readable datasets alongside the game for provenance. No external service receives student recordings. Students export their own CSV/session files and campaign progress when needed.
 
 The classroom guide and investigation sheets are accessible in the simulation. Student reflections require teacher judgement; campaign files are student-editable and are not secure assessment records.
+
+## Release 3.2 — Classroom readiness
+- Optional paused 3-second graphics check, with downloadable diagnostic JSON and an estimated clock capacity. It does not benchmark actual physics load.
+- Live clock-pace display compares simulated time with elapsed real time; exports retain the fixed simulation timestamps.
+- One-click Classroom graphics / Low-load 2D and restore display defaults. Mirror can be disabled independently of reverse camera. No changes to collision geometry, materials or physics.
+- Five-step controls practice on the endless road: drive, brake, reverse, change direction and brake to rest, then review real recorded signed velocity.
+- Performance on NSW DoE school hardware still requires an on-device pilot.
 
 ## Release 3.1
 - Revised right-hand-drive cockpit with live metric speed, distance, recording clock and pedal input.
