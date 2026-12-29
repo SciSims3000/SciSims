@@ -1,4 +1,4 @@
-# Kinematics Drive 3000 — Leppington v3.6
+# Kinematics Drive 3000 — Leppington v3.7
 
 Offline educational driving simulation for secondary science, with a 5 × 5 km map around Leppington NSW, dry roads, no traffic, an endless test road, and eight investigation chapters.
 
@@ -9,12 +9,18 @@ Open `index.html` directly in a modern browser. No setup, account, external scri
 1. Extract this ZIP locally.
 2. Copy the contents into the chosen folder within the existing SciSims GitHub Pages source (for example, `Physics/KinematicsDrive3000/` if that matches the repository structure).
 3. Commit the files without replacing the repository's existing home page or workflow. The folder's `index.html` is the entry page. Preserve the existing Pages configuration.
-4. Once GitHub Pages has published, open that folder URL. Confirm that the version header reads 3.6.
+4. Once GitHub Pages has published, open that folder URL. Confirm that the version header reads 3.7.
 5. Test on a school-managed device: W/arrow forward, R reverse, S/arrow brake, A/D or left/right steering, pause, collisions, off-road resistance, GPS, campaign, graphs, session JSON and CSV downloads.
 
 The HTML is self-contained; it does not download the separate data files. Keep `DATA_SOURCES.md` and the two machine-readable datasets alongside the game for provenance. No external service receives student recordings. Students export their own CSV/session files and campaign progress when needed.
 
 The classroom guide and investigation sheets are accessible in the simulation. Student reflections require teacher judgement; campaign files are student-editable and are not secure assessment records.
+
+## Release 3.7 — Shareable classroom activity links
+- On the activity launcher, open **Share a classroom activity** to generate a direct link for a built-in mode or pack. The student opens a paused, prepared activity rather than having to select it manually.
+- **Teacher challenge codes & links** shares a configured investigation; **Create pack link** shares the pack draft. The versioned, validated URL fragment contains definitions only, not recordings, pack attempts or predictions. Links longer than 8,000 fragment characters fall back to pack files.
+- Invalid links return to the chooser with a recovery message. Links are read on first load only, so they cannot interrupt an active recording.
+- Automated validation: 35 link checks passed, prior regression suites passed, and compared motion trajectories were unchanged.
 
 ## Release 3.6 — Activity launcher and simplified driving
 - Opening screen offers direct choices for free drive, endless road, four graph challenges, GPS journeys, class packs and controls practice.
