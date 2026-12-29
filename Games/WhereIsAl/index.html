@@ -12,7 +12,7 @@
 <header><a href="../">← SciSims Games</a><h1>Where am I?</h1><span class="right">Scientists • Visual search</span></header>
 <main class="main">
 <p id="clue">Choose a scientist and find them in the crowd.</p>
-<div class="bar"><label for="scientist">Scientist</label><select id="scientist"><option value="all">All scientists</option><option value="einstein">Albert Einstein</option><option value="curie">Marie Curie</option><option value="newton">Isaac Newton</option><option value="hawking">Stephen Hawking</option><option value="democritus">Democritus</option><option value="darwin">Charles Darwin</option><option value="tesla">Nikola Tesla</option><option value="franklin">Rosalind Franklin</option><option value="mendeleev">Dmitri Mendeleev</option><option value="galileo">Galileo Galilei</option><option value="goodall">Jane Goodall</option><option value="pasteur">Louis Pasteur</option><option value="lovelace">Ada Lovelace</option><option value="feynman">Richard Feynman</option><option value="wegener">Alfred Wegener</option></select><label for="collection">Time period</label><select id="collection"><option value="all">All puzzles</option><option value="past">The past</option><option value="present">The present</option><option value="future">The future</option></select><label for="level">Puzzle</label><select id="level"></select><div class="spacer"></div><div class="stats"><span>Found <strong id="found">0/97</strong></span><span>Guesses <strong id="attempts">0</strong></span><span>Time <strong id="time">00:00</strong></span></div></div>
+<div class="bar"><label for="scientist">Scientist</label><select id="scientist"><option value="all">All scientists</option><option value="einstein">Albert Einstein</option><option value="curie">Marie Curie</option><option value="newton">Isaac Newton</option><option value="hawking">Stephen Hawking</option><option value="democritus">Democritus</option><option value="darwin">Charles Darwin</option><option value="tesla">Nikola Tesla</option><option value="franklin">Rosalind Franklin</option><option value="mendeleev">Dmitri Mendeleev</option><option value="galileo">Galileo Galilei</option><option value="goodall">Jane Goodall</option><option value="pasteur">Louis Pasteur</option><option value="lovelace">Ada Lovelace</option><option value="feynman">Richard Feynman</option><option value="wegener">Alfred Wegener</option><option value="carson">Rachel Carson</option></select><label for="collection">Time period</label><select id="collection"><option value="all">All puzzles</option><option value="past">The past</option><option value="present">The present</option><option value="future">The future</option></select><label for="level">Puzzle</label><select id="level"></select><div class="spacer"></div><div class="stats"><span>Found <strong id="found">0/102</strong></span><span>Guesses <strong id="attempts">0</strong></span><span>Time <strong id="time">00:00</strong></span></div></div>
 <section class="stage" id="stage" aria-label="Puzzle">
 <div class="scenehead"><div><h2 id="title"></h2><span class="difficulty" id="difficulty"></span></div><div class="nav"><button id="minus" aria-label="Zoom out">−</button><button id="zoom" aria-label="Reset zoom">100%</button><button id="plus" aria-label="Zoom in">+</button><button id="full">Full screen</button></div></div>
 <div class="viewport" id="viewport"><div id="scene" class="scene" tabindex="0" aria-label="Search image. Click or tap the scientist. With keyboard, use arrow keys to move the crosshair, then Enter to guess."><img id="picture" draggable="false" alt=""><div id="ring" class="ring hidden"></div><div id="cursor" class="cursor"></div></div></div>
@@ -120,7 +120,12 @@ const puzzles=[
  {id:'wegener-greenland',name:'Greenland expedition',era:'past',scientist:'wegener',difficulty:2,box:[781,155,1015,802],answer:[866,204,43]},
  {id:'wegener-fossil-museum',name:'Fossil and geology museum',era:'present',scientist:'wegener',difficulty:3,box:[267,249,505,627],answer:[349,300,43]},
  {id:'wegener-earth-station',name:'Future Earth observation station',era:'future',scientist:'wegener',difficulty:4,box:[1325,434,1442,665],answer:[1385,458,23]},
- {id:'wegener-geology-fair',name:'Future geology fair',era:'future',scientist:'wegener',difficulty:5,box:[1267,649,1331,815],answer:[1298,663,15]}
+ {id:'wegener-geology-fair',name:'Future geology fair',era:'future',scientist:'wegener',difficulty:5,box:[1267,649,1331,815],answer:[1298,663,15]},
+ {id:'carson-marine-lab',name:'Seaside marine laboratory',era:'past',scientist:'carson',difficulty:1,box:[726,25,1232,941],answer:[968,145,122]},
+ {id:'carson-tidepools',name:'Maine tidal pools',era:'past',scientist:'carson',difficulty:2,box:[284,80,513,834],answer:[393,134,57]},
+ {id:'carson-ocean-museum',name:'Ocean life museum',era:'present',scientist:'carson',difficulty:3,box:[1219,258,1387,600],answer:[1286,295,37]},
+ {id:'carson-mangrove-centre',name:'Future mangrove research centre',era:'future',scientist:'carson',difficulty:4,box:[284,261,375,472],answer:[329,282,24]},
+ {id:'carson-wetland-fair',name:'Future coastal sanctuary fair',era:'future',scientist:'carson',difficulty:5,box:[1416,517,1471,633],answer:[1441,529,12]}
 ].map(p=>({scientist:'einstein',...p})).sort((a,b)=>a.difficulty-b.difficulty);
 const scientists={
  einstein:{name:'Albert Einstein',clue:'Wild white hair, a thick white moustache and a brown cardigan.'},
@@ -137,7 +142,8 @@ const scientists={
  pasteur:{name:'Louis Pasteur',clue:'Neatly parted grey hair, a short grey beard and moustache, black frock coat, white shirt, black bow tie, red lapel rosette and a brown notebook.'},
  lovelace:{name:'Ada Lovelace',clue:'Dark brown centre-parted ringlets, a gold floral hair ornament, deep blue Victorian dress with a white lace collar, and a tan notebook.'},
  feynman:{name:'Richard Feynman',clue:'Swept-back dark wavy hair, clean-shaven face, charcoal suit, white open-neck shirt and a burgundy notebook.'},
- wegener:{name:'Alfred Wegener',clue:'Dark side-parted hair, thick dark moustache, round spectacles, olive-brown expedition jacket and a rolled yellow map tied with a blue ribbon.'}
+ wegener:{name:'Alfred Wegener',clue:'Dark side-parted hair, thick dark moustache, round spectacles, olive-brown expedition jacket and a rolled yellow map tied with a blue ribbon.'},
+ carson:{name:'Rachel Carson',clue:'Short dark brown curls, navy cardigan, cream blouse, teal neck scarf and a small olive-green field notebook.'}
 };
 function target(){return scientists[current.scientist].name}
 
