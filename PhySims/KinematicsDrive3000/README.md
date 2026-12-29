@@ -1,4 +1,4 @@
-# Kinematics Drive 3000 — Leppington v3.7
+# Kinematics Drive 3000 — Leppington v3.8
 
 Offline educational driving simulation for secondary science, with a 5 × 5 km map around Leppington NSW, dry roads, no traffic, an endless test road, and eight investigation chapters.
 
@@ -9,12 +9,19 @@ Open `index.html` directly in a modern browser. No setup, account, external scri
 1. Extract this ZIP locally.
 2. Copy the contents into the chosen folder within the existing SciSims GitHub Pages source (for example, `Physics/KinematicsDrive3000/` if that matches the repository structure).
 3. Commit the files without replacing the repository's existing home page or workflow. The folder's `index.html` is the entry page. Preserve the existing Pages configuration.
-4. Once GitHub Pages has published, open that folder URL. Confirm that the version header reads 3.7.
+4. Once GitHub Pages has published, open that folder URL. Confirm that the version header reads 3.8.
 5. Test on a school-managed device: W/arrow forward, R reverse, S/arrow brake, A/D or left/right steering, pause, collisions, off-road resistance, GPS, campaign, graphs, session JSON and CSV downloads.
 
 The HTML is self-contained; it does not download the separate data files. Keep `DATA_SOURCES.md` and the two machine-readable datasets alongside the game for provenance. No external service receives student recordings. Students export their own CSV/session files and campaign progress when needed.
 
 The classroom guide and investigation sheets are accessible in the simulation. Student reflections require teacher judgement; campaign files are student-editable and are not secure assessment records.
+
+## Release 3.8 — Classroom investigation catalogue
+- Search ten guided investigations and filter by suggested Years 7–12. See approximate teaching time, aim, student questions and the evidence students should collect.
+- Each activity has a direct, versioned guide link (e.g. `#kd=1&guide=g4`), a printable worksheet and a prepare-here action. The complete catalogue can be exported as CSV. These are teaching suggestions, not formal syllabus mapping.
+- Shared guided activities preserve the guide ID, reveal a collapsible student task and notes panel, and retain tagged trial results and observations across retries. Raw motion data are exported separately.
+- Map-based investigation preflight now uses mapped terrain even if the current drive is on the flat track; switching investigations still preserves the previous recording in session review.
+- Automated validation: 38 catalogue checks and four export checks passed; prior physics trajectory comparisons were unchanged. Classroom hardware and live browser visual testing remain outstanding.
 
 ## Release 3.7 — Shareable classroom activity links
 - On the activity launcher, open **Share a classroom activity** to generate a direct link for a built-in mode or pack. The student opens a paused, prepared activity rather than having to select it manually.
