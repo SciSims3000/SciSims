@@ -1,4 +1,4 @@
-import {games} from './catalogue.mjs?v=1';
+import {games} from './catalogue.mjs?v=2';
 
 const $ = id => document.getElementById(id);
 const [search,group,spin,disc,result,spinPlay,player,gameFrame] =
