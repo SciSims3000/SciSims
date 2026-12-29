@@ -1,4 +1,4 @@
-# Kinematics Drive 3000 — Leppington v3.5
+# Kinematics Drive 3000 — Leppington v3.6
 
 Offline educational driving simulation for secondary science, with a 5 × 5 km map around Leppington NSW, dry roads, no traffic, an endless test road, and eight investigation chapters.
 
@@ -9,12 +9,20 @@ Open `index.html` directly in a modern browser. No setup, account, external scri
 1. Extract this ZIP locally.
 2. Copy the contents into the chosen folder within the existing SciSims GitHub Pages source (for example, `Physics/KinematicsDrive3000/` if that matches the repository structure).
 3. Commit the files without replacing the repository's existing home page or workflow. The folder's `index.html` is the entry page. Preserve the existing Pages configuration.
-4. Once GitHub Pages has published, open that folder URL. Confirm that the version header reads 3.5.
+4. Once GitHub Pages has published, open that folder URL. Confirm that the version header reads 3.6.
 5. Test on a school-managed device: W/arrow forward, R reverse, S/arrow brake, A/D or left/right steering, pause, collisions, off-road resistance, GPS, campaign, graphs, session JSON and CSV downloads.
 
 The HTML is self-contained; it does not download the separate data files. Keep `DATA_SOURCES.md` and the two machine-readable datasets alongside the game for provenance. No external service receives student recordings. Students export their own CSV/session files and campaign progress when needed.
 
 The classroom guide and investigation sheets are accessible in the simulation. Student reflections require teacher judgement; campaign files are student-editable and are not secure assessment records.
+
+## Release 3.6 — Activity launcher and simplified driving
+- Opening screen offers direct choices for free drive, endless road, four graph challenges, GPS journeys, class packs and controls practice.
+- Activities pauses the active view and Resume preserves the existing recording and pack. Reaction-time trials interrupted by the launcher are marked invalid.
+- Choose default graph targets directly (6 m/s, 18 s), with all existing custom settings available under Activity setup & teacher tools.
+- Start/Pause and Reset are above the car (above the graph on narrow screens); context-sensitive keyboard hints and compact navigation.
+- Teacher tools, device setup, campaign and data review remain accessible. Simulation updates and driving input are suspended while the launcher is visible.
+- Original driving dynamics, recording clock and challenge scoring unchanged.
 
 ## Release 3.5 — Teacher challenge packs
 - Build up to twelve ordered built-in or custom graph challenges with editable prompts, pass thresholds and optional per-task numerical coaching.
