@@ -12,7 +12,7 @@
 <header><a href="../">← SciSims Games</a><h1>Where am I?</h1><span class="right">Scientists • Visual search</span></header>
 <main class="main">
 <p id="clue">Choose a scientist and find them in the crowd.</p>
-<div class="bar"><label for="scientist">Scientist</label><select id="scientist"><option value="all">All scientists</option><option value="einstein">Albert Einstein</option><option value="curie">Marie Curie</option><option value="newton">Isaac Newton</option><option value="hawking">Stephen Hawking</option><option value="democritus">Democritus</option><option value="darwin">Charles Darwin</option><option value="tesla">Nikola Tesla</option><option value="franklin">Rosalind Franklin</option><option value="mendeleev">Dmitri Mendeleev</option><option value="galileo">Galileo Galilei</option><option value="goodall">Jane Goodall</option></select><label for="collection">Time period</label><select id="collection"><option value="all">All puzzles</option><option value="past">The past</option><option value="present">The present</option><option value="future">The future</option></select><label for="level">Puzzle</label><select id="level"></select><div class="spacer"></div><div class="stats"><span>Found <strong id="found">0/77</strong></span><span>Guesses <strong id="attempts">0</strong></span><span>Time <strong id="time">00:00</strong></span></div></div>
+<div class="bar"><label for="scientist">Scientist</label><select id="scientist"><option value="all">All scientists</option><option value="einstein">Albert Einstein</option><option value="curie">Marie Curie</option><option value="newton">Isaac Newton</option><option value="hawking">Stephen Hawking</option><option value="democritus">Democritus</option><option value="darwin">Charles Darwin</option><option value="tesla">Nikola Tesla</option><option value="franklin">Rosalind Franklin</option><option value="mendeleev">Dmitri Mendeleev</option><option value="galileo">Galileo Galilei</option><option value="goodall">Jane Goodall</option><option value="pasteur">Louis Pasteur</option></select><label for="collection">Time period</label><select id="collection"><option value="all">All puzzles</option><option value="past">The past</option><option value="present">The present</option><option value="future">The future</option></select><label for="level">Puzzle</label><select id="level"></select><div class="spacer"></div><div class="stats"><span>Found <strong id="found">0/82</strong></span><span>Guesses <strong id="attempts">0</strong></span><span>Time <strong id="time">00:00</strong></span></div></div>
 <section class="stage" id="stage" aria-label="Puzzle">
 <div class="scenehead"><div><h2 id="title"></h2><span class="difficulty" id="difficulty"></span></div><div class="nav"><button id="minus" aria-label="Zoom out">−</button><button id="zoom" aria-label="Reset zoom">100%</button><button id="plus" aria-label="Zoom in">+</button><button id="full">Full screen</button></div></div>
 <div class="viewport" id="viewport"><div id="scene" class="scene" tabindex="0" aria-label="Search image. Click or tap the scientist. With keyboard, use arrow keys to move the crosshair, then Enter to guess."><img id="picture" draggable="false" alt=""><div id="ring" class="ring hidden"></div><div id="cursor" class="cursor"></div></div></div>
@@ -100,7 +100,12 @@ const puzzles=[
  {id:'goodall-botanical-conference',name:'Botanical garden conference',era:'present',scientist:'goodall',difficulty:2,box:[1103,296,1354,941],answer:[1204,350,53]},
  {id:'goodall-wildlife-museum',name:'Wildlife museum',era:'present',scientist:'goodall',difficulty:3,box:[347,272,507,659],answer:[443,310,37]},
  {id:'goodall-biodiversity-park',name:'Future biodiversity research park',era:'future',scientist:'goodall',difficulty:4,box:[1355,547,1455,859],answer:[1406,570,23]},
- {id:'goodall-conservation-festival',name:'Future conservation festival',era:'future',scientist:'goodall',difficulty:5,box:[1254,621,1326,844],answer:[1288,639,18]}
+ {id:'goodall-conservation-festival',name:'Future conservation festival',era:'future',scientist:'goodall',difficulty:5,box:[1254,621,1326,844],answer:[1288,639,18]},
+ {id:'pasteur-institute-courtyard',name:'Paris institute courtyard',era:'past',scientist:'pasteur',difficulty:1,box:[185,192,418,899],answer:[316,245,48]},
+ {id:'pasteur-agriculture-exhibition',name:'French agricultural science exhibition',era:'past',scientist:'pasteur',difficulty:2,box:[1095,209,1429,684],answer:[1228,273,60]},
+ {id:'pasteur-microbiology-museum',name:'Microbiology and public health museum',era:'present',scientist:'pasteur',difficulty:3,box:[286,290,490,686],answer:[368,334,42]},
+ {id:'pasteur-food-safety-expo',name:'Future food and water science expo',era:'future',scientist:'pasteur',difficulty:4,box:[1358,410,1463,692],answer:[1406,432,25]},
+ {id:'pasteur-city-science-festival',name:'Future city science festival',era:'future',scientist:'pasteur',difficulty:5,box:[418,468,489,674],answer:[449,482,20]}
 ].map(p=>({scientist:'einstein',...p})).sort((a,b)=>a.difficulty-b.difficulty);
 const scientists={
  einstein:{name:'Albert Einstein',clue:'Wild white hair, a thick white moustache and a brown cardigan.'},
@@ -113,7 +118,8 @@ const scientists={
  franklin:{name:'Rosalind Franklin',clue:'Short dark brown curled hair, a dark teal cardigan, cream collared blouse, brown skirt and a tan notebook.'},
  mendeleev:{name:'Dmitri Mendeleev',clue:'Long shaggy grey hair and a bushy grey-white beard, a black period suit and burgundy notebook.'},
  galileo:{name:'Galileo Galilei',clue:'Receding grey hair, a rounded grey-white beard, a black scholar’s robe with a broad white collar and a small brass telescope.'},
- goodall:{name:'Jane Goodall',clue:'Silver-grey hair in a low ponytail, olive field shirt, beige trousers, dark binoculars and a brown notebook.'}
+ goodall:{name:'Jane Goodall',clue:'Silver-grey hair in a low ponytail, olive field shirt, beige trousers, dark binoculars and a brown notebook.'},
+ pasteur:{name:'Louis Pasteur',clue:'Neatly parted grey hair, a short grey beard and moustache, black frock coat, white shirt, black bow tie, red lapel rosette and a brown notebook.'}
 };
 function target(){return scientists[current.scientist].name}
 
