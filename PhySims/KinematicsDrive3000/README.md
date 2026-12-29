@@ -1,4 +1,4 @@
-# Kinematics Drive 3000 — Leppington v3.4
+# Kinematics Drive 3000 — Leppington v3.5
 
 Offline educational driving simulation for secondary science, with a 5 × 5 km map around Leppington NSW, dry roads, no traffic, an endless test road, and eight investigation chapters.
 
@@ -9,12 +9,20 @@ Open `index.html` directly in a modern browser. No setup, account, external scri
 1. Extract this ZIP locally.
 2. Copy the contents into the chosen folder within the existing SciSims GitHub Pages source (for example, `Physics/KinematicsDrive3000/` if that matches the repository structure).
 3. Commit the files without replacing the repository's existing home page or workflow. The folder's `index.html` is the entry page. Preserve the existing Pages configuration.
-4. Once GitHub Pages has published, open that folder URL. Confirm that the version header reads 3.4.
+4. Once GitHub Pages has published, open that folder URL. Confirm that the version header reads 3.5.
 5. Test on a school-managed device: W/arrow forward, R reverse, S/arrow brake, A/D or left/right steering, pause, collisions, off-road resistance, GPS, campaign, graphs, session JSON and CSV downloads.
 
 The HTML is self-contained; it does not download the separate data files. Keep `DATA_SOURCES.md` and the two machine-readable datasets alongside the game for provenance. No external service receives student recordings. Students export their own CSV/session files and campaign progress when needed.
 
 The classroom guide and investigation sheets are accessible in the simulation. Student reflections require teacher judgement; campaign files are student-editable and are not secure assessment records.
+
+## Release 3.5 — Teacher challenge packs
+- Build up to twelve ordered built-in or custom graph challenges with editable prompts, pass thresholds and optional per-task numerical coaching.
+- Two ready-made sequences: Motion foundations and Signed motion extension.
+- Share pack definition files (KD3KP), open as a student, select or advance to unpassed tasks, and repeat attempts with the same settings.
+- Save and restore student progress separately (KD3KR); export all scored and interrupted attempts as a summary CSV. Interrupted attempts cannot pass. Keep raw recordings separately.
+- Pack files and saved progress are local and editable, not secure assessment records. A maximum of 200 summary attempts is retained per active pack.
+- No changes to vehicle physics or graph tracking-score formulas.
 
 ## Release 3.4 — Design your own motion
 - Graph match now includes a custom profile editor with 2–12 editable time/signed-velocity points and three examples.
