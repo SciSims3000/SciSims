@@ -12,7 +12,7 @@
 <header><a href="../">← SciSims Games</a><h1>Where am I?</h1><span class="right">Scientists • Visual search</span></header>
 <main class="main">
 <p id="clue">Choose a scientist and find them in the crowd.</p>
-<div class="bar"><label for="scientist">Scientist</label><select id="scientist"><option value="all">All scientists</option><option value="einstein">Albert Einstein</option><option value="curie">Marie Curie</option><option value="newton">Isaac Newton</option><option value="hawking">Stephen Hawking</option><option value="democritus">Democritus</option><option value="darwin">Charles Darwin</option><option value="tesla">Nikola Tesla</option><option value="franklin">Rosalind Franklin</option><option value="mendeleev">Dmitri Mendeleev</option><option value="galileo">Galileo Galilei</option></select><label for="collection">Time period</label><select id="collection"><option value="all">All puzzles</option><option value="past">The past</option><option value="present">The present</option><option value="future">The future</option></select><label for="level">Puzzle</label><select id="level"></select><div class="spacer"></div><div class="stats"><span>Found <strong id="found">0/72</strong></span><span>Guesses <strong id="attempts">0</strong></span><span>Time <strong id="time">00:00</strong></span></div></div>
+<div class="bar"><label for="scientist">Scientist</label><select id="scientist"><option value="all">All scientists</option><option value="einstein">Albert Einstein</option><option value="curie">Marie Curie</option><option value="newton">Isaac Newton</option><option value="hawking">Stephen Hawking</option><option value="democritus">Democritus</option><option value="darwin">Charles Darwin</option><option value="tesla">Nikola Tesla</option><option value="franklin">Rosalind Franklin</option><option value="mendeleev">Dmitri Mendeleev</option><option value="galileo">Galileo Galilei</option><option value="goodall">Jane Goodall</option></select><label for="collection">Time period</label><select id="collection"><option value="all">All puzzles</option><option value="past">The past</option><option value="present">The present</option><option value="future">The future</option></select><label for="level">Puzzle</label><select id="level"></select><div class="spacer"></div><div class="stats"><span>Found <strong id="found">0/77</strong></span><span>Guesses <strong id="attempts">0</strong></span><span>Time <strong id="time">00:00</strong></span></div></div>
 <section class="stage" id="stage" aria-label="Puzzle">
 <div class="scenehead"><div><h2 id="title"></h2><span class="difficulty" id="difficulty"></span></div><div class="nav"><button id="minus" aria-label="Zoom out">−</button><button id="zoom" aria-label="Reset zoom">100%</button><button id="plus" aria-label="Zoom in">+</button><button id="full">Full screen</button></div></div>
 <div class="viewport" id="viewport"><div id="scene" class="scene" tabindex="0" aria-label="Search image. Click or tap the scientist. With keyboard, use arrow keys to move the crosshair, then Enter to guess."><img id="picture" draggable="false" alt=""><div id="ring" class="ring hidden"></div><div id="cursor" class="cursor"></div></div></div>
@@ -95,7 +95,12 @@ const puzzles=[
  {id:'galileo-venetian-market',name:'Venetian canalside market',era:'past',scientist:'galileo',difficulty:2,box:[1152,280,1384,807],answer:[1281,320,45]},
  {id:'galileo-mountain-observatory',name:'Mountain observatory open day',era:'present',scientist:'galileo',difficulty:3,box:[435,347,610,788],answer:[531,377,38]},
  {id:'galileo-lunar-festival',name:'Lunar astronomy festival',era:'future',scientist:'galileo',difficulty:4,box:[1366,448,1459,690],answer:[1404,468,23]},
- {id:'galileo-orbital-observatory',name:'Orbital observatory bridges',era:'future',scientist:'galileo',difficulty:5,box:[282,407,348,540],answer:[317,419,14]}
+ {id:'galileo-orbital-observatory',name:'Orbital observatory bridges',era:'future',scientist:'galileo',difficulty:5,box:[282,407,348,540],answer:[317,419,14]},
+ {id:'goodall-gombe-camp',name:'Gombe research camp',era:'past',scientist:'goodall',difficulty:1,box:[242,110,462,910],answer:[347,165,58]},
+ {id:'goodall-botanical-conference',name:'Botanical garden conference',era:'present',scientist:'goodall',difficulty:2,box:[1103,296,1354,941],answer:[1204,350,53]},
+ {id:'goodall-wildlife-museum',name:'Wildlife museum',era:'present',scientist:'goodall',difficulty:3,box:[347,272,507,659],answer:[443,310,37]},
+ {id:'goodall-biodiversity-park',name:'Future biodiversity research park',era:'future',scientist:'goodall',difficulty:4,box:[1355,547,1455,859],answer:[1406,570,23]},
+ {id:'goodall-conservation-festival',name:'Future conservation festival',era:'future',scientist:'goodall',difficulty:5,box:[1254,621,1326,844],answer:[1288,639,18]}
 ].map(p=>({scientist:'einstein',...p})).sort((a,b)=>a.difficulty-b.difficulty);
 const scientists={
  einstein:{name:'Albert Einstein',clue:'Wild white hair, a thick white moustache and a brown cardigan.'},
@@ -107,7 +112,8 @@ const scientists={
  tesla:{name:'Nikola Tesla',clue:'A slim face, neatly parted dark hair, narrow moustache, dark suit and reddish-brown notebook.'},
  franklin:{name:'Rosalind Franklin',clue:'Short dark brown curled hair, a dark teal cardigan, cream collared blouse, brown skirt and a tan notebook.'},
  mendeleev:{name:'Dmitri Mendeleev',clue:'Long shaggy grey hair and a bushy grey-white beard, a black period suit and burgundy notebook.'},
- galileo:{name:'Galileo Galilei',clue:'Receding grey hair, a rounded grey-white beard, a black scholar’s robe with a broad white collar and a small brass telescope.'}
+ galileo:{name:'Galileo Galilei',clue:'Receding grey hair, a rounded grey-white beard, a black scholar’s robe with a broad white collar and a small brass telescope.'},
+ goodall:{name:'Jane Goodall',clue:'Silver-grey hair in a low ponytail, olive field shirt, beige trousers, dark binoculars and a brown notebook.'}
 };
 function target(){return scientists[current.scientist].name}
 
