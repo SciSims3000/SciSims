@@ -6,15 +6,40 @@
 <style>
 :root{color-scheme:dark;--bg:#0c1524;--panel:#14243a;--line:#30415b;--muted:#a8b9ce;--accent:#77e2d1;--gold:#ffc66d;font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
 *{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% 0,#20354e 0,var(--bg) 52%);color:#f0f5fb;min-height:100vh}a{color:var(--accent);text-decoration:none}button,select{font:inherit;color:inherit;background:#20344c;border:1px solid var(--line);border-radius:9px;padding:9px 13px;cursor:pointer;min-height:42px}button:hover,select:hover{border-color:var(--accent)}button:focus-visible,select:focus-visible,a:focus-visible,#scene:focus-visible{outline:3px solid var(--accent);outline-offset:3px}button:disabled{opacity:.4;cursor:default}button.primary{background:var(--accent);color:#0e292e;border-color:transparent;font-weight:750}header{max-width:1600px;margin:auto;padding:18px clamp(14px,3vw,38px) 10px;display:flex;align-items:center;gap:16px;flex-wrap:wrap}header a{font-size:.88rem;font-weight:650}header h1{font-size:clamp(1.5rem,3vw,2.2rem);margin:0;letter-spacing:-.04em}header .right{margin-left:auto;color:var(--muted);font-size:.9rem}.main{max-width:1600px;margin:auto;padding:0 clamp(10px,3vw,38px) 26px}p{margin:.4em 0;color:var(--muted)}.bar{display:flex;align-items:center;gap:9px;flex-wrap:wrap;padding:12px 0}.bar label{font-size:.85rem;color:var(--muted)}.bar select{max-width:100%}.spacer{flex:1}.stats{display:flex;gap:16px;flex-wrap:wrap;align-items:center;font-size:.9rem;color:var(--muted);font-variant-numeric:tabular-nums}.stats strong{color:#fff}.stage{background:var(--panel);border:1px solid var(--line);border-radius:14px;overflow:hidden;box-shadow:0 18px 48px #0005}.scenehead{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 15px;flex-wrap:wrap}.scenehead h2{margin:0;font-size:1.15rem}.difficulty{color:var(--gold);font-size:.9rem}.viewport{overflow:auto;background:#071019;max-height:76vh;overscroll-behavior:contain;position:relative}.scene{position:relative;width:100%;aspect-ratio:1672 / 941;cursor:crosshair;user-select:none;outline-offset:-3px!important;touch-action:pan-x pan-y}.scene{margin-inline:auto}.scene img{display:block;width:100%;height:100%;object-fit:fill;pointer-events:none;user-select:none;-webkit-user-drag:none}.ring{position:absolute;pointer-events:none;border:3px solid #50ffa9;border-radius:50%;box-shadow:0 0 0 2px #000e,0 0 0 5px #fff9,0 0 15px #50ffaa88;transform:translate(-50%,-50%)}.miss{position:absolute;pointer-events:none;transform:translate(-50%,-50%);color:#fff;border:2px solid #ff8e8e;background:#821c2d99;border-radius:50%;display:grid;place-items:center;width:26px;height:26px;font-weight:900;font-size:20px}.cursor{position:absolute;pointer-events:none;width:22px;height:22px;transform:translate(-50%,-50%);border:2px solid white;box-shadow:0 0 1px 2px black;border-radius:50%;display:none}.scene:focus-visible .cursor{display:block}.status{padding:12px 15px;min-height:50px;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}.status p{margin:0;color:#fff}.status p.good{color:var(--accent);font-weight:700}.nav{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.small{font-size:.82rem;color:var(--muted)}.footer{margin-top:16px;font-size:.85rem}.stage:fullscreen{display:flex;flex-direction:column;border:0;border-radius:0;background:var(--bg)}.stage:fullscreen .viewport{max-height:none;flex:1;min-height:0}.stage:fullscreen .scene{max-height:none}.stage:fullscreen .scenehead,.stage:fullscreen .status{flex-shrink:0}.stage:fullscreen .scenehead button{display:block}.hidden{display:none!important}@media(max-width:600px){header .right{margin-left:0}header{gap:8px}.bar{gap:6px}.bar select{flex:1;min-width:0}.stats{gap:8px}.scenehead{padding:9px}.status{padding:10px}.viewport{max-height:70vh}.nav button{padding:8px 10px}}
+
+/* Transparent game-character reference stays visible in normal and fullscreen play. */
+.reference-info{display:flex;flex:1 1 340px;min-width:0;align-items:center;gap:12px}
+.portrait-wrap{display:flex;flex:0 0 auto;flex-direction:column;align-items:center;gap:2px}
+.reference-portrait{width:clamp(70px,8vw,96px);aspect-ratio:1;background-repeat:no-repeat;background-size:200% 200%;background-position:0 0}
+.portrait-caption{font-size:.67rem;color:var(--muted);line-height:1.05}
+.reference-text{flex:1;min-width:0;overflow-wrap:anywhere}
+.reference-text p{margin:.22em 0 0;line-height:1.3;font-size:.86rem;color:var(--muted)}
+.scenehead>.nav{flex:0 1 auto}
+@media(max-width:600px){
+  .reference-info{flex-basis:100%;gap:9px}
+  .reference-portrait{width:66px}
+  .scenehead h2{font-size:1rem}
+  .reference-text p{font-size:.78rem}
+  .scenehead>.nav{margin-left:auto}
+}
+@media(max-height:520px) and (orientation:landscape){
+  .stage:fullscreen .reference-portrait{width:52px}
+  .stage:fullscreen .portrait-caption{font-size:.6rem}
+  .stage:fullscreen .scenehead{padding:5px 10px}
+  .stage:fullscreen .reference-info{gap:8px;flex-basis:270px}
+  .stage:fullscreen .reference-text p{font-size:.75rem;line-height:1.15}
+}
 </style>
 </head>
 <body>
 <header><a href="../">← SciSims Games</a><h1>Where am I?</h1><span class="right">Scientists • Visual search</span></header>
 <main class="main">
-<p id="clue">Choose a scientist and find them in the crowd.</p>
 <div class="bar"><label for="scientist">Scientist</label><select id="scientist"><option value="all">All scientists</option><option value="einstein">Albert Einstein</option><option value="curie">Marie Curie</option><option value="newton">Isaac Newton</option><option value="hawking">Stephen Hawking</option><option value="democritus">Democritus</option><option value="darwin">Charles Darwin</option><option value="tesla">Nikola Tesla</option><option value="franklin">Rosalind Franklin</option><option value="mendeleev">Dmitri Mendeleev</option><option value="galileo">Galileo Galilei</option><option value="goodall">Jane Goodall</option><option value="pasteur">Louis Pasteur</option><option value="lovelace">Ada Lovelace</option><option value="feynman">Richard Feynman</option><option value="wegener">Alfred Wegener</option><option value="carson">Rachel Carson</option><option value="archimedes">Archimedes</option><option value="faraday">Michael Faraday</option><option value="johnson">Katherine Johnson</option><option value="anning">Mary Anning</option></select><label for="collection">Time period</label><select id="collection"><option value="all">All puzzles</option><option value="past">The past</option><option value="present">The present</option><option value="future">The future</option></select><label for="level">Puzzle</label><select id="level"></select><div class="spacer"></div><div class="stats"><span>Found <strong id="found">0/122</strong></span><span>Guesses <strong id="attempts">0</strong></span><span>Time <strong id="time">00:00</strong></span></div></div>
 <section class="stage" id="stage" aria-label="Puzzle">
-<div class="scenehead"><div><h2 id="title"></h2><span class="difficulty" id="difficulty"></span></div><div class="nav"><button id="minus" aria-label="Zoom out">−</button><button id="zoom" aria-label="Reset zoom">100%</button><button id="plus" aria-label="Zoom in">+</button><button id="full">Full screen</button></div></div>
+<div class="scenehead"><div class="reference-info">
+<div class="portrait-wrap"><div id="portrait" class="reference-portrait" role="img" aria-label="Scientist reference illustration"></div><span class="portrait-caption">Reference</span></div>
+<div class="reference-text"><h2 id="title"></h2><span class="difficulty" id="difficulty"></span><p id="clue">Choose a scientist and find them in the crowd.</p></div>
+</div><div class="nav"><button id="minus" aria-label="Zoom out">−</button><button id="zoom" aria-label="Reset zoom">100%</button><button id="plus" aria-label="Zoom in">+</button><button id="full">Full screen</button></div></div>
 <div class="viewport" id="viewport"><div id="scene" class="scene" tabindex="0" aria-label="Search image. Click or tap the scientist. With keyboard, use arrow keys to move the crosshair, then Enter to guess."><img id="picture" draggable="false" alt=""><div id="ring" class="ring hidden"></div><div id="cursor" class="cursor"></div></div></div>
 <div class="status"><p id="feedback" role="status" aria-live="polite">Click or tap the scientist when you find them.</p><div class="nav"><button id="prev">Previous</button><button id="reveal">Reveal answer</button><button id="next" class="primary">Next puzzle</button></div></div>
 </section>
@@ -145,7 +170,27 @@ const puzzles=[
  {id:'anning-lyme-regis',name:'Lyme Regis fossil shore',era:'past',scientist:'anning',difficulty:2,box:[229,238,425,699],answer:[347,276,40]},
  {id:'anning-ichthyosaur-museum',name:'Ichthyosaur museum',era:'present',scientist:'anning',difficulty:3,box:[1135,349,1298,779],answer:[1224,391,37]},
  {id:'anning-coastal-research',name:'Future coastal fossil research centre',era:'future',scientist:'anning',difficulty:4,box:[249,248,347,518],answer:[296,274,24]},
- {id:'anning-fossil-fair',name:'Future fossil and geology fair',era:'future',scientist:'anning',difficulty:5,box:[1355,565,1437,761],answer:[1398,586,17]}
+ {id:'anning-fossil-fair',name:'Future fossil and geology fair',era:'future',scientist:'anning',difficulty:5,box:[1355,565,1437,761],answer:[1398,586,17]},
+ {"id":"curie-expert-grand-science-exhibition","name":"Grand science exhibition","era":"past","scientist":"curie","difficulty":5,"box":[1304,414,1365,607],"answer":[1335,432,17]},
+ {"id":"einstein-expert-planetary-transit-hall","name":"Planetary transit hall","era":"future","scientist":"einstein","difficulty":5,"box":[172,469,266,580],"answer":[218,496,24]},
+ {"id":"hawking-expert-orbital-astronomy-concourse","name":"Orbital astronomy concourse","era":"future","scientist":"hawking","difficulty":5,"box":[184,469,261,573],"answer":[207,483,12]},
+ {"id":"darwin-expert-island-biodiversity-fair","name":"Island biodiversity fair","era":"present","scientist":"darwin","difficulty":5,"box":[176,610,255,833],"answer":[218,630,18]},
+ {"id":"goodall-expert-rainforest-canopy-centre","name":"Rainforest canopy research centre","era":"future","scientist":"goodall","difficulty":5,"box":[1290,399,1373,609],"answer":[1326,417,16]},
+ {"id":"newton-expert-observatory-garden-festival","name":"Observatory garden festival","era":"past","scientist":"newton","difficulty":5,"box":[1487,484,1567,658],"answer":[1530,502,19]},
+ {"id":"galileo-expert-florentine-science-market","name":"Florentine science market","era":"past","scientist":"galileo","difficulty":5,"box":[170,489,254,660],"answer":[203,511,16]},
+ {"id":"franklin-expert-molecular-science-city","name":"Molecular science city","era":"future","scientist":"franklin","difficulty":5,"box":[274,435,331,607],"answer":[304,453,15]},
+ {"id":"democritus-expert-ancient-philosophy-festival","name":"Ancient philosophy festival","era":"past","scientist":"democritus","difficulty":5,"box":[1357,378,1411,518],"answer":[1384,390,12]},
+ {"id":"carson-expert-coastal-wetlands-exhibition","name":"Coastal wetlands exhibition","era":"present","scientist":"carson","difficulty":5,"box":[292,414,343,545],"answer":[320,428,13]},
+ {"id":"mendeleev-expert-grand-minerals-gallery","name":"Grand minerals gallery","era":"present","scientist":"mendeleev","difficulty":5,"box":[1325,622,1420,778],"answer":[1371,645,23]},
+ {"id":"anning-expert-jurassic-coast-fossil-festival","name":"Jurassic Coast fossil festival","era":"present","scientist":"anning","difficulty":5,"box":[281,395,344,551],"answer":[307,411,15]},
+ {"id":"faraday-expert-electricity-gardens","name":"Electricity gardens","era":"future","scientist":"faraday","difficulty":5,"box":[245,327,332,541],"answer":[286,345,19]},
+ {"id":"pasteur-expert-paris-scientific-fair","name":"Paris scientific fair","era":"past","scientist":"pasteur","difficulty":5,"box":[327,616,419,854],"answer":[368,636,19]},
+ {"id":"tesla-expert-international-electricity-expo","name":"International electricity expo","era":"past","scientist":"tesla","difficulty":5,"box":[1373,482,1416,602],"answer":[1394,494,12]},
+ {"id":"feynman-expert-sound-and-wave-expo","name":"Sound and wave exhibition","era":"present","scientist":"feynman","difficulty":5,"box":[347,374,418,553],"answer":[374,390,14]},
+ {"id":"lovelace-expert-great-engines-exhibition","name":"Great engines exhibition","era":"past","scientist":"lovelace","difficulty":5,"box":[1407,330,1479,535],"answer":[1446,345,18]},
+ {"id":"archimedes-expert-ancient-engineering-harbour","name":"Ancient engineering harbour","era":"past","scientist":"archimedes","difficulty":5,"box":[1276,398,1367,607],"answer":[1314,414,17]},
+ {"id":"wegener-expert-polar-geology-congress","name":"Polar geology congress","era":"future","scientist":"wegener","difficulty":5,"box":[1293,647,1398,867],"answer":[1348,667,22]},
+ {"id":"johnson-expert-lunar-exploration-gallery","name":"Lunar exploration gallery","era":"future","scientist":"johnson","difficulty":5,"box":[1468,327,1520,489],"answer":[1493,341,13]}
 ].map(p=>({scientist:'einstein',...p})).sort((a,b)=>a.difficulty-b.difficulty);
 const scientists={
  einstein:{name:'Albert Einstein',clue:'Wild white hair, a thick white moustache and a brown cardigan.'},
@@ -170,6 +215,17 @@ const scientists={
  anning:{name:'Mary Anning',clue:'Dark navy bonnet, brown ringlets, cream shawl, dark brown dress, tan satchel and an ammonite fossil.'}
 };
 function target(){return scientists[current.scientist].name}
+// 5 transparent 2×2 portrait sheets, in top-left, top-right, bottom-left, bottom-right order.
+const referenceOrder=['einstein','curie','newton','hawking','democritus','darwin','tesla','franklin','mendeleev','galileo','goodall','pasteur','lovelace','feynman','wegener','carson','archimedes','faraday','johnson','anning'];
+function renderReference(scientist){
+  const i=referenceOrder.indexOf(scientist), portrait=$('portrait');
+  if(i<0){portrait.hidden=true;return}
+  portrait.hidden=false;
+  const slot=i%4;
+  portrait.style.backgroundImage='url("portraits/reference-'+(Math.floor(i/4)+1)+'.webp")';
+  portrait.style.backgroundPosition=(slot%2?100:0)+'% '+(slot>=2?100:0)+'%';
+  portrait.setAttribute('aria-label','Reference illustration of '+scientists[scientist].name);
+}
 
 const W=1672,H=941,$=id=>document.getElementById(id);
 const states=Object.fromEntries(puzzles.map(p=>[p.id,{attempts:0,solved:false,revealed:false,time:0}]));
@@ -182,7 +238,7 @@ function marker(){const [cx,cy,rad]=current.answer,r=$('ring');r.style.left=cx/W
 function cursor(){const c=$('cursor');c.style.left=cross.x/W*100+'%';c.style.top=cross.y/H*100+'%'}
 function clearMiss(){$('scene').querySelectorAll('.miss').forEach(e=>e.remove())}
 function refreshSelect(){list=puzzles.filter(p=>($('collection').value==='all'||p.era===$('collection').value)&&($('scientist').value==='all'||p.scientist===$('scientist').value));if(!list.length){$('collection').value='all';list=puzzles.filter(p=>$('scientist').value==='all'||p.scientist===$('scientist').value)}$('level').replaceChildren(...list.map(p=>{const o=document.createElement('option');o.value=p.id;o.textContent=p.name+' · '+scientists[p.scientist].name+' · '+p.difficulty+'/5';return o}));show(list.includes(current)?current:list[0])}
-function show(p){tick();current=p;ready=false;const token=++loadToken;last=Date.now();$('level').value=p.id;$('title').textContent=p.name+' · '+target();$('clue').textContent='Find '+target()+': '+scientists[p.scientist].clue;$('difficulty').textContent='★'.repeat(p.difficulty)+'☆'.repeat(5-p.difficulty)+'  '+['','Easy','Moderate','Challenging','Hard','Expert'][p.difficulty];$('picture').alt='A crowded '+p.name.toLowerCase()+' illustration containing '+target()+'.';$('picture').onload=()=>{if(token===loadToken){ready=true;last=Date.now();if(!state().solved&&!state().revealed)feedback('Click or tap '+target()+' when you find them.')}};$('picture').onerror=()=>{if(token===loadToken)feedback('Image could not load. Choose another puzzle or reload the page.')};$('picture').src='images/'+p.id+'.webp';clearMiss();cross={x:W/2,y:H/2};cursor();setZoom(1);$('viewport').scrollTo(0,0);marker();$('reveal').disabled=state().solved||state().revealed;$('prev').disabled=list.indexOf(p)===0;$('next').disabled=list.indexOf(p)===list.length-1;feedback(state().solved?'You found '+target()+'!':state().revealed?'Answer revealed.':'Loading image…',state().solved);renderStats()}
+function show(p){tick();current=p;ready=false;const token=++loadToken;last=Date.now();$('level').value=p.id;$('title').textContent=p.name+' · '+target();$('clue').textContent='Find '+target()+': '+scientists[p.scientist].clue;renderReference(p.scientist);$('difficulty').textContent='★'.repeat(p.difficulty)+'☆'.repeat(5-p.difficulty)+'  '+['','Easy','Moderate','Challenging','Hard','Expert'][p.difficulty];$('picture').alt='A crowded '+p.name.toLowerCase()+' illustration containing '+target()+'.';$('picture').onload=()=>{if(token===loadToken){ready=true;last=Date.now();if(!state().solved&&!state().revealed)feedback('Click or tap '+target()+' when you find them.')}};$('picture').onerror=()=>{if(token===loadToken)feedback('Image could not load. Choose another puzzle or reload the page.')};$('picture').src='images/'+p.id+'.webp';clearMiss();cross={x:W/2,y:H/2};cursor();setZoom(1);$('viewport').scrollTo(0,0);marker();$('reveal').disabled=state().solved||state().revealed;$('prev').disabled=list.indexOf(p)===0;$('next').disabled=list.indexOf(p)===list.length-1;feedback(state().solved?'You found '+target()+'!':state().revealed?'Answer revealed.':'Loading image…',state().solved);renderStats()}
 function setZoom(s){const v=$('viewport'),prev=scale;const oldWidth=$('scene').getBoundingClientRect().width||v.clientWidth;const cx=(v.scrollLeft+v.clientWidth/2)/oldWidth,cy=(v.scrollTop+v.clientHeight/2)/(oldWidth*H/W);scale=Math.min(3,Math.max(1,s));const base=document.fullscreenElement?Math.min(v.clientWidth,Math.max(100,window.innerHeight-$('stage').querySelector('.scenehead').offsetHeight-$('stage').querySelector('.status').offsetHeight)*W/H):v.clientWidth;$('scene').style.width=scale*base+'px';$('zoom').textContent=Math.round(scale*100)+'%';$('minus').disabled=scale===1;$('plus').disabled=scale===3;v.scrollLeft=Math.max(0,cx*base*scale-v.clientWidth/2);v.scrollTop=Math.max(0,cy*base*scale*H/W-v.clientHeight/2)}
 function guess(x,y){if(!ready||state().solved||state().revealed)return;tick();state().attempts++;const [x1,y1,x2,y2]=current.box;if(x>=x1&&x<=x2&&y>=y1&&y<=y2){state().solved=true;marker();$('reveal').disabled=true;feedback('You found '+target()+'! Well spotted.',true)}else{feedback('Not quite – keep looking.');const e=document.createElement('span');e.className='miss';e.textContent='×';e.style.left=x/W*100+'%';e.style.top=y/H*100+'%';$('scene').append(e);setTimeout(()=>e.remove(),700)}renderStats()}
 $('scene').addEventListener('click',e=>{const r=$('scene').getBoundingClientRect();guess((e.clientX-r.left)/r.width*W,(e.clientY-r.top)/r.height*H)});
