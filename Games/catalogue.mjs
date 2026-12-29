@@ -1,5 +1,6 @@
 /* Curated playable catalogue. Keep canonical URLs; see README.md. */
 export const games = [
+  {"id":"whereisal","name":"Where’s Al?","group":"Classroom challenges","path":"Games/WhereIsAl/","description":"Find Albert Einstein in eight illustrated historical and futuristic scenes. Progress through five difficulty levels with clickable guesses, zoom, timers and answer reveals."},
   {"id":"brainbreak-solitaire","name":"Classic Solitaire","group":"Brain breaks","path":"BrainBreak/Solitaire/","description":"Play classic Klondike with draw-one and draw-three, drag-and-drop or tap controls, replay, undo, hints, adaptive full-screen play and a teacher guide exploring planning and problem solving."},
   {"id":"brainbreak-minesweeper","name":"Minesweeper","group":"Brain breaks","path":"BrainBreak/Minesweeper/","description":"Play classic Minesweeper or try verified no-guess Pure Logic, guided Tutorial, Daily Challenge and custom boards. Includes adaptive full-screen play, local trial history, CSV export and a teacher guide."},
   {"id": "scijigsaw", "name": "SciJigsaw", "group": "Classroom challenges", "path": "Games/SciJigsaw/", "description": "Choose from 36 science illustrations across six collections, assemble interlocking jigsaws or reveal a mystery in stages. Includes a searchable gallery, prediction notebooks and teacher image uploads."},
