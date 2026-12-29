@@ -12,7 +12,7 @@
 <header><a href="../">← SciSims Games</a><h1>Where am I?</h1><span class="right">Scientists • Visual search</span></header>
 <main class="main">
 <p id="clue">Choose a scientist and find them in the crowd.</p>
-<div class="bar"><label for="scientist">Scientist</label><select id="scientist"><option value="all">All scientists</option><option value="einstein">Albert Einstein</option><option value="curie">Marie Curie</option><option value="newton">Isaac Newton</option><option value="hawking">Stephen Hawking</option><option value="democritus">Democritus</option><option value="darwin">Charles Darwin</option><option value="tesla">Nikola Tesla</option><option value="franklin">Rosalind Franklin</option><option value="mendeleev">Dmitri Mendeleev</option><option value="galileo">Galileo Galilei</option><option value="goodall">Jane Goodall</option><option value="pasteur">Louis Pasteur</option><option value="lovelace">Ada Lovelace</option><option value="feynman">Richard Feynman</option><option value="wegener">Alfred Wegener</option><option value="carson">Rachel Carson</option><option value="archimedes">Archimedes</option></select><label for="collection">Time period</label><select id="collection"><option value="all">All puzzles</option><option value="past">The past</option><option value="present">The present</option><option value="future">The future</option></select><label for="level">Puzzle</label><select id="level"></select><div class="spacer"></div><div class="stats"><span>Found <strong id="found">0/107</strong></span><span>Guesses <strong id="attempts">0</strong></span><span>Time <strong id="time">00:00</strong></span></div></div>
+<div class="bar"><label for="scientist">Scientist</label><select id="scientist"><option value="all">All scientists</option><option value="einstein">Albert Einstein</option><option value="curie">Marie Curie</option><option value="newton">Isaac Newton</option><option value="hawking">Stephen Hawking</option><option value="democritus">Democritus</option><option value="darwin">Charles Darwin</option><option value="tesla">Nikola Tesla</option><option value="franklin">Rosalind Franklin</option><option value="mendeleev">Dmitri Mendeleev</option><option value="galileo">Galileo Galilei</option><option value="goodall">Jane Goodall</option><option value="pasteur">Louis Pasteur</option><option value="lovelace">Ada Lovelace</option><option value="feynman">Richard Feynman</option><option value="wegener">Alfred Wegener</option><option value="carson">Rachel Carson</option><option value="archimedes">Archimedes</option><option value="faraday">Michael Faraday</option><option value="johnson">Katherine Johnson</option><option value="anning">Mary Anning</option></select><label for="collection">Time period</label><select id="collection"><option value="all">All puzzles</option><option value="past">The past</option><option value="present">The present</option><option value="future">The future</option></select><label for="level">Puzzle</label><select id="level"></select><div class="spacer"></div><div class="stats"><span>Found <strong id="found">0/122</strong></span><span>Guesses <strong id="attempts">0</strong></span><span>Time <strong id="time">00:00</strong></span></div></div>
 <section class="stage" id="stage" aria-label="Puzzle">
 <div class="scenehead"><div><h2 id="title"></h2><span class="difficulty" id="difficulty"></span></div><div class="nav"><button id="minus" aria-label="Zoom out">−</button><button id="zoom" aria-label="Reset zoom">100%</button><button id="plus" aria-label="Zoom in">+</button><button id="full">Full screen</button></div></div>
 <div class="viewport" id="viewport"><div id="scene" class="scene" tabindex="0" aria-label="Search image. Click or tap the scientist. With keyboard, use arrow keys to move the crosshair, then Enter to guess."><img id="picture" draggable="false" alt=""><div id="ring" class="ring hidden"></div><div id="cursor" class="cursor"></div></div></div>
@@ -130,7 +130,22 @@ const puzzles=[
  {id:'archimedes-harbour',name:'Syracuse harbour market',era:'past',scientist:'archimedes',difficulty:2,box:[327,201,520,713],answer:[400,241,41]},
  {id:'archimedes-machines-museum',name:'Simple machines museum',era:'present',scientist:'archimedes',difficulty:3,box:[1107,244,1314,770],answer:[1182,289,44]},
  {id:'archimedes-geometry-campus',name:'Future geometry research campus',era:'future',scientist:'archimedes',difficulty:4,box:[248,301,344,517],answer:[298,321,20]},
- {id:'archimedes-engineering-festival',name:'Future engineering festival',era:'future',scientist:'archimedes',difficulty:5,box:[1351,386,1394,480],answer:[1366,397,10]}
+ {id:'archimedes-engineering-festival',name:'Future engineering festival',era:'future',scientist:'archimedes',difficulty:5,box:[1351,386,1394,480],answer:[1366,397,10]},
+ {id:'faraday-victorian-lab',name:'Victorian electricity laboratory',era:'past',scientist:'faraday',difficulty:1,box:[990,86,1228,550],answer:[1073,134,57]},
+ {id:'faraday-lecture-hall',name:'Victorian electricity lecture',era:'past',scientist:'faraday',difficulty:2,box:[171,155,413,538],answer:[278,230,64]},
+ {id:'faraday-magnetism-museum',name:'Magnetism museum',era:'present',scientist:'faraday',difficulty:3,box:[1211,201,1410,661],answer:[1295,239,37]},
+ {id:'faraday-induction-campus',name:'Future induction research campus',era:'future',scientist:'faraday',difficulty:4,box:[203,323,292,550],answer:[243,337,16]},
+ {id:'faraday-energy-fair',name:'Future energy science fair',era:'future',scientist:'faraday',difficulty:5,box:[1367,621,1440,807],answer:[1402,638,15]},
+ {id:'johnson-computing-office',name:'1960s space computing office',era:'past',scientist:'johnson',difficulty:1,box:[957,175,1178,589],answer:[1053,230,54]},
+ {id:'johnson-mission-control',name:'Mission control gallery',era:'past',scientist:'johnson',difficulty:2,box:[345,215,590,650],answer:[437,284,65]},
+ {id:'johnson-space-museum',name:'Space exploration museum',era:'present',scientist:'johnson',difficulty:3,box:[1310,329,1460,758],answer:[1386,362,35]},
+ {id:'johnson-orbital-campus',name:'Future orbital mathematics campus',era:'future',scientist:'johnson',difficulty:4,box:[219,460,286,653],answer:[251,475,15]},
+ {id:'johnson-space-fair',name:'Future space exploration exhibition',era:'future',scientist:'johnson',difficulty:5,box:[1428,402,1495,602],answer:[1460,418,15]},
+ {id:'anning-fossil-workshop',name:'Victorian fossil workshop',era:'past',scientist:'anning',difficulty:1,box:[462,67,958,941],answer:[718,188,104]},
+ {id:'anning-lyme-regis',name:'Lyme Regis fossil shore',era:'past',scientist:'anning',difficulty:2,box:[229,238,425,699],answer:[347,276,40]},
+ {id:'anning-ichthyosaur-museum',name:'Ichthyosaur museum',era:'present',scientist:'anning',difficulty:3,box:[1135,349,1298,779],answer:[1224,391,37]},
+ {id:'anning-coastal-research',name:'Future coastal fossil research centre',era:'future',scientist:'anning',difficulty:4,box:[249,248,347,518],answer:[296,274,24]},
+ {id:'anning-fossil-fair',name:'Future fossil and geology fair',era:'future',scientist:'anning',difficulty:5,box:[1355,565,1437,761],answer:[1398,586,17]}
 ].map(p=>({scientist:'einstein',...p})).sort((a,b)=>a.difficulty-b.difficulty);
 const scientists={
  einstein:{name:'Albert Einstein',clue:'Wild white hair, a thick white moustache and a brown cardigan.'},
@@ -149,7 +164,10 @@ const scientists={
  feynman:{name:'Richard Feynman',clue:'Swept-back dark wavy hair, clean-shaven face, charcoal suit, white open-neck shirt and a burgundy notebook.'},
  wegener:{name:'Alfred Wegener',clue:'Dark side-parted hair, thick dark moustache, round spectacles, olive-brown expedition jacket and a rolled yellow map tied with a blue ribbon.'},
  carson:{name:'Rachel Carson',clue:'Short dark brown curls, navy cardigan, cream blouse, teal neck scarf and a small olive-green field notebook.'},
- archimedes:{name:'Archimedes',clue:'Balding head, curly grey hair and beard, ivory Greek tunic, burnt orange cloak and a wax tablet with bronze dividers.'}
+ archimedes:{name:'Archimedes',clue:'Balding head, curly grey hair and beard, ivory Greek tunic, burnt orange cloak and a wax tablet with bronze dividers.'},
+ faraday:{name:'Michael Faraday',clue:'Swept-back wavy grey hair, clean-shaven face, black frock coat and cravat, copper wire coil and blue notebook.'},
+ johnson:{name:'Katherine Johnson',clue:'Short dark curls, dark cat-eye spectacles, cream blouse, teal cardigan and a red hardback notebook.'},
+ anning:{name:'Mary Anning',clue:'Dark navy bonnet, brown ringlets, cream shawl, dark brown dress, tan satchel and an ammonite fossil.'}
 };
 function target(){return scientists[current.scientist].name}
 

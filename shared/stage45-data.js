@@ -5495,7 +5495,7 @@ window.SCISIMS_STAGE45 = {
   "id": "games-whereisal",
   "title": "Where am I?",
   "path": "Games/WhereIsAl/",
-  "description": "Find 17 scientists in 107 illustrated historical, modern and futuristic scenes, from easy to expert. Choose a scientist or time period, make guesses, zoom in and reveal answers.",
+  "description": "Find 20 scientists in 122 illustrated historical, modern and futuristic scenes, from easy to expert. Choose a scientist or time period, make guesses, zoom in and reveal answers.",
   "type": "Game",
   "tags": [
     "Scientists",
