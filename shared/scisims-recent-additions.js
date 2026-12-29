@@ -3,6 +3,8 @@
    The home catalogue supplies display names and takes the 10 newest.
    See docs/recent-simulation-additions.md for the evidence and inclusion rule. */
 window.SCISIMS_RECENT_ADDITIONS = Object.freeze({
+  'Games/WhereIsAl/': { addedAt:'2026-12-29T04:40:11Z', firstCommit:'af5ac72' },
+  'PhySims/KinematicsDrive3000/': { addedAt:'2026-12-28T18:48:39Z', firstCommit:'77d03ca' },
   'Games/ImmersionImagination/AsterReach/': { addedAt:'2026-12-29T00:39:45Z', firstCommit:'d53ce85' },
   'Games/ImmersionImagination/SilentStation/': { addedAt:'2026-12-28T18:33:47Z', firstCommit:'ac72ec6' },
   'TeacherSims/MysterySound/': { addedAt:'2026-12-20T11:15:52Z', firstCommit:'171e02b' },

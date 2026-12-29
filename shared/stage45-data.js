@@ -1,4 +1,4 @@
-/* Shared Stage 4 and Stage 5 curriculum mapping | Version 1.0.1 */
+/* Shared Stage 4 and Stage 5 curriculum mapping | Version 1.0.2 */
 window.SCISIMS_STAGE45 = {
   "modules": [
     {
@@ -147,6 +147,97 @@ window.SCISIMS_STAGE45 = {
     }
   ],
   "resources": [
+{
+  "id": "physims-kinematicsdrive3000",
+  "title": "Kinematics Drive 3000",
+  "path": "PhySims/KinematicsDrive3000/",
+  "description": "Drive a 5 km Leppington map or endless test track, match motion graphs, tackle eight driving challenges and choose from ten guided classroom investigations with printable worksheets, shareable activity links and CSV export.",
+  "type": "Game",
+  "tags": [
+    "Motion",
+    "Forces",
+    "Kinematics",
+    "Graphs",
+    "CSV export"
+  ],
+  "workingScientifically": [
+    "Observing",
+    "Questioning and predicting",
+    "Conducting investigations",
+    "Processing data and information",
+    "Analysing data and information"
+  ],
+  "depthStudy": true,
+  "mappings": [
+    {
+      "module": "7.2",
+      "relevance": "Supporting"
+    },
+    {
+      "module": "10.3",
+      "relevance": "Core"
+    }
+  ]
+},
+{
+  "id": "games-asterreach",
+  "title": "Aster Reach (3D Beta)",
+  "path": "Games/ImmersionImagination/AsterReach/",
+  "description": "Explore an abandoned observatory in first-person 3D. Investigate planetary motion, spectral evidence, lenses and telescope observations through a self-directed scientific mystery. Public beta v0.9.0.",
+  "type": "Game",
+  "tags": [
+    "Astronomy",
+    "Optics",
+    "Observation",
+    "Inference",
+    "Beta"
+  ],
+  "workingScientifically": [
+    "Observing",
+    "Analysing data and information",
+    "Problem-solving"
+  ],
+  "depthStudy": false,
+  "mappings": [
+    {
+      "module": "7.1",
+      "relevance": "Supporting"
+    },
+    {
+      "module": "10.3",
+      "relevance": "Supporting"
+    }
+  ]
+},
+{
+  "id": "games-silentstation",
+  "title": "The Silent Station",
+  "path": "Games/ImmersionImagination/SilentStation/",
+  "description": "Explore an abandoned research station in first-person 3D. Examine clues, use a microscope, test samples under different light, investigate environmental readings and restore communications through evidence-based power allocation.",
+  "type": "Game",
+  "tags": [
+    "Microscopy",
+    "Light",
+    "Electric circuits",
+    "Scientific evidence"
+  ],
+  "workingScientifically": [
+    "Observing",
+    "Questioning and predicting",
+    "Problem-solving"
+  ],
+  "depthStudy": false,
+  "mappings": [
+    {
+      "module": "7.3",
+      "relevance": "Supporting"
+    },
+    {
+      "module": "10.3",
+      "relevance": "Supporting"
+    }
+  ]
+},
 {
   "title": "Acids, Bases and Indicators",
   "description": "Investigate pH, indicator colour, dilution and strong acid–base neutralisation.",
@@ -5400,6 +5491,21 @@ window.SCISIMS_STAGE45 = {
     }
   ],
   "sharedTools": [
+{
+  "id": "games-whereisal",
+  "title": "Where am I?",
+  "path": "Games/WhereIsAl/",
+  "description": "Find 17 scientists in 107 illustrated historical, modern and futuristic scenes, from easy to expert. Choose a scientist or time period, make guesses, zoom in and reveal answers.",
+  "type": "Game",
+  "tags": [
+    "Scientists",
+    "Observation",
+    "Visual search"
+  ],
+  "workingScientifically": [],
+  "depthStudy": false,
+  "mappings": []
+},
     {
       "id": "math-timestableturbo",
       "title": "Times Table Turbo",

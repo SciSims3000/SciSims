@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- SciSims main index | Version 1.5.2 -->
+<!-- SciSims main index | Version 1.5.3 -->
 <html lang="en-AU">
 <head>
   <meta charset="UTF-8" />
@@ -747,12 +747,12 @@
       <div class="hero-text">
         <h1>SciSims</h1>
         <div class="version-control">
-          <button id="versionButton" class="page-version" type="button" aria-expanded="false" aria-controls="versionNotes">Version 1.4.2</button>
+          <button id="versionButton" class="page-version" type="button" aria-expanded="false" aria-controls="versionNotes">Version 1.5.3</button>
           <span class="version-tooltip" role="tooltip">Click for the latest changes</span>
         </div>
         <div id="versionNotes" class="version-notes" hidden>
           <strong>Latest changes</strong>
-          HSC Physics Revision Engine adds numerical practice for Year 12 Physics Modules 5–8 to Featured Learning Tools.
+          Added Where am I? (107 puzzles), updated the Kinematics Drive 3000 investigation catalogue, and refreshed the latest additions and stage indexes. Aster Reach remains a public 3D beta.
         </div>
         <p>A collection of classroom science simulations for practical inquiry, modelling, data analysis and concept development.</p>
         <p><a href="Games/"><strong>Play Science Games →</strong></a></p>
@@ -907,10 +907,28 @@
 
     const SIMS = [
 {
+  "section": "stage6games",
+  "group": "Student Revision & Tools",
+  "title": "Where am I?",
+  "path": "Games/WhereIsAl/",
+  "description": "Find 17 scientists in 107 illustrated historical, modern and futuristic scenes, from easy to expert. Choose a scientist or time period, make guesses, zoom in and reveal answers.",
+  "type": "Game",
+  "added": "29/12/2026",
+  "updated": "30/12/2026",
+  "tags": [
+    "Years 7–12",
+    "Scientists",
+    "Observation",
+    "Visual search",
+    "History of science",
+    "Classroom challenges"
+  ]
+},
+{
   "section": "physicssims",
   "group": "Forces and Motion",
   "title": "Kinematics Drive 3000",
-  "description": "Drive the roads of Leppington, NSW, or an endless test track. Match motion graphs, investigate eight driving challenges and export measured kinematics data.",
+  "description": "Drive a 5 km Leppington map or endless test track, match motion graphs, tackle eight driving challenges and choose from ten guided classroom investigations with printable worksheets, shareable activity links and CSV export.",
   "path": "PhySims/KinematicsDrive3000/",
   "type": "Game",
   "version": "3.8",

@@ -1,4 +1,4 @@
-/* SciSims shared site navigation | Version 1.3.0 */
+/* SciSims shared site navigation | Version 1.3.1 */
 (() => {
   'use strict';
 
@@ -18,6 +18,7 @@
     {label:'Stage 6', file:'Stage6index.html'},
     {label:'Teacher Tools', file:'TeacherToolsindex.html'},
     {label:'Class', file:'TeacherSims/Class/'},
+    {label:'Games', file:'Games/'},
     {label:'MG3K', file:'../MG3K/'},
     {label:'More', file:'Moreindex.html'}
   ];
