@@ -12,7 +12,7 @@
 <header><a href="../">← SciSims Games</a><h1>Where am I?</h1><span class="right">Scientists • Visual search</span></header>
 <main class="main">
 <p id="clue">Choose a scientist and find them in the crowd.</p>
-<div class="bar"><label for="scientist">Scientist</label><select id="scientist"><option value="all">All scientists</option><option value="einstein">Albert Einstein</option><option value="curie">Marie Curie</option><option value="newton">Isaac Newton</option><option value="hawking">Stephen Hawking</option><option value="democritus">Democritus</option><option value="darwin">Charles Darwin</option></select><label for="collection">Time period</label><select id="collection"><option value="all">All puzzles</option><option value="past">The past</option><option value="present">The present</option><option value="future">The future</option></select><label for="level">Puzzle</label><select id="level"></select><div class="spacer"></div><div class="stats"><span>Found <strong id="found">0/52</strong></span><span>Guesses <strong id="attempts">0</strong></span><span>Time <strong id="time">00:00</strong></span></div></div>
+<div class="bar"><label for="scientist">Scientist</label><select id="scientist"><option value="all">All scientists</option><option value="einstein">Albert Einstein</option><option value="curie">Marie Curie</option><option value="newton">Isaac Newton</option><option value="hawking">Stephen Hawking</option><option value="democritus">Democritus</option><option value="darwin">Charles Darwin</option><option value="tesla">Nikola Tesla</option></select><label for="collection">Time period</label><select id="collection"><option value="all">All puzzles</option><option value="past">The past</option><option value="present">The present</option><option value="future">The future</option></select><label for="level">Puzzle</label><select id="level"></select><div class="spacer"></div><div class="stats"><span>Found <strong id="found">0/57</strong></span><span>Guesses <strong id="attempts">0</strong></span><span>Time <strong id="time">00:00</strong></span></div></div>
 <section class="stage" id="stage" aria-label="Puzzle">
 <div class="scenehead"><div><h2 id="title"></h2><span class="difficulty" id="difficulty"></span></div><div class="nav"><button id="minus" aria-label="Zoom out">−</button><button id="zoom" aria-label="Reset zoom">100%</button><button id="plus" aria-label="Zoom in">+</button><button id="full">Full screen</button></div></div>
 <div class="viewport" id="viewport"><div id="scene" class="scene" tabindex="0" aria-label="Search image. Click or tap the scientist. With keyboard, use arrow keys to move the crosshair, then Enter to guess."><img id="picture" draggable="false" alt=""><div id="ring" class="ring hidden"></div><div id="cursor" class="cursor"></div></div></div>
@@ -75,7 +75,12 @@ const puzzles=[
  {id:'darwin-galapagos-harbour',name:'Galápagos harbour',era:'past',scientist:'darwin',difficulty:2,box:[1050,372,1146,620],answer:[1098,393,31]},
  {id:'darwin-botanical-gardens',name:'Botanical gardens',era:'present',scientist:'darwin',difficulty:3,box:[382,395,464,612],answer:[426,413,28]},
  {id:'darwin-future-exhibition',name:'Future natural history exhibition',era:'future',scientist:'darwin',difficulty:4,box:[1028,437,1094,603],answer:[1055,452,22]},
- {id:'darwin-orbital-reserve',name:'Orbital biodiversity reserve',era:'future',scientist:'darwin',difficulty:4,box:[678,626,740,789],answer:[711,642,22]}
+ {id:'darwin-orbital-reserve',name:'Orbital biodiversity reserve',era:'future',scientist:'darwin',difficulty:4,box:[678,626,740,789],answer:[711,642,22]},
+ {id:'tesla-electricity-exhibition',name:'Victorian electricity exhibition',era:'past',scientist:'tesla',difficulty:1,box:[994,429,1147,879],answer:[1058,467,38]},
+ {id:'tesla-new-york',name:'Early New York streets',era:'past',scientist:'tesla',difficulty:2,box:[327,332,446,765],answer:[393,361,35]},
+ {id:'tesla-robotics-expo',name:'Robotics and engineering expo',era:'present',scientist:'tesla',difficulty:3,box:[1148,303,1244,619],answer:[1183,331,30]},
+ {id:'tesla-future-festival',name:'Future technology festival',era:'future',scientist:'tesla',difficulty:4,box:[1025,488,1074,628],answer:[1046,503,17]},
+ {id:'tesla-energy-campus',name:'Future energy research campus',era:'future',scientist:'tesla',difficulty:5,box:[244,421,290,553],answer:[269,437,15]}
 ].map(p=>({scientist:'einstein',...p})).sort((a,b)=>a.difficulty-b.difficulty);
 const scientists={
  einstein:{name:'Albert Einstein',clue:'Wild white hair, a thick white moustache and a brown cardigan.'},
@@ -83,7 +88,8 @@ const scientists={
  newton:{name:'Isaac Newton',clue:'Long silver-grey curls, a clean-shaven face, a dark navy coat and a white cravat.'},
  hawking:{name:'Stephen Hawking',clue:'Swept light-brown hair, rectangular glasses and a powered wheelchair with a speech computer.'},
  democritus:{name:'Democritus',clue:'A balding older Greek philosopher with a short grey-white curly beard, ochre cloak, cream tunic and wax tablet.'},
- darwin:{name:'Charles Darwin',clue:'A bald forehead, long white beard, dark Victorian coat and a small field notebook.'}
+ darwin:{name:'Charles Darwin',clue:'A bald forehead, long white beard, dark Victorian coat and a small field notebook.'},
+ tesla:{name:'Nikola Tesla',clue:'A slim face, neatly parted dark hair, narrow moustache, dark suit and reddish-brown notebook.'}
 };
 function target(){return scientists[current.scientist].name}
 
